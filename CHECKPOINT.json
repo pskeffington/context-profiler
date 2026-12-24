@@ -1,0 +1,173 @@
+{
+  "schema": "context_profiler.checkpoint.v1",
+  "project": "context-profiler",
+  "package_version": "0.1.0",
+  "milestone": "M01",
+  "archive": "context-profiler-m01-dev.zip",
+  "status": "IMPLEMENTED_UNVERIFIED",
+  "status_scope": "Rust source and SQL migrations only. Items under outstanding_deliverables have not been started.",
+  "created_at_utc": "2026-12-24T01:58:46Z",
+  "inventory": {
+    "crate_rust_sources": 20,
+    "sqlite_migrations": 2,
+    "python_tool_sources": 5,
+    "checker_api_stub_files": 1,
+    "cargo_and_repository_configuration": 3
+  },
+  "verification": {
+    "syntax_parse": {
+      "result": "passed",
+      "files": 20,
+      "tool": "tools/rustcheck/rparser.py",
+      "scope": "syntax only"
+    },
+    "native_compilation": "not_run",
+    "type_and_borrow_checking": "not_run",
+    "automated_tests": "none_exist",
+    "migration_execution": "not_run",
+    "command_line_execution": "not_run",
+    "live_token_counting": "not_run",
+    "model_evaluation": "not_run"
+  },
+  "known_limitations": [
+    {
+      "area": "compilation",
+      "detail": "The crate has never been compiled. Type, borrow, trait and dependency-API errors are possible."
+    },
+    {
+      "area": "lint_and_format",
+      "detail": "cargo clippy and cargo fmt have not been run."
+    },
+    {
+      "area": "tests",
+      "detail": "The crate contains no tests, so cargo test passes without checking anything."
+    },
+    {
+      "area": "fixtures",
+      "detail": "No request or task fixtures are included. The compare command returns an error for an empty task directory."
+    },
+    {
+      "area": "migrations",
+      "detail": "Neither SQL migration has been executed."
+    },
+    {
+      "area": "lockfile",
+      "detail": "Cargo.lock is absent, so dependency versions are not fixed until the first resolution."
+    },
+    {
+      "area": "server_token_counters",
+      "detail": "The llama.cpp and vLLM counters follow the published /tokenize formats but have never contacted a server. Both require /v1/models to list the requested model."
+    },
+    {
+      "area": "model_tokenizer",
+      "detail": "No in-process model tokenizer is included. The built-in counter estimates tokens from UTF-8 byte length."
+    },
+    {
+      "area": "approximation_margin",
+      "detail": "The default margin of 150000 ppm on estimated counts is a placeholder, not a measured error bound."
+    },
+    {
+      "area": "assembled_totals",
+      "detail": "Totals are sums of per-message counts plus caller-supplied framing. They are not checked against a server-rendered prompt."
+    },
+    {
+      "area": "mandatory_status",
+      "detail": "Mandatory status comes from the caller. Constraints that are not flagged can be excluded; exclusions are listed in the receipt."
+    },
+    {
+      "area": "relevance",
+      "detail": "Built-in relevance is word overlap with the current request. It misses synonyms and is weak for scripts without word separators. Caller-supplied scores take precedence."
+    },
+    {
+      "area": "deduplication",
+      "detail": "Duplicates are found only when text is identical apart from line endings, trailing whitespace and surrounding blank lines."
+    },
+    {
+      "area": "selection",
+      "detail": "Optional items are selected greedily. The receipt reports an upper bound on the utility shortfall, not an optimal selection."
+    },
+    {
+      "area": "prefix_reuse",
+      "detail": "Prefix reuse is computed from matching message hashes. It shows what could be reused, not an observed cache hit."
+    },
+    {
+      "area": "message_layout",
+      "detail": "The assembler emits one message per item and emits tool schemas as system or developer messages. Chat templates that accept a single system message need the caller to join adjacent ones, which changes framing counts."
+    },
+    {
+      "area": "audit_independence",
+      "detail": "The audit recounts tokens with the pipeline's own metering code, so it does not independently check the charging formula."
+    },
+    {
+      "area": "python_type_checker",
+      "detail": "tools/rustcheck/rcheck.py is unfinished, has no entry point and has never been run on the crate. stubs.rs contains hand-written API signatures and is not part of the crate."
+    }
+  ],
+  "outstanding_acceptance_criteria": [
+    {
+      "criterion": "reproducible_output",
+      "status": "NOT_DEMONSTRATED",
+      "implemented_in": [
+        "src/pipeline.rs",
+        "src/evaluation.rs",
+        "src/storage.rs"
+      ],
+      "evidence_required": "Repeated profile and compare runs on fixed inputs produce byte-identical JSON."
+    },
+    {
+      "criterion": "zero_lost_mandatory_constraints",
+      "status": "NOT_DEMONSTRATED",
+      "implemented_in": [
+        "src/compaction.rs",
+        "src/budget.rs",
+        "src/audit.rs"
+      ],
+      "evidence_required": "The audit reports no lost mandatory items over fixtures and randomized requests, and oversized mandatory context is blocked with exit code 3."
+    },
+    {
+      "criterion": "no_role_changes",
+      "status": "NOT_DEMONSTRATED",
+      "implemented_in": [
+        "src/assembly.rs",
+        "src/audit.rs"
+      ],
+      "evidence_required": "The audit reports no role changes over the same inputs."
+    },
+    {
+      "criterion": "valid_token_budgeting",
+      "status": "NOT_DEMONSTRATED",
+      "implemented_in": [
+        "src/measurement.rs",
+        "src/budget.rs",
+        "src/audit.rs"
+      ],
+      "evidence_required": "Recounted input plus the output reserve fits the context window for every assembled context, including runs with an exact tokenizer."
+    },
+    {
+      "criterion": "honest_reporting_of_unmeasured_metrics",
+      "status": "NOT_DEMONSTRATED",
+      "implemented_in": [
+        "src/pipeline.rs",
+        "src/evaluation.rs",
+        "src/storage.rs"
+      ],
+      "evidence_required": "Receipts, reports and database rows mark answer quality, cache hits and inference latency as not measured."
+    }
+  ],
+  "outstanding_deliverables": [
+    "JSON Schema files for the typed contracts",
+    "test fixtures",
+    "automated tests",
+    "architecture diagram",
+    "README",
+    "mathematical specification",
+    "milestone roadmap",
+    "validation record",
+    "independent Python reference implementation"
+  ],
+  "unmeasured_metrics": [
+    "answer_quality",
+    "cache_hit",
+    "inference_latency"
+  ]
+}
