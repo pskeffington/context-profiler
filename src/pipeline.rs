@@ -98,6 +98,7 @@ pub fn unmeasured_metrics() -> Vec<UnmeasuredMetric> {
         ("answer_quality", "requires model evaluation"),
         ("cache_hit", "requires inference server cache telemetry"),
         ("inference_latency", "requires live inference"),
+        ("rendered_context_tokens", "totals sum isolated-segment counts and assumed framing; no rendered prompt is measured"),
     ]
     .into_iter()
     .map(|(metric, reason)| UnmeasuredMetric {

@@ -1,4 +1,3 @@
-# command: python3 -m unittest discover -s tools/oracle -p 'test_*.py' -v
 test_boundary_extends_only_when_prefix_occurs_in_text (test_oracle.BudgetArithmeticTests.test_boundary_extends_only_when_prefix_occurs_in_text) ... ok
 test_canonical_text_ignores_line_endings_and_edge_blank_lines (test_oracle.BudgetArithmeticTests.test_canonical_text_ignores_line_endings_and_edge_blank_lines) ... ok
 test_charge_without_margin (test_oracle.BudgetArithmeticTests.test_charge_without_margin) ... ok
@@ -23,7 +22,7 @@ ok
 test_random_requests_satisfy_invariants (test_oracle.RandomizedInvariantTests.test_random_requests_satisfy_invariants) ... ok
 
 ----------------------------------------------------------------------
-Ran 20 tests in 0.145s
+Ran 20 tests in 0.176s
 
 OK
-exit=0
+oracle exit=0

@@ -4,7 +4,7 @@ A deterministic context budgeting and assembly tool for local language models. I
 
 ## Status
 
-Milestone M01.1, `IMPLEMENTED_UNVERIFIED`.
+Milestone M01.2, `IMPLEMENTED_UNVERIFIED`. Native qualification is blocked: no Rust toolchain is available in the development environment. `tools/qualify/run_native_gates.sh` runs the native gates when a toolchain is present.
 
 - The Rust crate has not been compiled. Compilation, the test suite, and the lint gates are blocked: no Rust toolchain is available in the development environment, and network access is disabled there. See `docs/VALIDATION.md`.
 - The independent Python oracle, the SQLite migrations, and the JSON Schemas have been executed and pass their checks.

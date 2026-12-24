@@ -12,3 +12,5 @@ These rules apply to any automated coding agent working in this repository.
 8. Do not begin a later milestone until the acceptance gates of the current one are satisfied or explicitly reported as blocked.
 9. Preserve existing component boundaries: ingestion, measurement, relevance, budget, compaction, assembly, prefix, audit, storage, and evaluation remain separate modules.
 10. When a check cannot run in the environment, record it as blocked with the reason, rather than omitting it.
+11. Native gate results come only from `tools/qualify/run_native_gates.sh` output in `evidence/native/`. Do not record a native result from any other source.
+12. A static or lexical check is not a compilation. Label it as such wherever it is reported.

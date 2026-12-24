@@ -1,0 +1,92 @@
+{
+  "summary": {
+    "sqlite_version": "3.45.1",
+    "checks": 16,
+    "passed": 16,
+    "failed": 0,
+    "mirror_of": "src/storage.rs",
+    "rust_executed": false
+  },
+  "results": [
+    {
+      "check": "ledger_matches_raw_file_bytes",
+      "passed": true,
+      "detail": "[(1, 'experiments', 'e072da6a9a940de8a31aa4c27d076de28ee6c43619c8393683394905788453ce'), (2, 'measurements', '7acb7a36923e826a76fce61223dcf10a81fefb07cecd0604777a3d8d20a5489c')]"
+    },
+    {
+      "check": "reapplication_is_idempotent",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "tampered_migration_is_refused",
+      "passed": true,
+      "detail": "1"
+    },
+    {
+      "check": "refused_migration_leaves_ledger_unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "newer_schema_is_refused",
+      "passed": true,
+      "detail": "3"
+    },
+    {
+      "check": "reproduction_flags",
+      "passed": true,
+      "detail": "[None, True, False]"
+    },
+    {
+      "check": "experiment_version_unchanged_for_same_specification",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "strategy_result_rows",
+      "passed": true,
+      "detail": "42"
+    },
+    {
+      "check": "metric_rows",
+      "passed": true,
+      "detail": "294"
+    },
+    {
+      "check": "failure_rows",
+      "passed": true,
+      "detail": "18"
+    },
+    {
+      "check": "foreign_keys_clean",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "run_delete_cascades",
+      "passed": true,
+      "detail": "[28, 196, 12]"
+    },
+    {
+      "check": "persistence_is_deterministic",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "new_specification_increments_version",
+      "passed": true,
+      "detail": "2"
+    },
+    {
+      "check": "duplicate_name_version_rejected",
+      "passed": true,
+      "detail": "UNIQUE constraint failed: experiments.name, experiments.version"
+    },
+    {
+      "check": "expected_tables_present",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

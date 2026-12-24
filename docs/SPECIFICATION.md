@@ -126,8 +126,8 @@ Status: I1 to I9 are checked by the oracle on fixtures and seeded random request
 | Quantity | Status in M01.1 |
 |---|---|
 | Estimated token count (UTF-8 bytes divided by 4) | Implemented and used for all charges. `[N]` on fixtures. |
-| Exact model tokenizer count of isolated segments | Adapter implemented for llama.cpp and vLLM `/tokenize`. Adapter request and response shapes tested against controlled fixtures; no live server run. |
-| Server-rendered prompt count | Not implemented. |
+| Exact model tokenizer count of isolated segments | Adapter implemented for llama.cpp and vLLM `/tokenize`; wire fields checked against documented formats. Counts are labelled approximate (D2), because isolated-segment totals are not rendered-context counts. No live server run. |
+| Server-rendered prompt count | Not implemented. Reported as not measured in every receipt (U1). |
 | Potential prefix reuse | Implemented as chain-hash prefix match. `[N]` on fixtures. |
 | Observed cache hit | Not measured. Always reported as `not_measured`. |
 | Answer quality | Not measured. |
@@ -142,5 +142,8 @@ B2. Query terms that occur in no document are ignored when computing lexical wei
 D1. The per-task token-reduction calculation returns no value when the full-context count is zero, instead of dividing by zero. `[I]`
 
 L1. The server counter's parameter string records `scope=isolated_segment`, so receipts distinguish segment counts from rendered-prompt counts. `[I]`
+
+D2. Server isolated-segment counts are labelled `approximate`, not `exact`. Affected: `src/measurement.rs`. Rationale: `exactness` states whether a count matches what the model consumes, and isolated-segment totals do not. The safety margin now applies to them. `[I]`
+U1. Receipts list `rendered_context_tokens` among unmeasured metrics. Affected: `src/pipeline.rs`. `[I]`
 
 Each change is reflected in `tools/oracle/context_oracle.py` and in the corresponding Rust source; see `docs/CHANGELOG.md`.

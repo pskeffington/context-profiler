@@ -1,0 +1,16 @@
+{
+  "files_checked": 26,
+  "crate_public_names": 153,
+  "lexer_rejections": [],
+  "findings": [],
+  "policy_hits": {
+    "stderr macro": [
+      "src/main.rs:95",
+      "src/main.rs:126",
+      "src/main.rs:140"
+    ],
+    "stdout macro": [
+      "src/main.rs:152"
+    ]
+  }
+}

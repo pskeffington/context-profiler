@@ -35,8 +35,9 @@ def apply_migrations(connection):
     connection.execute("BEGIN")
     connection.execute(LEDGER)
     for version, name, path in MIGRATIONS:
-        sql = path.read_text(encoding="utf-8")
-        digest = hashlib.sha256(sql.encode("utf-8")).hexdigest()
+        raw = path.read_bytes()
+        sql = raw.decode("utf-8")
+        digest = hashlib.sha256(raw).hexdigest()
         recorded = connection.execute("SELECT sha256 FROM schema_migrations WHERE version = ?", (version,)).fetchone()
         if recorded is None:
             for statement in statements(sql):

@@ -2,22 +2,83 @@
   "schema": "context_profiler.checkpoint.v1",
   "project": "context-profiler",
   "package_version": "0.1.0",
-  "milestone": "M01.1",
-  "archive": "context-profiler-m01.1-dev.zip",
+  "milestone": "M01.2",
+  "archive": "context-profiler-m01.2-dev.zip",
   "status": "IMPLEMENTED_UNVERIFIED",
-  "qualification_state": "PARTIAL_NATIVE_GATES_BLOCKED",
-  "status_scope": "Rust crate and SQL migrations: not compiled. Python oracle, fixtures, SQL execution, and schema validation: executed. Gate details are in docs/VALIDATION.md.",
+  "qualification_state": "BLOCKED_NATIVE_TOOLCHAIN",
+  "status_scope": "Rust crate and SQL migrations are not compiled or executed. Python oracle, validators, SQLite mirror checks, tokenizer wire conformance, regeneration determinism and the lexical import check were executed. Details: docs/VALIDATION.md.",
+  "m02_status": "NOT_STARTED",
   "gates": [
-    {"id": "G01", "requirement": "Native debug and release builds pass", "status": "BLOCKED", "reason": "No Rust toolchain; network egress disabled", "evidence": "evidence/toolchain_probe.txt"},
-    {"id": "G02", "requirement": "Formatting and Clippy pass", "status": "BLOCKED", "reason": "As G01", "evidence": "evidence/toolchain_probe.txt"},
-    {"id": "G03", "requirement": "Nonempty automated test suite passes", "status": "BLOCKED", "reason": "Rust tests written but not executed; Python reference suite passes 20 of 20", "evidence": "evidence/oracle_unittest.txt"},
-    {"id": "G04", "requirement": "SQLite migrations execute successfully", "status": "PARTIAL", "reason": "Executed on SQLite 3.45.1 via Python with 21 of 21 checks; Rust runner not executed", "evidence": "evidence/sqlite_migration_check.json"},
-    {"id": "G05", "requirement": "Repeated fixed-input outputs are deterministic", "status": "NOT_DEMONSTRATED", "reason": "Oracle deterministic on fixtures and 200 random requests; no Rust output", "evidence": "evidence/oracle_unittest.txt"},
-    {"id": "G06", "requirement": "Zero mandatory constraint losses in tested cases", "status": "NOT_DEMONSTRATED", "reason": "Oracle reports zero losses; no Rust output", "evidence": "evidence/oracle_unittest.txt"},
-    {"id": "G07", "requirement": "Zero unauthorized role changes", "status": "NOT_DEMONSTRATED", "reason": "Holds by construction in the oracle; Rust audit not executed", "evidence": null},
-    {"id": "G08", "requirement": "Token budgets independently verified", "status": "PARTIAL", "reason": "Oracle arithmetic verified by hand on fixtures; Rust not executed", "evidence": "docs/VALIDATION.md"},
-    {"id": "G09", "requirement": "Unmeasured metrics explicitly identified", "status": "NOT_DEMONSTRATED", "reason": "Contract defined; no executed receipt inspected", "evidence": null},
-    {"id": "G10", "requirement": "Clean archive extraction and checksum verification", "status": "VERIFIED_AT_PACKAGING", "reason": "Verified by tools/package/build_archive.py; reported with the delivery", "evidence": "tools/package/build_archive.py"}
+    {
+      "id": "G01",
+      "requirement": "Native debug and release builds pass",
+      "status": "BLOCKED",
+      "reason": "no cargo or rustc; DNS fails for crate and toolchain hosts",
+      "evidence": "evidence/toolchain_probe_m012.txt"
+    },
+    {
+      "id": "G02",
+      "requirement": "Formatting and Clippy pass",
+      "status": "BLOCKED",
+      "reason": "not run; the lexical import check is not Clippy",
+      "evidence": null
+    },
+    {
+      "id": "G03",
+      "requirement": "Nonempty automated test suite passes",
+      "status": "BLOCKED",
+      "reason": "25 Rust test functions not executed; Python oracle suite 20 of 20 OK",
+      "evidence": "evidence/oracle_unittest.txt"
+    },
+    {
+      "id": "G04",
+      "requirement": "SQLite migrations execute successfully",
+      "status": "PARTIAL",
+      "reason": "21 of 21 migration checks on SQLite 3.45.1; persistence mirror 16 of 16; Rust migration runner not executed",
+      "evidence": "evidence/sqlite_migration_check.json"
+    },
+    {
+      "id": "G05",
+      "requirement": "Repeated fixed-input outputs are deterministic",
+      "status": "PARTIAL",
+      "reason": "Python regeneration byte-identical across two fresh copies (85 files); CLI and Rust determinism not executed",
+      "evidence": "evidence/determinism_check.json"
+    },
+    {
+      "id": "G06",
+      "requirement": "Zero mandatory constraint losses in tested cases",
+      "status": "NOT_DEMONSTRATED",
+      "reason": "oracle invariant test over 200 random requests shows no losses; Rust audit not executed",
+      "evidence": "evidence/oracle_unittest.txt"
+    },
+    {
+      "id": "G07",
+      "requirement": "Zero unauthorized role changes",
+      "status": "NOT_DEMONSTRATED",
+      "reason": "holds by construction in the oracle; Rust audit not executed",
+      "evidence": null
+    },
+    {
+      "id": "G08",
+      "requirement": "Token budgets independently verified",
+      "status": "PARTIAL",
+      "reason": "oracle arithmetic checked by hand on fixtures; tokenizer wire conformance 29 of 29; Rust agreement not executed",
+      "evidence": "evidence/tokenizer_conformance.json"
+    },
+    {
+      "id": "G09",
+      "requirement": "Unmeasured metrics explicitly identified",
+      "status": "PARTIAL",
+      "reason": "rendered_context_tokens listed as unmeasured (U1); no executed Rust receipt",
+      "evidence": null
+    },
+    {
+      "id": "G10",
+      "requirement": "Clean archive extraction and checksum verification",
+      "status": "VERIFIED_AT_PACKAGING",
+      "reason": "verified by tools/package/build_archive.py and an independent extraction",
+      "evidence": "tools/package/build_archive.py"
+    }
   ],
   "inventory": {
     "rust_source_files": 20,
@@ -27,53 +88,189 @@
     "request_fixtures": 31,
     "task_fixtures": 7,
     "oracle_expectations": 31,
-    "tokenizer_fixture_files": 9
+    "tokenizer_fixture_files": 9,
+    "rust_test_functions": 25,
+    "python_tool_files": 16,
+    "shell_runner_scripts": 1
   },
   "verification": {
-    "oracle_unit_tests": {"ran": 20, "passed": 20, "evidence": "evidence/oracle_unittest.txt"},
-    "sqlite_checks": {"ran": 21, "passed": 21, "sqlite_version": "3.45.1", "evidence": "evidence/sqlite_migration_check.json"},
-    "contract_validation": {"requests_valid_pass": 12, "tasks_pass": 7, "expectations_pass": 31, "invalid_failing_schema": ["invalid_schema"], "evidence": "evidence/contract_validation.json"},
-    "rust_syntax_scan": {"files": 26, "result": "parses; not a compiler", "evidence": "evidence/rust_syntax_scan.txt"},
+    "static_import_check": {
+      "files": 26,
+      "findings": 0,
+      "lexer_rejections": 0,
+      "negative_controls_detected": true,
+      "evidence": "evidence/static_check_after.json"
+    },
+    "oracle_unit_tests": {
+      "ran": 20,
+      "result": "OK",
+      "evidence": "evidence/oracle_unittest.txt"
+    },
+    "sqlite_migration_checks": {
+      "ran": 21,
+      "passed": 21,
+      "sqlite_version": "3.45.1",
+      "constraint_rejections": 14,
+      "evidence": "evidence/sqlite_migration_check.json"
+    },
+    "sqlite_persistence_mirror": {
+      "ran": 16,
+      "passed": 16,
+      "rust_executed": false,
+      "evidence": "evidence/sqlite_persistence_check.json"
+    },
+    "tokenizer_wire_conformance": {
+      "ran": 29,
+      "passed": 29,
+      "live_server_contacted": false,
+      "negative_control_detected": true,
+      "evidence": "evidence/tokenizer_conformance.json"
+    },
+    "regeneration_determinism": {
+      "files": 85,
+      "matches_committed_baseline": true,
+      "repeat_identical": true,
+      "evidence": "evidence/determinism_check.json"
+    },
     "native_compilation": "not_run",
     "rust_tests": "not_run",
     "clippy_and_format": "not_run",
+    "cargo_lock": "absent",
     "live_tokenizer_servers": "not_run",
     "model_evaluation": "not_run"
   },
+  "source_changes_uncompiled": [
+    {
+      "id": "D2",
+      "file": "src/measurement.rs",
+      "change": "server isolated-segment counts labelled approximate (was exact)"
+    },
+    {
+      "id": "U1",
+      "file": "src/pipeline.rs",
+      "change": "rendered_context_tokens added to unmeasured metrics"
+    }
+  ],
   "known_limitations": [
-    {"area": "compilation", "detail": "The Rust crate and tests have never been compiled or executed."},
-    {"area": "lockfile", "detail": "Cargo.lock is absent; it cannot be generated without network access."},
-    {"area": "oracle_independence", "detail": "The oracle shares its author and assumptions with the Rust code."},
-    {"area": "token_counts", "detail": "The heuristic counter is an estimate. Charges add a 150000 ppm margin that is a placeholder."},
-    {"area": "server_adapters", "detail": "llama.cpp and vLLM adapters match published formats through controlled fixtures; no live server has been contacted."},
-    {"area": "rendered_prompts", "detail": "Totals are sums of per-message counts plus assumed framing; rendered prompts are not counted."},
-    {"area": "mandatory_status", "detail": "Mandatory status comes from the caller. Tool schemas are optional by default and may be omitted when the model needs them; callers must mark required schemas mandatory."},
-    {"area": "relevance", "detail": "Lexical relevance is word overlap. It misses synonyms and suits languages with word separators only."},
-    {"area": "selection", "detail": "Greedy selection is not optimal in general. The reported gap bounds the shortfall normalized by the bound; it does not measure the shortfall."},
-    {"area": "prefix_reuse", "detail": "Reuse is predicted from message identity. No cache hit is observed."},
-    {"area": "unmeasured_metrics", "detail": "Answer quality, observed cache hits, and inference latency are not measured."},
-    {"area": "file_content", "detail": "Hash verification of file content is implemented but has no executed test in M01.1."},
-    {"area": "behavior_changes", "detail": "B1, B2, D1 and L1 change behavior or labels relative to M01 and are not yet compiled or executed."}
+    {
+      "area": "compilation",
+      "detail": "The crate has never been compiled. Compile errors are possible in any file, including D2 and U1."
+    },
+    {
+      "area": "static_checking",
+      "detail": "The import check is lexical. It does not detect type, borrow, trait-bound or lifetime errors."
+    },
+    {
+      "area": "python_mirrors",
+      "detail": "The persistence and tokenizer checks test a Python mirror and text-level adapter conformance, not Rust execution."
+    },
+    {
+      "area": "token_counts",
+      "detail": "Counts are UTF-8 byte estimates or isolated-segment server counts. The 150000 ppm margin is a placeholder."
+    },
+    {
+      "area": "rendered_context",
+      "detail": "No rendered-context measurement exists. Totals sum isolated-segment counts plus assumed framing (reported as not measured)."
+    },
+    {
+      "area": "framing_basis",
+      "detail": "The request field framing.basis = measured is accepted as a caller assertion and is not verified."
+    },
+    {
+      "area": "live_servers",
+      "detail": "llama.cpp and vLLM adapters have not contacted a live server."
+    },
+    {
+      "area": "cli_scope",
+      "detail": "The CLI emits profiled receipts only; full-context receipts are checked by the Rust test suite."
+    },
+    {
+      "area": "oracle_independence",
+      "detail": "The oracle shares its author and assumptions with the Rust implementation."
+    },
+    {
+      "area": "mandatory_status",
+      "detail": "Mandatory status is supplied by the caller and is not inferred from content."
+    },
+    {
+      "area": "relevance",
+      "detail": "Lexical relevance is word overlap; caller-supplied scores take precedence."
+    },
+    {
+      "area": "selection",
+      "detail": "Greedy selection is not optimal in general; the reported gap bounds the shortfall and does not measure it."
+    },
+    {
+      "area": "prefix_reuse",
+      "detail": "Reuse is predicted from message identity; no cache hit is observed."
+    },
+    {
+      "area": "unmeasured_metrics",
+      "detail": "Answer quality, observed cache hits, inference latency and rendered-context tokens are not measured."
+    }
+  ],
+  "unresolved_defects": [
+    {
+      "id": "R1",
+      "severity": "blocking",
+      "detail": "Native compilation has not been performed; G01 to G03 are blocked."
+    },
+    {
+      "id": "R2",
+      "severity": "high",
+      "detail": "Agreement between the Rust implementation and the oracle has not been executed."
+    },
+    {
+      "id": "R3",
+      "severity": "medium",
+      "detail": "Rendered-context measurement is missing; totals are an approximation."
+    },
+    {
+      "id": "R4",
+      "severity": "low",
+      "detail": "framing.basis = measured is not verified by the profiler."
+    }
   ],
   "outstanding_acceptance_criteria": [
-    {"criterion": "G01 native builds", "blocked_by": "toolchain and network"},
-    {"criterion": "G02 format and Clippy", "blocked_by": "toolchain and network"},
-    {"criterion": "G03 Rust test suite", "blocked_by": "toolchain and network"},
-    {"criterion": "G04 Rust migration runner", "blocked_by": "toolchain and network"},
-    {"criterion": "G05 Rust determinism", "blocked_by": "toolchain and network"},
-    {"criterion": "G06 Rust mandatory retention", "blocked_by": "toolchain and network"},
-    {"criterion": "G07 Rust role preservation", "blocked_by": "toolchain and network"},
-    {"criterion": "G08 Rust budget agreement with oracle", "blocked_by": "toolchain and network"},
-    {"criterion": "G09 executed unmeasured-metric receipts", "blocked_by": "toolchain and network"}
+    {
+      "criterion": "G01 to G03 native builds, format, Clippy and tests",
+      "blocked_by": "Rust toolchain and crate access"
+    },
+    {
+      "criterion": "G04 Rust migration runner and persistence",
+      "blocked_by": "Rust toolchain"
+    },
+    {
+      "criterion": "G05 Rust and CLI determinism",
+      "blocked_by": "Rust toolchain"
+    },
+    {
+      "criterion": "G06 and G07 Rust audit results",
+      "blocked_by": "Rust toolchain"
+    },
+    {
+      "criterion": "G08 Rust budget agreement with the oracle",
+      "blocked_by": "Rust toolchain"
+    },
+    {
+      "criterion": "G09 executed receipt listing unmeasured metrics",
+      "blocked_by": "Rust toolchain"
+    }
   ],
   "outstanding_deliverables": [
     "Cargo.lock generated by a native build",
-    "Executed Rust test results and comparison against oracle expectations",
-    "Live llama.cpp and vLLM tokenizer validation"
+    "evidence/native/ produced by tools/qualify/run_native_gates.sh",
+    "Live llama.cpp and vLLM tokenizer validation (M02)",
+    "Rendered-context measurement (M02)"
   ],
-  "unmeasured_metrics": ["answer_quality", "cache_hit", "inference_latency"],
+  "unmeasured_metrics": [
+    "answer_quality",
+    "cache_hit",
+    "inference_latency",
+    "rendered_context_tokens"
+  ],
   "blocking_actions": [
-    "Provide a Rust toolchain, or enable network egress to static.rust-lang.org, index.crates.io and static.crates.io, through an organization owner.",
-    "Run the commands in BUILD.md and record the results in evidence/ before claiming any native gate."
+    "Provide a Rust toolchain, or enable egress to static.rust-lang.org, index.crates.io and static.crates.io through an organization owner.",
+    "Run bash tools/qualify/run_native_gates.sh from the archive root and return evidence/native/."
   ]
 }

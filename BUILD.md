@@ -51,3 +51,15 @@ python3 tools/package/build_archive.py
 ## Exit codes of the CLI
 
 `profile` and `compare` return 0 on success, 1 on error, 2 on invalid arguments (clap), 3 when mandatory context exceeds capacity, and 4 when a comparison does not pass acceptance.
+
+## Native qualification runner
+
+From the archive root, with `cargo` on PATH:
+
+```sh
+bash tools/qualify/run_native_gates.sh
+```
+
+The runner generates `Cargo.lock` if it is absent, applies `cargo fmt` and records the changes in `evidence/native/fmt_changes.diff`, runs Clippy with `-D warnings`, builds debug and release, runs the test suite, checks migrations and profile output repeatability through the CLI, and reruns the Python validators. It writes `evidence/native/summary.tsv` and exits nonzero if any gate fails or is blocked.
+
+Status: untested. Its toolchain check was executed in this environment and reported `BLOCKED` with exit code 2.

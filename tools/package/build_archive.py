@@ -5,8 +5,8 @@ import tempfile
 import zipfile
 from pathlib import Path, PurePosixPath
 
-WORKING = Path("/home/claude/cp-m011")
-ROOT_NAME = "context-profiler-m01.1-dev"
+WORKING = Path("/home/claude/cp-m012")
+ROOT_NAME = "context-profiler-m01.2-dev"
 ARCHIVE_NAME = ROOT_NAME + ".zip"
 OUTPUT = Path("/mnt/user-data/outputs") / ARCHIVE_NAME
 SUMMARY = Path("/home/claude/work/packaging_summary.json")
@@ -44,7 +44,7 @@ def collect(root):
     return sorted(names)
 
 
-def inventory(names):
+def inventory(names, root=WORKING):
     def count(predicate):
         return sum(1 for name in names if predicate(name))
     return {
@@ -56,6 +56,9 @@ def inventory(names):
         "task_fixtures": count(lambda n: n.startswith("fixtures/tasks/") and n.endswith(".json")),
         "oracle_expectations": count(lambda n: n.startswith("fixtures/expected/") and n.endswith(".json")),
         "tokenizer_fixture_files": count(lambda n: n.startswith("fixtures/tokenizer/")),
+        "rust_test_functions": sum((root / n).read_text(encoding="utf-8").count("#[test]") for n in names if n.startswith("tests/") and n.endswith(".rs")),
+        "python_tool_files": count(lambda n: n.startswith("tools/") and n.endswith(".py")),
+        "shell_runner_scripts": count(lambda n: n.startswith("tools/") and n.endswith(".sh")),
     }
 
 
@@ -118,15 +121,15 @@ def verify(all_names, staging, destination):
         )
         checkpoint = json.loads((extracted / "CHECKPOINT.json").read_text(encoding="utf-8"))
         checks["checkpoint_status_unverified"] = checkpoint["status"] == "IMPLEMENTED_UNVERIFIED"
-        checks["checkpoint_inventory_matches_tree"] = checkpoint["inventory"] == inventory(found)
+        checks["checkpoint_inventory_matches_tree"] = checkpoint["inventory"] == inventory(found, extracted)
     return checks
 
 
 def main():
     names = collect(WORKING)
     expected = json.loads((WORKING / "CHECKPOINT.json").read_text(encoding="utf-8"))
-    if inventory(names) != expected["inventory"]:
-        raise SystemExit(f"inventory mismatch: {inventory(names)} != {expected['inventory']}")
+    if inventory(names, WORKING) != expected["inventory"]:
+        raise SystemExit(f"inventory mismatch: {inventory(names, WORKING)} != {expected['inventory']}")
     with tempfile.TemporaryDirectory() as temporary:
         staging = Path(temporary) / ROOT_NAME
         stage(names, staging)
@@ -142,7 +145,7 @@ def main():
         "checksum_entries": len(all_names) - 1,
         "checks": checks,
         "all_checks_passed": all(checks.values()),
-        "inventory": inventory(names),
+        "inventory": inventory(names, WORKING),
     }
     SUMMARY.parent.mkdir(parents=True, exist_ok=True)
     SUMMARY.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")

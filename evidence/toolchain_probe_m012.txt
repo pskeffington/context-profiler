@@ -1,0 +1,7 @@
+# toolchain probe, M01.2 session
+utc=2026-12-24T03:52:39Z
+static.rust-lang.org does not resolve
+index.crates.io does not resolve
+cargo on PATH: none
+rustc on PATH: none
+rustup on PATH: none

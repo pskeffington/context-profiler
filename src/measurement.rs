@@ -120,7 +120,7 @@ impl ServerCounter {
             identity: CounterIdentity {
                 name: name.to_owned(),
                 model: Some(model.to_owned()),
-                exactness: Exactness::Exact,
+                exactness: Exactness::Approximate,
                 parameters: "special_tokens_added=false;scope=isolated_segment".to_owned(),
             },
             protocol,

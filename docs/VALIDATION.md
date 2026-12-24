@@ -1,76 +1,95 @@
-# Validation record, M01.1
+# Validation record, M01.2
 
-This record separates what was executed from what was not. Each execution entry cites its log in `evidence/`, which contains the exact command, output, and exit code. Each claim carries a label from the key at the top of `docs/SPECIFICATION.md` (`P`, `N`, `E`, `I`, `S`).
+Status: `IMPLEMENTED_UNVERIFIED`. Native qualification is blocked: no Rust toolchain is available in the development environment and DNS resolution for crate and toolchain hosts fails. This record separates executed checks from checks that have not run. Every executed check cites its evidence file. Labels follow the key at the top of `docs/SPECIFICATION.md`.
 
 ## Environment
 
 | Item | Value |
 |---|---|
-| Host | Linux 6.18, x86_64, 1 CPU, 3.9 GiB memory |
-| Python | 3.12.3 (standard library; `sqlite3` linked to SQLite 3.45.1) |
+| Host | Linux 6.18, x86_64 |
+| Python | 3.12.3; `sqlite3` linked to SQLite 3.45.1 |
 | Node.js | 22.24.0 with ajv 6.15.0 (draft-07 only) |
-| Graphviz | 2.43.0 |
-| Rust toolchain | none present; no Rust compiler found on the filesystem |
-| Network | DNS resolution fails for `static.rust-lang.org` and `index.crates.io` (`evidence/toolchain_probe.txt`) |
+| Rust toolchain | none: `cargo` and `rustc` not on PATH; no rustup or cargo home directories |
+| Network | `static.rust-lang.org` and `index.crates.io` do not resolve (`evidence/toolchain_probe_m012.txt`) |
 
 ## Gate status
 
 | Gate | Requirement | Status | Basis |
 |---|---|---|---|
-| G01 | Native debug and release builds pass | BLOCKED | No toolchain; network disabled. Not attempted. |
-| G02 | Formatting and Clippy pass | BLOCKED | As G01. |
-| G03 | Nonempty automated test suite passes | BLOCKED for the Rust suite | Six Rust test files (16 tests) written, not executed. The Python reference suite passes 20 of 20. |
-| G04 | SQLite migrations execute successfully | PARTIAL | Both migrations execute on SQLite 3.45.1 through Python, with 21 of 21 checks passing. The Rust migration runner, which uses the bundled SQLite of `rusqlite` 0.37, has not run. |
-| G05 | Repeated fixed-input outputs are deterministic | NOT DEMONSTRATED for Rust | Oracle repeat runs are identical on 12 fixtures and 200 random requests `[N]`. Rust repeat test written, not executed. |
-| G06 | Zero mandatory constraint losses in tested cases | NOT DEMONSTRATED for Rust | Oracle: zero losses across 212 cases `[N]`. Rust audit and invariant tests written, not executed. |
-| G07 | Zero unauthorized role changes | NOT DEMONSTRATED for Rust | Oracle copies roles from input, so this holds by construction; it is not tested separately. Rust audit test written, not executed. |
-| G08 | Token budgets independently verified | PARTIAL | Oracle budget arithmetic checked by hand on `basic_profile`, `margin_profile`, and both boundary fixtures `[N]`. Rust comparison against the oracle not executed. |
-| G09 | Unmeasured metrics explicitly identified | NOT DEMONSTRATED | Contract defined: receipts carry an `unmeasured` list, and the prefix record sets `cache_hit` to `not_measured`. No executed receipt has been inspected. |
-| G10 | Clean archive extraction and checksum verification | Verified at packaging | `tools/package/build_archive.py` extracts the archive into a temporary directory and checks file list, checksums, and content. Its output is reported with the delivery, because a record inside the archive cannot describe the archive that contains it. |
+| G01 | Native debug and release builds pass | BLOCKED | No `cargo`. `Cargo.lock` not generated. Runner `tools/qualify/run_native_gates.sh` reports BLOCKED (`evidence/native` not produced in this environment). |
+| G02 | Formatting and Clippy pass | BLOCKED | Not run. The static import check (below) is not a substitute for Clippy. |
+| G03 | Nonempty automated test suite passes | BLOCKED | 25 Rust test functions in 6 files, none executed. Python oracle suite: 20 of 20 OK. |
+| G04 | SQLite migrations execute successfully | PARTIAL | Migrations execute on SQLite 3.45.1 (21 of 21 checks). Persistence mirror: 16 of 16. The Rust migration runner has not executed. |
+| G05 | Repeated fixed-input outputs are deterministic | PARTIAL | Python regeneration is byte-identical across two fresh copies (85 files). The CLI repeat-run and Rust determinism tests are written but not executed. |
+| G06 | Zero mandatory constraint losses in tested cases | NOT DEMONSTRATED (Rust) | Oracle invariant test: 200 seeded random requests, no losses. The 12 valid fixtures were compared with stored expectations, not separately checked for retention. Rust audit tests not executed. |
+| G07 | Zero unauthorized role changes | NOT DEMONSTRATED (Rust) | The oracle copies roles from input, so the property holds by construction there. Rust audit test not executed. |
+| G08 | Token budgets independently verified | PARTIAL | Oracle arithmetic verified by hand on the fixtures (M01.1). Rust agreement with the oracle not executed. Contract validation from M01.1 carried forward: inputs are unchanged (determinism check). |
+| G09 | Unmeasured metrics explicitly identified | PARTIAL | `rendered_context_tokens` added to the receipt's unmeasured list (U1). No Rust receipt has been produced; the runner checks for the entry. |
+| G10 | Clean archive extraction and checksum verification | Verified at packaging | See the packaging summary for the M01.2 archive. |
 
 ## Executed checks
 
 | Check | Command | Result | Evidence |
 |---|---|---|---|
-| Fixture generation | `tools/fixtures/build_fixtures.py` | Exit 0. 12 valid requests, 7 tasks, 19 invalid requests, tokenizer payloads. | `evidence/fixture_and_oracle_generation.txt` |
-| Oracle expectations | `tools/oracle/regenerate_expected.py` | Exit 0. Each invalid fixture produced its intended layer, code, and item identifier: 0 mismatches. | same |
-| Oracle unit and property tests | `python3 -m unittest discover -s . -p 'test_*.py' -v` in `tools/oracle` | Exit 0. 20 tests pass. | `evidence/oracle_unittest.txt` |
-| Greedy against brute force | inside the oracle suite | 240 of 242 feasible seeded instances attained the optimum `[E]` | same |
-| SQLite migrations | `tools/validate/sqlite_migration_check.py` | Exit 0. 21 of 21 checks pass: schema version 2, idempotent reapplication, 18 constraint rejections, cascade deletion. | `evidence/sqlite_migration_check.json`, `.exit` |
-| Contract validation | `tools/validate/validate_contracts.js` with ajv 6 | Exit 0. 12 valid requests, 7 tasks, and 31 expectations validate. Only `invalid_schema` fails the request schema, as designed. | `evidence/contract_validation.json`, `.exit` |
-| Rust syntax scan | `rparser.py` over 20 source and 6 test files | 26 files parse. This checks syntax only; it does not type-check or borrow-check. | `evidence/rust_syntax_scan.txt` |
-| Architecture rendering | `dot -Tsvg docs/architecture.dot` | Exit 0. 18 nodes. | `docs/architecture.svg` |
-| Toolchain probe | `curl` and filesystem search | No toolchain; DNS failures. | `evidence/toolchain_probe.txt` |
+| Static name and import check | `tools/review/static_check.py` | 26 files, 153 crate public names, 0 findings, 0 lexer rejections | `evidence/static_check_after.json` |
+| Static check negative controls | planted errors in a scratch copy | duplicate import, unresolved module, unused import, unresolved function, unresolved name: all detected | recorded in the M01.2 changelog |
+| SQLite migrations | `tools/validate/sqlite_migration_check.py` | 21 of 21 on SQLite 3.45.1; 14 of those are constraint rejections | `evidence/sqlite_migration_check.json` |
+| SQLite persistence (mirror) | `tools/validate/sqlite_persistence_check.py` | 16 of 16: tamper detection, newer-schema refusal, reproduction flags, cascade, determinism, versioning | `evidence/sqlite_persistence_check.json`; `rust_executed: false` |
+| Tokenizer wire conformance | `tools/validate/tokenizer_conformance.py` | 29 of 29 against documented formats, fixtures and adapter source; negative control (`add_special` set to true) fails exactly `llamacpp_sends_add_special_false` | `evidence/tokenizer_conformance.json`; no server contacted |
+| Regeneration determinism | `tools/validate/determinism_check.py` | 85 fixture and schema files: matches committed baseline; two fresh regenerations identical | `evidence/determinism_check.json` |
+| Oracle suite | `python3 -m unittest` in `tools/oracle` | 20 tests, OK | `evidence/oracle_unittest.txt` |
 
-## Worked checks (hand verification)
+Interpretation: the SQLite and persistence checks test the schema and a Python mirror of `src/storage.rs`. The tokenizer check tests the adapter's wire fields as text, against documented formats. The static check is lexical. None of these executes Rust.
 
-Hand calculation for `basic_profile`: 40 bytes give 10 tokens and a 12-token charge. Evidence `ev-1` is 200 bytes of passage inside a 56-byte envelope, so it is 256 bytes, 64 tokens, and a 66-token charge. Mandatory charges total 34 of the 157 available, leaving 123. Greedy admits `h1` (44) and `ev-1` (66), leaving 13. The fractional bound adds 13 of `tool-search` (300000 × 13 / 32 = 121875) to 1466666, giving 1588541. The gap is 10⁶ × 121875 / 1588541 = 76721. Each value matches the oracle output `[N]`.
+## Rust test inventory (not executed)
 
-Boundary: `exact_boundary` has mandatory charges of 24 equal to capacity 24 and assembles. `one_short_boundary` has capacity 23 and blocks `[N]`.
+| File | Test functions |
+|---|---|
+| `tests/audit_and_storage.rs` | 4 |
+| `tests/budget_and_bounds.rs` | 7 |
+| `tests/cli.rs` | 8 |
+| `tests/invariants.rs` | 1 |
+| `tests/qualification.rs` | 2 |
+| `tests/tokenizer_adapters.rs` | 3 |
+| Total | 25 |
 
-Margin: 10 tokens with margin 150000 gives ⌈11.5⌉ = 12 padded tokens and a 14-token charge. The 5-token current request gives ⌈5.75⌉ = 6 and an 8-token charge `[N]`.
+## Corrections to earlier records
 
-## Defects found in M01 and corrected
+| Earlier statement | Correct statement |
+|---|---|
+| "Six Rust test files (16 tests)" (M01.1) | 25 test functions in 6 files. The M01.1 count was taken before two files were written. |
+| "18 constraint rejections" (M01.1) | 14 constraint rejections among 21 checks. |
+| "Oracle: zero losses across 212 cases" (M01.1) | Zero losses across 200 seeded random requests. The 12 valid fixtures were checked for equality with stored expectations. |
+| Migration checker hashed decoded text (M01.1) | Now hashes raw file bytes, the same bytes `include_str!` embeds. No effect on the current LF-terminated files. |
 
-| Id | Defect | Correction | Verification status |
+## Source changes in M01.2 (uncompiled)
+
+| Id | File | Change | Effect |
 |---|---|---|---|
-| F1 | Zero-utility optional units could fill leftover capacity (`src/budget.rs`). | Eligibility threshold is `max(tau, 1)`; the reason is `below_minimum_utility`. | Oracle test and fixture `zero_utility`; Rust test `zero_utility_units_are_excluded_even_with_spare_capacity`. Not compiled. |
-| F2 | Query terms appearing in no document inflated lexical normalization (`src/relevance.rs`). | Such terms are ignored. | Oracle test `test_lexical_scores_follow_document_frequency_weights` `[N]`. Not compiled. |
-| F3 | Per-task token reduction divided by zero when the full-context count was zero (`src/evaluation.rs`). | Returns no value in that case. | No test reaches a zero count; guard unexercised. |
-| F4 | The server counter's exactness label did not state its scope (`src/measurement.rs`). | Parameter string records `scope=isolated_segment`. | Label change only. |
+| D2 | `src/measurement.rs` | Server isolated-segment counts are labelled `approximate` (previously `exact`). | The safety margin now applies to these counts. Receipts no longer describe isolated-segment totals as exact. |
+| U1 | `src/pipeline.rs` | `rendered_context_tokens` added to the unmeasured list. | Receipts state that no rendered-prompt count is measured. |
 
-## Limitations of this validation
+Both edits were applied with exact-match assertions and confirmed by a diff against M01.1. Neither has been compiled.
 
-1. The oracle was written by the same author as the Rust implementation and shares its assumptions. It is an independent computation of the specification, not an independent team's review. A discrepancy between the two is informative; agreement is weaker evidence than it appears.
-2. The Python tests exercise the oracle, not the Rust code. No executed evidence yet shows that the Rust crate computes the same values.
-3. Random tests use synthetic vocabulary and small instances. They do not measure real workloads.
-4. Tokenizer adapter fixtures are controlled payloads written from the published request and response formats. The token identifiers in them are synthetic. No live server was contacted.
-5. The 15 percent margin is a placeholder, not a validated error bound.
+## Defects and open issues
 
-## Next steps required to close G01 to G03
+1. The Rust crate has never been compiled. Compile errors are possible in any file, including the two edits above.
+2. The static check cannot detect type, borrow, trait-bound or lifetime errors. Passing it is not compilation.
+3. No rendered-context measurement exists. Totals are sums of isolated-segment counts plus assumed framing. This is reported as not measured (U1); implementing it is deferred to M02.
+4. The framing basis `measured` is accepted as a caller assertion. The profiler does not verify it.
+5. The CLI exposes profiled receipts only. Full-context receipts are checked only by the Rust test suite.
+6. Agreement between the Rust implementation and the Python oracle has not been demonstrated.
+7. Tokenizer adapters have not been run against a live llama.cpp or vLLM server.
+8. The 150000 ppm approximation margin is a placeholder, not a measured error bound.
+9. `Cargo.lock` is absent. It cannot be generated without network access.
+10. Clippy and rustfmt have not run.
 
-1. Provide a Rust toolchain, or enable network access to `static.rust-lang.org`, `index.crates.io`, and `static.crates.io` for an organization owner to approve.
-2. Run the commands in `BUILD.md`, record toolchain version, exit codes, and output in `evidence/`.
-3. Fix any compilation errors. Each correction must be recorded in `docs/CHANGELOG.md`.
-4. Run the Rust test suite. A failing `qualification` test is a discrepancy to investigate against the oracle, not a reason to edit the expectations.
-5. Run the Rust tests against the oracle expectations, then update the gate table.
+## Closing the blocked gates
+
+From the archive root, on a machine with a Rust toolchain:
+
+```sh
+bash tools/qualify/run_native_gates.sh
+```
+
+Return `evidence/native/` with `summary.tsv`. The runner was not executed beyond its toolchain check, because cargo is unavailable here; its syntax was checked with `bash -n`. It applies formatting to `src` and `tests`, and records the changes in `fmt_changes.diff`.
