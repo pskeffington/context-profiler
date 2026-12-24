@@ -1,0 +1,27 @@
+# Context Profiler
+
+> Rust text-context budgeting and assembly. Current interfaces: library and CLI. Native macOS qualification recorded; deployment not verified.
+
+## Canonical documents
+- [README](README.md)
+- [Agent instructions](AGENTS.md)
+- [Contributing](CONTRIBUTING.md)
+- [Build](BUILD.md)
+- [Specification](docs/SPECIFICATION.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Integration](docs/INTEGRATION.md)
+- [Deployment plan](docs/DEPLOYMENT.md)
+- [Machine-readable deployment plan](docs/deployment-plan.json)
+- [Checkpoint](CHECKPOINT.json)
+- [Roadmap](ROADMAP.md)
+- [Native evidence](evidence/native/summary.tsv)
+
+## Contracts
+- [request](contracts/context_profiler.request.v1.schema.json)
+- [receipt](contracts/context_profiler.receipt.v1.schema.json)
+- [context](contracts/context_profiler.context.v1.schema.json)
+- [task](contracts/context_profiler.task.v1.schema.json)
+- [comparison](contracts/context_profiler.comparison.v1.schema.json)
+- [qualification](contracts/context_profiler.qualification.v1.schema.json)
+
+Do not treat proposed endpoints or deployment targets as implemented. Preserve mandatory constraints and schema versions.

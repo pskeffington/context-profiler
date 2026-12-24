@@ -50,3 +50,7 @@ Open questions: whether AIO-04 is a separate service or the same database file; 
 ## Compatibility rules
 
 A change to any contract's required fields is a new schema version. The profiler's `schema` field identifies the version, and consumers must reject unknown versions. Migrations are append-only: a changed migration fails its recorded checksum. New counters must report the exactness and scope of their counts.
+
+## Deployment sequencing
+
+The initial integration is text-only through the existing library or CLI. Resolve target model and template before budgeting. A proposed HTTP wrapper and router feature flag are specified in [DEPLOYMENT.md](DEPLOYMENT.md). External contracts remain unconfirmed. Non-text payloads are not supported by the current profiler. AIO-04 retains promotion authority; Automation Supervisor coordinates durable execution, not context selection. Inference Profiler and Evaluation Engine are proposed consumers of correlated performance and quality evidence.

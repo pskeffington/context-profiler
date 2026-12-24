@@ -14,3 +14,6 @@ These rules apply to any automated coding agent working in this repository.
 10. When a check cannot run in the environment, record it as blocked with the reason, rather than omitting it.
 11. Native gate results come only from `tools/qualify/run_native_gates.sh` output in `evidence/native/`. Do not record a native result from any other source.
 12. A static or lexical check is not a compilation. Label it as such wherever it is reported.
+
+13. Follow `docs/deployment-plan.json` for proposed deployment sequencing. Confirm live interfaces before implementation. Do not bypass mandatory-budget rejection or enable production routing without authorization.
+14. Keep `llms.txt` and `CONTRIBUTING.md` aligned with canonical contracts and evidence.

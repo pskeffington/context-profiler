@@ -1,0 +1,91 @@
+{
+  "schema": "context_profiler.deployment_plan.v1",
+  "status": "PROPOSED",
+  "baseline": "d6590ddc93dc62ea8fc997698ab49016a379ef68",
+  "current_interfaces": [
+    "rust_library",
+    "cli"
+  ],
+  "target": {
+    "initial": "linux_kubernetes",
+    "candidate": "raspberry_pi_arm64",
+    "replicas": 1,
+    "service_type": "ClusterIP",
+    "cpu_request": "250m",
+    "cpu_limit": "1",
+    "memory_request": "128Mi",
+    "memory_limit": "512Mi",
+    "gpu": 0,
+    "external_exposure": false,
+    "resource_values": "provisional"
+  },
+  "proposed_endpoints": [
+    "/healthz",
+    "/readyz",
+    "/v1/profile",
+    "/metrics"
+  ],
+  "passes": [
+    {
+      "id": "M01.4",
+      "status": "PENDING",
+      "requires": [],
+      "acceptance": [
+        "reconcile G01-G10",
+        "verify archive and checksums"
+      ]
+    },
+    {
+      "id": "M02.1",
+      "status": "NOT_STARTED",
+      "requires": [
+        "M01.4"
+      ],
+      "acceptance": [
+        "Linux native qualification",
+        "live tokenizer identity and response checks"
+      ]
+    },
+    {
+      "id": "M02.2",
+      "status": "NOT_STARTED",
+      "requires": [
+        "M02.1"
+      ],
+      "acceptance": [
+        "rendered-context measurement",
+        "template framing verification"
+      ]
+    },
+    {
+      "id": "M05-router",
+      "status": "NOT_STARTED",
+      "requires": [
+        "M02.2",
+        "M03",
+        "M04",
+        "external contract confirmation"
+      ],
+      "acceptance": [
+        "text-only adapter",
+        "feature flag",
+        "safe rollback",
+        "bounded service"
+      ]
+    },
+    {
+      "id": "M06",
+      "status": "NOT_STARTED",
+      "requires": [
+        "M05-router"
+      ],
+      "acceptance": [
+        "paired performance and quality evaluation"
+      ]
+    }
+  ],
+  "promotion_authority": "AIO-04",
+  "deployment_authorization_required": true,
+  "evidence_directory": "evidence/deployment/",
+  "rollback": "disable feature flag; restore previously qualified route; never bypass mandatory-budget rejection"
+}

@@ -88,3 +88,7 @@ The runner applies formatting, executes native builds and tests, checks CLI dete
 - Prefix reuse is predicted, not an observed cache hit. Answer quality, inference latency and rendered-context token counts are not measured.
 
 See [ROADMAP.md](ROADMAP.md) for milestone sequencing.
+
+## Contributing and deployment
+
+See [CONTRIBUTING.md](CONTRIBUTING.md), [deployment plan](docs/DEPLOYMENT.md), [machine-readable deployment plan](docs/deployment-plan.json) and [llms.txt](llms.txt).
