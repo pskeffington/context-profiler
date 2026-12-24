@@ -1,0 +1,11 @@
+{
+  "schema": "context_profiler.qualification.v1",
+  "fixture": "invalid_unknown_citation",
+  "oracle": "m01.1-oracle-1",
+  "result": "rejected",
+  "rejection": {
+    "layer": "item",
+    "code": "UnknownCitation",
+    "item_id": "sys"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "valid": [
+    "basic_profile",
+    "blocked_mandatory",
+    "cited_superseded",
+    "duplicate_evidence",
+    "exact_boundary",
+    "lexical_profile",
+    "margin_profile",
+    "one_short_boundary",
+    "prefix_reuse",
+    "prefix_reuse_previous",
+    "superseded_history",
+    "zero_utility"
+  ],
+  "tasks": [
+    "basic_profile",
+    "blocked_mandatory",
+    "duplicate_evidence",
+    "exact_boundary",
+    "one_short_boundary",
+    "prefix_reuse",
+    "superseded_history"
+  ],
+  "invalid": {
+    "invalid_schema": {
+      "layer": "request",
+      "item_id": null,
+      "code": "UnsupportedSchema"
+    },
+    "invalid_empty_request_id": {
+      "layer": "request",
+      "item_id": null,
+      "code": "EmptyRequestId"
+    },
+    "invalid_zero_reserve": {
+      "layer": "request",
+      "item_id": null,
+      "code": "MissingOutputReserve"
+    },
+    "invalid_no_capacity": {
+      "layer": "request",
+      "item_id": null,
+      "code": "NoInputCapacity"
+    },
+    "invalid_policy_margin": {
+      "layer": "request",
+      "item_id": null,
+      "code": "PolicyOutOfRange"
+    },
+    "invalid_no_current_request": {
+      "layer": "request",
+      "item_id": null,
+      "code": "MissingCurrentRequest"
+    },
+    "invalid_role_for_evidence": {
+      "layer": "item",
+      "item_id": "ev-1",
+      "code": "RoleNotAllowed"
+    },
+    "invalid_origin_for_system": {
+      "layer": "item",
+      "item_id": "sys",
+      "code": "OriginNotAllowed"
+    },
+    "invalid_future_turn": {
+      "layer": "item",
+      "item_id": "late",
+      "code": "FutureTurn"
+    },
+    "invalid_unknown_citation": {
+      "layer": "item",
+      "item_id": "sys",
+      "code": "UnknownCitation"
+    },
+    "invalid_empty_content": {
+      "layer": "item",
+      "item_id": "ev-1",
+      "code": "EmptyContent"
+    },
+    "invalid_duplicate_id": {
+      "layer": "item",
+      "item_id": "ev-1",
+      "code": "DuplicateId"
+    },
+    "invalid_optional_instruction": {
+      "layer": "item",
+      "item_id": "sys",
+      "code": "OptionalRequiredItem"
+    },
+    "invalid_evidence_without_source": {
+      "layer": "item",
+      "item_id": "ev-1",
+      "code": "InvalidSourceId"
+    },
+    "invalid_supersede_forward": {
+      "layer": "item",
+      "item_id": "ev-1",
+      "code": "InvalidSupersession"
+    },
+    "invalid_turn_order": {
+      "layer": "item",
+      "item_id": "c2",
+      "code": "TurnOutOfOrder"
+    },
+    "invalid_relevance_range": {
+      "layer": "item",
+      "item_id": "ev-1",
+      "code": "RelevanceOutOfRange"
+    },
+    "invalid_unexpected_citation": {
+      "layer": "item",
+      "item_id": "ev-1",
+      "code": "UnexpectedCitation"
+    },
+    "invalid_unexpected_source": {
+      "layer": "item",
+      "item_id": "conv-src",
+      "code": "UnexpectedSourceId"
+    }
+  }
+}

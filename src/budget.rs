@@ -79,10 +79,11 @@ pub fn allocate(units: &[BudgetUnit], capacity_tokens: u64, policy: &Policy) -> 
     }
 
     let residual = capacity_tokens - mandatory_charged_tokens;
+    let threshold = policy.minimum_utility_ppm.max(1);
     let mut eligible: Vec<&BudgetUnit> = optional
         .iter()
         .copied()
-        .filter(|unit| unit.utility_ppm >= policy.minimum_utility_ppm)
+        .filter(|unit| unit.utility_ppm >= threshold)
         .collect();
     eligible.sort_by(|left, right| compare_rank(policy.ranking, left, right));
     let mut remaining = residual;
@@ -125,7 +126,7 @@ pub fn allocate(units: &[BudgetUnit], capacity_tokens: u64, policy: &Policy) -> 
             / utility_upper_bound_ppm.max(1),
     };
     for unit in optional {
-        let reason = if unit.utility_ppm < policy.minimum_utility_ppm {
+        let reason = if unit.utility_ppm < threshold {
             Reason::BelowMinimumUtility
         } else {
             Reason::BudgetExhausted

@@ -1,0 +1,115 @@
+{
+  "summary": {
+    "sqlite_version": "3.45.1",
+    "checks": 21,
+    "passed": 21,
+    "failed": 0
+  },
+  "results": [
+    {
+      "check": "schema_version_is_2",
+      "passed": true,
+      "detail": "version=2"
+    },
+    {
+      "check": "reapplication_is_idempotent",
+      "passed": true,
+      "detail": "ledger rows=2"
+    },
+    {
+      "check": "expected_tables_present",
+      "passed": true,
+      "detail": "['experiments', 'failures', 'metrics', 'runs', 'schema_migrations', 'strategy_results']"
+    },
+    {
+      "check": "foreign_keys_enforced",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "valid_rows_accepted",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "integer_value_round_trips",
+      "passed": true,
+      "detail": "147"
+    },
+    {
+      "check": "reject_empty_experiment_name",
+      "passed": true,
+      "detail": "IntegrityError: CHECK constraint failed: length(name) > 0"
+    },
+    {
+      "check": "reject_duplicate_experiment_version",
+      "passed": true,
+      "detail": "IntegrityError: UNIQUE constraint failed: experiments.name, experiments.version"
+    },
+    {
+      "check": "reject_invalid_specification_json",
+      "passed": true,
+      "detail": "IntegrityError: CHECK constraint failed: json_valid(specification_json)"
+    },
+    {
+      "check": "reject_unknown_evidence_class",
+      "passed": true,
+      "detail": "IntegrityError: CHECK constraint failed: evidence_class IN ('simulated', 'live_inference')"
+    },
+    {
+      "check": "reject_short_report_hash",
+      "passed": true,
+      "detail": "IntegrityError: CHECK constraint failed: length(report_sha256) = 64"
+    },
+    {
+      "check": "reject_unknown_outcome",
+      "passed": true,
+      "detail": "IntegrityError: CHECK constraint failed: outcome IN ('assembled', 'over_budget', 'blocked')"
+    },
+    {
+      "check": "reject_text_in_integer_run_id",
+      "passed": true,
+      "detail": "IntegrityError: cannot store TEXT value in INTEGER column strategy_results.run_id"
+    },
+    {
+      "check": "reject_not_measured_with_value",
+      "passed": true,
+      "detail": "IntegrityError: CHECK constraint failed: (status = 'not_measured') = (value IS NULL)"
+    },
+    {
+      "check": "reject_measured_without_value",
+      "passed": true,
+      "detail": "IntegrityError: CHECK constraint failed: (status = 'not_measured') = (value IS NULL)"
+    },
+    {
+      "check": "reject_measured_with_reason",
+      "passed": true,
+      "detail": "IntegrityError: CHECK constraint failed: (status = 'not_measured') = (reason IS NOT NULL)"
+    },
+    {
+      "check": "reject_metric_without_strategy_result",
+      "passed": true,
+      "detail": "IntegrityError: FOREIGN KEY constraint failed"
+    },
+    {
+      "check": "reject_unknown_failure_code",
+      "passed": true,
+      "detail": "IntegrityError: CHECK constraint failed: code IN ('over_budget', 'blocked', 'unexpected_outcome', 'fact_lost', 'audit_violation')"
+    },
+    {
+      "check": "reject_failure_without_strategy_result",
+      "passed": true,
+      "detail": "IntegrityError: FOREIGN KEY constraint failed"
+    },
+    {
+      "check": "reject_text_in_strict_integer_column",
+      "passed": true,
+      "detail": "IntegrityError: cannot store TEXT value in INTEGER column metrics.value"
+    },
+    {
+      "check": "run_deletion_cascades",
+      "passed": true,
+      "detail": "{\"runs\": 0, \"strategy_results\": 0, \"metrics\": 0, \"failures\": 0}"
+    }
+  ]
+}

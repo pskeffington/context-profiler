@@ -1,0 +1,11 @@
+{
+  "schema": "context_profiler.qualification.v1",
+  "fixture": "invalid_relevance_range",
+  "oracle": "m01.1-oracle-1",
+  "result": "rejected",
+  "rejection": {
+    "layer": "item",
+    "code": "RelevanceOutOfRange",
+    "item_id": "ev-1"
+  }
+}

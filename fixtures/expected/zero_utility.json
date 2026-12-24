@@ -1,0 +1,169 @@
+{
+  "schema": "context_profiler.qualification.v1",
+  "fixture": "zero_utility",
+  "oracle": "m01.1-oracle-1",
+  "result": "normalized",
+  "counter": {
+    "name": "utf8_bytes_heuristic",
+    "bytes_per_token": 4
+  },
+  "strategies": {
+    "full_context": {
+      "outcome": "assembled",
+      "budget": {
+        "input_capacity_tokens": 250,
+        "charged_input_tokens": 81,
+        "mandatory_charged_tokens": 24,
+        "optional_charged_tokens": 54,
+        "input_tokens": 81
+      },
+      "items": [
+        {
+          "id": "sys",
+          "decision": "retained",
+          "reason": "full_context",
+          "tokens": 10,
+          "charged_tokens": 12,
+          "utility_ppm": null,
+          "recency_ppm": 666666,
+          "related_ids": []
+        },
+        {
+          "id": "ev-zero",
+          "decision": "retained",
+          "reason": "full_context",
+          "tokens": 25,
+          "charged_tokens": 27,
+          "utility_ppm": null,
+          "recency_ppm": 800000,
+          "related_ids": []
+        },
+        {
+          "id": "ev-high",
+          "decision": "retained",
+          "reason": "full_context",
+          "tokens": 25,
+          "charged_tokens": 27,
+          "utility_ppm": null,
+          "recency_ppm": 800000,
+          "related_ids": []
+        },
+        {
+          "id": "current",
+          "decision": "retained",
+          "reason": "full_context",
+          "tokens": 10,
+          "charged_tokens": 12,
+          "utility_ppm": null,
+          "recency_ppm": 1000000,
+          "related_ids": []
+        }
+      ],
+      "selection": null,
+      "prefix": {
+        "stable_segments": 1,
+        "stable_tokens": 12,
+        "stable_sha256": "1ab40a8cf3a1345cf777ee051eb61d44caf4c3ac5937c28a2a94334d62591a55",
+        "reuse": null
+      }
+    },
+    "profiled": {
+      "outcome": "assembled",
+      "budget": {
+        "input_capacity_tokens": 250,
+        "charged_input_tokens": 54,
+        "mandatory_charged_tokens": 24,
+        "optional_charged_tokens": 27,
+        "input_tokens": 54
+      },
+      "items": [
+        {
+          "id": "sys",
+          "decision": "retained",
+          "reason": "mandatory",
+          "tokens": 10,
+          "charged_tokens": 12,
+          "utility_ppm": null,
+          "recency_ppm": 666666,
+          "related_ids": []
+        },
+        {
+          "id": "ev-zero",
+          "decision": "excluded",
+          "reason": "below_minimum_utility",
+          "tokens": 25,
+          "charged_tokens": 27,
+          "utility_ppm": 0,
+          "recency_ppm": 800000,
+          "related_ids": []
+        },
+        {
+          "id": "ev-high",
+          "decision": "retained",
+          "reason": "selected",
+          "tokens": 25,
+          "charged_tokens": 27,
+          "utility_ppm": 500000,
+          "recency_ppm": 800000,
+          "related_ids": []
+        },
+        {
+          "id": "current",
+          "decision": "retained",
+          "reason": "mandatory",
+          "tokens": 10,
+          "charged_tokens": 12,
+          "utility_ppm": null,
+          "recency_ppm": 1000000,
+          "related_ids": []
+        }
+      ],
+      "selection": {
+        "ranking": "density",
+        "minimum_utility_ppm": 0,
+        "eligible_units": 1,
+        "admitted_units": 1,
+        "admitted_utility_ppm": 500000,
+        "utility_upper_bound_ppm": 500000,
+        "maximum_gap_ppm": 0
+      },
+      "prefix": {
+        "stable_segments": 1,
+        "stable_tokens": 12,
+        "stable_sha256": "1ab40a8cf3a1345cf777ee051eb61d44caf4c3ac5937c28a2a94334d62591a55",
+        "reuse": null
+      }
+    }
+  },
+  "messages": [
+    {
+      "item_id": "sys",
+      "role": "system",
+      "trust": "trusted",
+      "source_ids": [],
+      "content": "System: rank evidence. System: rank evid"
+    },
+    {
+      "item_id": "ev-high",
+      "role": "tool",
+      "trust": "untrusted",
+      "source_ids": [
+        "doc-high"
+      ],
+      "content": "[[evidence doc-high untrusted a49ceffc]]\nPassage with high relevance. Passage wit\n[[end a49ceffc]]"
+    },
+    {
+      "item_id": "current",
+      "role": "user",
+      "trust": "trusted",
+      "source_ids": [],
+      "content": "Question: rank? Question: rank? Question"
+    }
+  ],
+  "citations": [
+    {
+      "source_id": "doc-high",
+      "carrier_item_id": "ev-high"
+    }
+  ]
+}

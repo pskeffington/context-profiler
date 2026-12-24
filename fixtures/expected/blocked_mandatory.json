@@ -1,0 +1,107 @@
+{
+  "schema": "context_profiler.qualification.v1",
+  "fixture": "blocked_mandatory",
+  "oracle": "m01.1-oracle-1",
+  "result": "normalized",
+  "counter": {
+    "name": "utf8_bytes_heuristic",
+    "bytes_per_token": 4
+  },
+  "strategies": {
+    "full_context": {
+      "outcome": "over_budget",
+      "budget": {
+        "input_capacity_tokens": 110,
+        "charged_input_tokens": 153,
+        "mandatory_charged_tokens": 114,
+        "optional_charged_tokens": 36,
+        "input_tokens": 153
+      },
+      "items": [
+        {
+          "id": "sys",
+          "decision": "retained",
+          "reason": "full_context",
+          "tokens": 100,
+          "charged_tokens": 102,
+          "utility_ppm": null,
+          "recency_ppm": 666666,
+          "related_ids": []
+        },
+        {
+          "id": "ev-1",
+          "decision": "retained",
+          "reason": "full_context",
+          "tokens": 34,
+          "charged_tokens": 36,
+          "utility_ppm": null,
+          "recency_ppm": 800000,
+          "related_ids": []
+        },
+        {
+          "id": "current",
+          "decision": "retained",
+          "reason": "full_context",
+          "tokens": 10,
+          "charged_tokens": 12,
+          "utility_ppm": null,
+          "recency_ppm": 1000000,
+          "related_ids": []
+        }
+      ],
+      "selection": null,
+      "prefix": {
+        "stable_segments": 1,
+        "stable_tokens": 102,
+        "stable_sha256": "6d547210ee05adad9229156855f2e79535afd865f4d8cb82a81b09f084f5fe12",
+        "reuse": null
+      }
+    },
+    "profiled": {
+      "outcome": "blocked",
+      "budget": {
+        "input_capacity_tokens": 110,
+        "charged_input_tokens": 117,
+        "mandatory_charged_tokens": 114,
+        "optional_charged_tokens": 0,
+        "input_tokens": 117
+      },
+      "items": [
+        {
+          "id": "sys",
+          "decision": "withheld",
+          "reason": "mandatory",
+          "tokens": 100,
+          "charged_tokens": 102,
+          "utility_ppm": null,
+          "recency_ppm": 666666,
+          "related_ids": []
+        },
+        {
+          "id": "ev-1",
+          "decision": "withheld",
+          "reason": "not_evaluated",
+          "tokens": 34,
+          "charged_tokens": 36,
+          "utility_ppm": 900000,
+          "recency_ppm": 800000,
+          "related_ids": []
+        },
+        {
+          "id": "current",
+          "decision": "withheld",
+          "reason": "mandatory",
+          "tokens": 10,
+          "charged_tokens": 12,
+          "utility_ppm": null,
+          "recency_ppm": 1000000,
+          "related_ids": []
+        }
+      ],
+      "selection": null,
+      "prefix": null
+    }
+  },
+  "messages": [],
+  "citations": []
+}

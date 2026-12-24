@@ -1,0 +1,24 @@
+{
+  "compiled": [
+    "context_profiler.comparison.v1",
+    "context_profiler.context.v1",
+    "context_profiler.qualification.v1",
+    "context_profiler.receipt.v1",
+    "context_profiler.request.v1",
+    "context_profiler.task.v1"
+  ],
+  "checks": {
+    "valid_requests_pass": 12,
+    "invalid_requests_failing_schema": [
+      "invalid_schema"
+    ],
+    "tasks_pass": 7,
+    "expectations_pass": 31,
+    "expected_totals": {
+      "requests": 12,
+      "tasks": 7,
+      "expectations": 31
+    }
+  },
+  "failures": []
+}

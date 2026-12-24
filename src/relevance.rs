@@ -76,7 +76,9 @@ pub fn lexical_relevance(
             .values()
             .filter(|document| document.contains(term))
             .count() as u64;
-        weights.insert(term.as_str(), PPM / frequency.max(1));
+        if frequency > 0 {
+            weights.insert(term.as_str(), PPM / frequency);
+        }
     }
     let total: u64 = weights.values().sum();
     let mut relevance = BTreeMap::new();

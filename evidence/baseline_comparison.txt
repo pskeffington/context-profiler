@@ -1,0 +1,140 @@
+UNCHANGED  .gitattributes
+CHANGED    .gitignore
+UNCHANGED  Cargo.toml
+UNCHANGED  migrations/0001_experiments.sql
+UNCHANGED  migrations/0002_measurements.sql
+UNCHANGED  src/assembly.rs
+UNCHANGED  src/audit.rs
+CHANGED    src/budget.rs
+UNCHANGED  src/compaction.rs
+UNCHANGED  src/contract/comparison.rs
+UNCHANGED  src/contract/context.rs
+UNCHANGED  src/contract/mod.rs
+UNCHANGED  src/contract/receipt.rs
+UNCHANGED  src/contract/request.rs
+UNCHANGED  src/encoding.rs
+UNCHANGED  src/error.rs
+CHANGED    src/evaluation.rs
+UNCHANGED  src/ingestion.rs
+UNCHANGED  src/lib.rs
+UNCHANGED  src/main.rs
+CHANGED    src/measurement.rs
+UNCHANGED  src/pipeline.rs
+UNCHANGED  src/prefix.rs
+CHANGED    src/relevance.rs
+UNCHANGED  src/storage.rs
+summary: unchanged=20 changed=5 removed=0 added=113
+# added files:
+AGENTS.md
+BUILD.md
+README.md
+contracts/context_profiler.comparison.v1.schema.json
+contracts/context_profiler.context.v1.schema.json
+contracts/context_profiler.qualification.v1.schema.json
+contracts/context_profiler.receipt.v1.schema.json
+contracts/context_profiler.request.v1.schema.json
+contracts/context_profiler.task.v1.schema.json
+docs/CHANGELOG.md
+docs/SPECIFICATION.md
+evidence/contract_validation.exit
+evidence/contract_validation.json
+evidence/contract_validation.stderr
+evidence/fixture_and_oracle_generation.txt
+evidence/oracle_unittest.txt
+evidence/rust_syntax_scan.txt
+evidence/sqlite_migration_check.exit
+evidence/sqlite_migration_check.json
+evidence/sqlite_migration_check.stderr
+evidence/toolchain_probe.txt
+fixtures/expected/basic_profile.json
+fixtures/expected/blocked_mandatory.json
+fixtures/expected/cited_superseded.json
+fixtures/expected/duplicate_evidence.json
+fixtures/expected/exact_boundary.json
+fixtures/expected/invalid_duplicate_id.json
+fixtures/expected/invalid_empty_content.json
+fixtures/expected/invalid_empty_request_id.json
+fixtures/expected/invalid_evidence_without_source.json
+fixtures/expected/invalid_future_turn.json
+fixtures/expected/invalid_no_capacity.json
+fixtures/expected/invalid_no_current_request.json
+fixtures/expected/invalid_optional_instruction.json
+fixtures/expected/invalid_origin_for_system.json
+fixtures/expected/invalid_policy_margin.json
+fixtures/expected/invalid_relevance_range.json
+fixtures/expected/invalid_role_for_evidence.json
+fixtures/expected/invalid_schema.json
+fixtures/expected/invalid_supersede_forward.json
+fixtures/expected/invalid_turn_order.json
+fixtures/expected/invalid_unexpected_citation.json
+fixtures/expected/invalid_unexpected_source.json
+fixtures/expected/invalid_unknown_citation.json
+fixtures/expected/invalid_zero_reserve.json
+fixtures/expected/lexical_profile.json
+fixtures/expected/margin_profile.json
+fixtures/expected/one_short_boundary.json
+fixtures/expected/prefix_reuse.json
+fixtures/expected/prefix_reuse_previous.json
+fixtures/expected/superseded_history.json
+fixtures/expected/zero_utility.json
+fixtures/manifest.json
+fixtures/requests/basic_profile.json
+fixtures/requests/blocked_mandatory.json
+fixtures/requests/cited_superseded.json
+fixtures/requests/duplicate_evidence.json
+fixtures/requests/exact_boundary.json
+fixtures/requests/invalid_duplicate_id.json
+fixtures/requests/invalid_empty_content.json
+fixtures/requests/invalid_empty_request_id.json
+fixtures/requests/invalid_evidence_without_source.json
+fixtures/requests/invalid_future_turn.json
+fixtures/requests/invalid_no_capacity.json
+fixtures/requests/invalid_no_current_request.json
+fixtures/requests/invalid_optional_instruction.json
+fixtures/requests/invalid_origin_for_system.json
+fixtures/requests/invalid_policy_margin.json
+fixtures/requests/invalid_relevance_range.json
+fixtures/requests/invalid_role_for_evidence.json
+fixtures/requests/invalid_schema.json
+fixtures/requests/invalid_supersede_forward.json
+fixtures/requests/invalid_turn_order.json
+fixtures/requests/invalid_unexpected_citation.json
+fixtures/requests/invalid_unexpected_source.json
+fixtures/requests/invalid_unknown_citation.json
+fixtures/requests/invalid_zero_reserve.json
+fixtures/requests/lexical_profile.json
+fixtures/requests/margin_profile.json
+fixtures/requests/one_short_boundary.json
+fixtures/requests/prefix_reuse.json
+fixtures/requests/prefix_reuse_previous.json
+fixtures/requests/superseded_history.json
+fixtures/requests/zero_utility.json
+fixtures/tasks/basic_profile.json
+fixtures/tasks/blocked_mandatory.json
+fixtures/tasks/duplicate_evidence.json
+fixtures/tasks/exact_boundary.json
+fixtures/tasks/one_short_boundary.json
+fixtures/tasks/prefix_reuse.json
+fixtures/tasks/superseded_history.json
+fixtures/tokenizer/input.json
+fixtures/tokenizer/llamacpp/models_other_model.json
+fixtures/tokenizer/llamacpp/models_response.json
+fixtures/tokenizer/llamacpp/tokenize_request.json
+fixtures/tokenizer/llamacpp/tokenize_response.json
+fixtures/tokenizer/vllm/models_other_model.json
+fixtures/tokenizer/vllm/models_response.json
+fixtures/tokenizer/vllm/tokenize_request.json
+fixtures/tokenizer/vllm/tokenize_response.json
+tests/audit_and_storage.rs
+tests/budget_and_bounds.rs
+tests/cli.rs
+tests/invariants.rs
+tests/qualification.rs
+tests/tokenizer_adapters.rs
+tools/contracts/build_schemas.py
+tools/fixtures/build_fixtures.py
+tools/oracle/context_oracle.py
+tools/oracle/regenerate_expected.py
+tools/oracle/test_oracle.py
+tools/validate/sqlite_migration_check.py
+tools/validate/validate_contracts.js

@@ -1,0 +1,149 @@
+{
+  "schema": "context_profiler.qualification.v1",
+  "fixture": "margin_profile",
+  "oracle": "m01.1-oracle-1",
+  "result": "normalized",
+  "counter": {
+    "name": "utf8_bytes_heuristic",
+    "bytes_per_token": 4
+  },
+  "strategies": {
+    "full_context": {
+      "outcome": "assembled",
+      "budget": {
+        "input_capacity_tokens": 80,
+        "charged_input_tokens": 55,
+        "mandatory_charged_tokens": 22,
+        "optional_charged_tokens": 30,
+        "input_tokens": 48
+      },
+      "items": [
+        {
+          "id": "sys",
+          "decision": "retained",
+          "reason": "full_context",
+          "tokens": 10,
+          "charged_tokens": 14,
+          "utility_ppm": null,
+          "recency_ppm": 666666,
+          "related_ids": []
+        },
+        {
+          "id": "ev-1",
+          "decision": "retained",
+          "reason": "full_context",
+          "tokens": 24,
+          "charged_tokens": 30,
+          "utility_ppm": null,
+          "recency_ppm": 800000,
+          "related_ids": []
+        },
+        {
+          "id": "current",
+          "decision": "retained",
+          "reason": "full_context",
+          "tokens": 5,
+          "charged_tokens": 8,
+          "utility_ppm": null,
+          "recency_ppm": 1000000,
+          "related_ids": []
+        }
+      ],
+      "selection": null,
+      "prefix": {
+        "stable_segments": 1,
+        "stable_tokens": 12,
+        "stable_sha256": "3ebcd8fdc48b8239352a7cf0cb1ca30cf914b27cf943b30690c52967b0c71575",
+        "reuse": null
+      }
+    },
+    "profiled": {
+      "outcome": "assembled",
+      "budget": {
+        "input_capacity_tokens": 80,
+        "charged_input_tokens": 55,
+        "mandatory_charged_tokens": 22,
+        "optional_charged_tokens": 30,
+        "input_tokens": 48
+      },
+      "items": [
+        {
+          "id": "sys",
+          "decision": "retained",
+          "reason": "mandatory",
+          "tokens": 10,
+          "charged_tokens": 14,
+          "utility_ppm": null,
+          "recency_ppm": 666666,
+          "related_ids": []
+        },
+        {
+          "id": "ev-1",
+          "decision": "retained",
+          "reason": "selected",
+          "tokens": 24,
+          "charged_tokens": 30,
+          "utility_ppm": 500000,
+          "recency_ppm": 800000,
+          "related_ids": []
+        },
+        {
+          "id": "current",
+          "decision": "retained",
+          "reason": "mandatory",
+          "tokens": 5,
+          "charged_tokens": 8,
+          "utility_ppm": null,
+          "recency_ppm": 1000000,
+          "related_ids": []
+        }
+      ],
+      "selection": {
+        "ranking": "density",
+        "minimum_utility_ppm": 0,
+        "eligible_units": 1,
+        "admitted_units": 1,
+        "admitted_utility_ppm": 500000,
+        "utility_upper_bound_ppm": 500000,
+        "maximum_gap_ppm": 0
+      },
+      "prefix": {
+        "stable_segments": 1,
+        "stable_tokens": 12,
+        "stable_sha256": "3ebcd8fdc48b8239352a7cf0cb1ca30cf914b27cf943b30690c52967b0c71575",
+        "reuse": null
+      }
+    }
+  },
+  "messages": [
+    {
+      "item_id": "sys",
+      "role": "system",
+      "trust": "trusted",
+      "source_ids": [],
+      "content": "System: margin check. System: margin che"
+    },
+    {
+      "item_id": "ev-1",
+      "role": "tool",
+      "trust": "untrusted",
+      "source_ids": [
+        "doc-m"
+      ],
+      "content": "[[evidence doc-m untrusted 73c5806c]]\nEvidence sample for margin arithmetic. E\n[[end 73c5806c]]"
+    },
+    {
+      "item_id": "current",
+      "role": "user",
+      "trust": "trusted",
+      "source_ids": [],
+      "content": "Margin question? Mar"
+    }
+  ],
+  "citations": [
+    {
+      "source_id": "doc-m",
+      "carrier_item_id": "ev-1"
+    }
+  ]
+}

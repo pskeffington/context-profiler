@@ -1,0 +1,11 @@
+{
+  "schema": "context_profiler.qualification.v1",
+  "fixture": "invalid_duplicate_id",
+  "oracle": "m01.1-oracle-1",
+  "result": "rejected",
+  "rejection": {
+    "layer": "item",
+    "code": "DuplicateId",
+    "item_id": "ev-1"
+  }
+}

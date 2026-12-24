@@ -123,7 +123,7 @@ pub fn compare_tasks(
                 receipt,
             });
         }
-        let token_reduction = profiled.audit.as_ref().map(|_| {
+        let token_reduction = profiled.audit.as_ref().and_then(|_| {
             measure_reduction(full_context.input_tokens.count, profiled.input_tokens.count)
         });
         let mut failures = collect_failures(Strategy::FullContext, task, &full_context);
@@ -237,13 +237,16 @@ fn measure_facts(facts: &[Fact], context: &AssembledContext) -> Retention {
     }
 }
 
-fn measure_reduction(full_context_tokens: u64, profiled_tokens: u64) -> TokenReduction {
+fn measure_reduction(full_context_tokens: u64, profiled_tokens: u64) -> Option<TokenReduction> {
+    if full_context_tokens == 0 {
+        return None;
+    }
     let baseline = full_context_tokens as i64;
     let tokens = baseline - profiled_tokens as i64;
-    TokenReduction {
+    Some(TokenReduction {
         tokens,
         ppm: tokens * PPM as i64 / baseline,
-    }
+    })
 }
 
 fn collect_failures(
@@ -345,8 +348,7 @@ fn aggregate_reduction(comparisons: &[&TaskComparison]) -> AggregateReduction {
         tasks: comparisons.len() as u64,
         full_context_tokens,
         profiled_tokens,
-        reduction: (full_context_tokens > 0)
-            .then(|| measure_reduction(full_context_tokens, profiled_tokens)),
+        reduction: measure_reduction(full_context_tokens, profiled_tokens),
     }
 }
 

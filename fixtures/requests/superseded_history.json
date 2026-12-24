@@ -1,0 +1,105 @@
+{
+  "schema": "context_profiler.request.v1",
+  "request_id": "superseded_history",
+  "model": {
+    "name": "fixture-model",
+    "context_window_tokens": 300,
+    "framing": {
+      "tokens_per_message": 2,
+      "tokens_per_request": 3,
+      "basis": "assumed"
+    }
+  },
+  "output_reserve_tokens": 50,
+  "policy": {
+    "ranking": "density",
+    "minimum_utility_ppm": 0,
+    "recency_half_life_turns": 4,
+    "approximation_margin_ppm": 0
+  },
+  "items": [
+    {
+      "id": "sys",
+      "kind": "system_instruction",
+      "role": "system",
+      "provenance": {
+        "origin": "operator"
+      },
+      "turn": 0,
+      "content": {
+        "type": "inline",
+        "text": "System: follow the latest instruction. S"
+      }
+    },
+    {
+      "id": "h1",
+      "kind": "conversation",
+      "role": "user",
+      "provenance": {
+        "origin": "user"
+      },
+      "turn": 1,
+      "content": {
+        "type": "inline",
+        "text": "Use metric alpha for reporting. Use metric alpha for reporti"
+      }
+    },
+    {
+      "id": "h2",
+      "kind": "conversation",
+      "role": "user",
+      "provenance": {
+        "origin": "user"
+      },
+      "turn": 2,
+      "content": {
+        "type": "inline",
+        "text": "Follow-up instruction: use metric beta instead. Follow-up in"
+      },
+      "supersedes": [
+        "h1"
+      ]
+    },
+    {
+      "id": "h2a",
+      "kind": "conversation",
+      "role": "assistant",
+      "provenance": {
+        "origin": "model"
+      },
+      "turn": 2,
+      "content": {
+        "type": "inline",
+        "text": "Acknowledged: metric beta will be used. Acknowledged: metric beta will be used. "
+      }
+    },
+    {
+      "id": "ev-z",
+      "kind": "evidence",
+      "role": "tool",
+      "provenance": {
+        "origin": "retrieval",
+        "source_id": "doc-z"
+      },
+      "turn": 2,
+      "content": {
+        "type": "inline",
+        "text": "Supporting note on metric beta. Supporting note on metric beta. Supporting note on metric beta. Supp"
+      },
+      "relevance_ppm": 500000
+    },
+    {
+      "id": "current",
+      "kind": "current_request",
+      "role": "user",
+      "provenance": {
+        "origin": "user"
+      },
+      "turn": 3,
+      "content": {
+        "type": "inline",
+        "text": "Which metric should the report use? Whic"
+      }
+    }
+  ]
+}

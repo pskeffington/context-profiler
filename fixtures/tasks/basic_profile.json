@@ -1,0 +1,132 @@
+{
+  "schema": "context_profiler.task.v1",
+  "task_id": "basic_profile",
+  "description": "Optional evidence competes for remaining capacity.",
+  "expected_outcome": "assembled",
+  "facts": [
+    {
+      "fact_id": "f-ev1",
+      "text": "Passage A: cache latency metric measured per shard."
+    }
+  ],
+  "request": {
+    "schema": "context_profiler.request.v1",
+    "request_id": "basic_profile",
+    "model": {
+      "name": "fixture-model",
+      "context_window_tokens": 200,
+      "framing": {
+        "tokens_per_message": 2,
+        "tokens_per_request": 3,
+        "basis": "assumed"
+      }
+    },
+    "output_reserve_tokens": 40,
+    "policy": {
+      "ranking": "density",
+      "minimum_utility_ppm": 0,
+      "recency_half_life_turns": 4,
+      "approximation_margin_ppm": 0
+    },
+    "items": [
+      {
+        "id": "sys",
+        "kind": "system_instruction",
+        "role": "system",
+        "provenance": {
+          "origin": "operator"
+        },
+        "turn": 0,
+        "content": {
+          "type": "inline",
+          "text": "System: answer carefully and cite sources. System: answer carefully and cite sou"
+        }
+      },
+      {
+        "id": "tool-search",
+        "kind": "tool_schema",
+        "role": "developer",
+        "provenance": {
+          "origin": "operator"
+        },
+        "turn": 0,
+        "content": {
+          "type": "inline",
+          "text": "Tool schema: search(query) returns ranked passages. Tool schema: search(query) returns ranked passages. Tool schema: sea"
+        },
+        "relevance_ppm": 300000
+      },
+      {
+        "id": "h1-user",
+        "kind": "conversation",
+        "role": "user",
+        "provenance": {
+          "origin": "user"
+        },
+        "turn": 1,
+        "content": {
+          "type": "inline",
+          "text": "Earlier question about the cache layout. Earlier question ab"
+        },
+        "relevance_ppm": 200000
+      },
+      {
+        "id": "h1-assistant",
+        "kind": "conversation",
+        "role": "assistant",
+        "provenance": {
+          "origin": "model"
+        },
+        "turn": 1,
+        "content": {
+          "type": "inline",
+          "text": "Earlier answer describing the cache layout in detail. Earlier answer describing the cache layout in "
+        },
+        "relevance_ppm": 200000
+      },
+      {
+        "id": "ev-1",
+        "kind": "evidence",
+        "role": "tool",
+        "provenance": {
+          "origin": "retrieval",
+          "source_id": "doc-a"
+        },
+        "turn": 2,
+        "content": {
+          "type": "inline",
+          "text": "Passage A: cache latency metric measured per shard. Passage A: cache latency metric measured per shard. Passage A: cache latency metric measured per shard. Passage A: cache latency metric measured per"
+        },
+        "relevance_ppm": 800000
+      },
+      {
+        "id": "ev-2",
+        "kind": "evidence",
+        "role": "tool",
+        "provenance": {
+          "origin": "retrieval",
+          "source_id": "doc-b"
+        },
+        "turn": 2,
+        "content": {
+          "type": "inline",
+          "text": "Passage B: unrelated release notes for the printer driver. Passage B: unrelated release notes for the printer driver. Passage B: unrelated release notes for the printer driver. Passage B: unrelated release notes for the printer driver. Pass"
+        },
+        "relevance_ppm": 100000
+      },
+      {
+        "id": "current",
+        "kind": "current_request",
+        "role": "user",
+        "provenance": {
+          "origin": "user"
+        },
+        "turn": 3,
+        "content": {
+          "type": "inline",
+          "text": "Question: what is the cache latency metr"
+        }
+      }
+    ]
+  }
+}

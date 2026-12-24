@@ -1,0 +1,11 @@
+{
+  "schema": "context_profiler.qualification.v1",
+  "fixture": "invalid_no_current_request",
+  "oracle": "m01.1-oracle-1",
+  "result": "rejected",
+  "rejection": {
+    "layer": "request",
+    "code": "MissingCurrentRequest",
+    "item_id": null
+  }
+}

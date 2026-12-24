@@ -1,0 +1,76 @@
+{
+  "schema": "context_profiler.request.v1",
+  "request_id": "duplicate_evidence",
+  "model": {
+    "name": "fixture-model",
+    "context_window_tokens": 300,
+    "framing": {
+      "tokens_per_message": 2,
+      "tokens_per_request": 3,
+      "basis": "assumed"
+    }
+  },
+  "output_reserve_tokens": 50,
+  "policy": {
+    "ranking": "density",
+    "minimum_utility_ppm": 0,
+    "recency_half_life_turns": 4,
+    "approximation_margin_ppm": 0
+  },
+  "items": [
+    {
+      "id": "sys",
+      "kind": "system_instruction",
+      "role": "system",
+      "provenance": {
+        "origin": "operator"
+      },
+      "turn": 0,
+      "content": {
+        "type": "inline",
+        "text": "System: deduplicate evidence. System: de"
+      }
+    },
+    {
+      "id": "ev-1",
+      "kind": "evidence",
+      "role": "tool",
+      "provenance": {
+        "origin": "retrieval",
+        "source_id": "doc-a"
+      },
+      "turn": 1,
+      "content": {
+        "type": "inline",
+        "text": "Shared passage about the replicated index. Shared passage about the replicated index. Shared passage about the replicate"
+      }
+    },
+    {
+      "id": "ev-2",
+      "kind": "evidence",
+      "role": "tool",
+      "provenance": {
+        "origin": "retrieval",
+        "source_id": "doc-b"
+      },
+      "turn": 1,
+      "content": {
+        "type": "inline",
+        "text": "Shared passage about the replicated index. Shared passage about the replicated index. Shared passage about the replicate"
+      }
+    },
+    {
+      "id": "current",
+      "kind": "current_request",
+      "role": "user",
+      "provenance": {
+        "origin": "user"
+      },
+      "turn": 2,
+      "content": {
+        "type": "inline",
+        "text": "Which index is replicated? Which index i"
+      }
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "schema": "context_profiler.qualification.v1",
+  "fixture": "lexical_profile",
+  "oracle": "m01.1-oracle-1",
+  "result": "normalized",
+  "counter": {
+    "name": "utf8_bytes_heuristic",
+    "bytes_per_token": 4
+  },
+  "strategies": {
+    "full_context": {
+      "outcome": "assembled",
+      "budget": {
+        "input_capacity_tokens": 250,
+        "charged_input_tokens": 125,
+        "mandatory_charged_tokens": 30,
+        "optional_charged_tokens": 92,
+        "input_tokens": 125
+      },
+      "items": [
+        {
+          "id": "sys",
+          "decision": "retained",
+          "reason": "full_context",
+          "tokens": 15,
+          "charged_tokens": 17,
+          "utility_ppm": null,
+          "recency_ppm": 666666,
+          "related_ids": []
+        },
+        {
+          "id": "ev-a",
+          "decision": "retained",
+          "reason": "full_context",
+          "tokens": 34,
+          "charged_tokens": 36,
+          "utility_ppm": null,
+          "recency_ppm": 800000,
+          "related_ids": []
+        },
+        {
+          "id": "ev-b",
+          "decision": "retained",
+          "reason": "full_context",
+          "tokens": 30,
+          "charged_tokens": 32,
+          "utility_ppm": null,
+          "recency_ppm": 800000,
+          "related_ids": []
+        },
+        {
+          "id": "ev-c",
+          "decision": "retained",
+          "reason": "full_context",
+          "tokens": 22,
+          "charged_tokens": 24,
+          "utility_ppm": null,
+          "recency_ppm": 800000,
+          "related_ids": []
+        },
+        {
+          "id": "current",
+          "decision": "retained",
+          "reason": "full_context",
+          "tokens": 11,
+          "charged_tokens": 13,
+          "utility_ppm": null,
+          "recency_ppm": 1000000,
+          "related_ids": []
+        }
+      ],
+      "selection": null,
+      "prefix": {
+        "stable_segments": 1,
+        "stable_tokens": 17,
+        "stable_sha256": "dce62926cbacea7dd5fbaef300dda542a23fa3f9595165db269ac1bfe9067d97",
+        "reuse": null
+      }
+    },
+    "profiled": {
+      "outcome": "assembled",
+      "budget": {
+        "input_capacity_tokens": 250,
+        "charged_input_tokens": 93,
+        "mandatory_charged_tokens": 30,
+        "optional_charged_tokens": 60,
+        "input_tokens": 93
+      },
+      "items": [
+        {
+          "id": "sys",
+          "decision": "retained",
+          "reason": "mandatory",
+          "tokens": 15,
+          "charged_tokens": 17,
+          "utility_ppm": null,
+          "recency_ppm": 666666,
+          "related_ids": []
+        },
+        {
+          "id": "ev-a",
+          "decision": "retained",
+          "reason": "selected",
+          "tokens": 34,
+          "charged_tokens": 36,
+          "utility_ppm": 1000000,
+          "recency_ppm": 800000,
+          "related_ids": []
+        },
+        {
+          "id": "ev-b",
+          "decision": "excluded",
+          "reason": "below_minimum_utility",
+          "tokens": 30,
+          "charged_tokens": 32,
+          "utility_ppm": 0,
+          "recency_ppm": 800000,
+          "related_ids": []
+        },
+        {
+          "id": "ev-c",
+          "decision": "retained",
+          "reason": "selected",
+          "tokens": 22,
+          "charged_tokens": 24,
+          "utility_ppm": 200000,
+          "recency_ppm": 800000,
+          "related_ids": []
+        },
+        {
+          "id": "current",
+          "decision": "retained",
+          "reason": "mandatory",
+          "tokens": 11,
+          "charged_tokens": 13,
+          "utility_ppm": null,
+          "recency_ppm": 1000000,
+          "related_ids": []
+        }
+      ],
+      "selection": {
+        "ranking": "density",
+        "minimum_utility_ppm": 0,
+        "eligible_units": 2,
+        "admitted_units": 2,
+        "admitted_utility_ppm": 1200000,
+        "utility_upper_bound_ppm": 1200000,
+        "maximum_gap_ppm": 0
+      },
+      "prefix": {
+        "stable_segments": 1,
+        "stable_tokens": 17,
+        "stable_sha256": "dce62926cbacea7dd5fbaef300dda542a23fa3f9595165db269ac1bfe9067d97",
+        "reuse": null
+      }
+    }
+  },
+  "messages": [
+    {
+      "item_id": "sys",
+      "role": "system",
+      "trust": "trusted",
+      "source_ids": [],
+      "content": "System: answer from evidence. System: answer from evidence. "
+    },
+    {
+      "item_id": "ev-a",
+      "role": "tool",
+      "trust": "untrusted",
+      "source_ids": [
+        "doc-a"
+      ],
+      "content": "[[evidence doc-a untrusted f6a73076]]\nCache latency metric results: the latency metric is stable for the cache tier.\n[[end f6a73076]]"
+    },
+    {
+      "item_id": "ev-c",
+      "role": "tool",
+      "trust": "untrusted",
+      "source_ids": [
+        "doc-c"
+      ],
+      "content": "[[evidence doc-c untrusted f4655a12]]\nLatency budgets for batch jobs.\n[[end f4655a12]]"
+    },
+    {
+      "item_id": "current",
+      "role": "user",
+      "trust": "trusted",
+      "source_ids": [],
+      "content": "What is the latency metric for the cache?"
+    }
+  ],
+  "citations": [
+    {
+      "source_id": "doc-a",
+      "carrier_item_id": "ev-a"
+    },
+    {
+      "source_id": "doc-c",
+      "carrier_item_id": "ev-c"
+    }
+  ]
+}

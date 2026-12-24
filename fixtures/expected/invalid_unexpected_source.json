@@ -1,0 +1,11 @@
+{
+  "schema": "context_profiler.qualification.v1",
+  "fixture": "invalid_unexpected_source",
+  "oracle": "m01.1-oracle-1",
+  "result": "rejected",
+  "rejection": {
+    "layer": "item",
+    "code": "UnexpectedSourceId",
+    "item_id": "conv-src"
+  }
+}

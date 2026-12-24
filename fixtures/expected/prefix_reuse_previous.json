@@ -1,0 +1,169 @@
+{
+  "schema": "context_profiler.qualification.v1",
+  "fixture": "prefix_reuse_previous",
+  "oracle": "m01.1-oracle-1",
+  "result": "normalized",
+  "counter": {
+    "name": "utf8_bytes_heuristic",
+    "bytes_per_token": 4
+  },
+  "strategies": {
+    "full_context": {
+      "outcome": "assembled",
+      "budget": {
+        "input_capacity_tokens": 250,
+        "charged_input_tokens": 76,
+        "mandatory_charged_tokens": 24,
+        "optional_charged_tokens": 49,
+        "input_tokens": 76
+      },
+      "items": [
+        {
+          "id": "sys",
+          "decision": "retained",
+          "reason": "full_context",
+          "tokens": 10,
+          "charged_tokens": 12,
+          "utility_ppm": null,
+          "recency_ppm": 666666,
+          "related_ids": []
+        },
+        {
+          "id": "tool-search",
+          "decision": "retained",
+          "reason": "full_context",
+          "tokens": 30,
+          "charged_tokens": 32,
+          "utility_ppm": null,
+          "recency_ppm": 666666,
+          "related_ids": []
+        },
+        {
+          "id": "h1",
+          "decision": "retained",
+          "reason": "full_context",
+          "tokens": 15,
+          "charged_tokens": 17,
+          "utility_ppm": null,
+          "recency_ppm": 800000,
+          "related_ids": []
+        },
+        {
+          "id": "current",
+          "decision": "retained",
+          "reason": "full_context",
+          "tokens": 10,
+          "charged_tokens": 12,
+          "utility_ppm": null,
+          "recency_ppm": 1000000,
+          "related_ids": []
+        }
+      ],
+      "selection": null,
+      "prefix": {
+        "stable_segments": 2,
+        "stable_tokens": 44,
+        "stable_sha256": "a49ee8aeccca8143a6b6f364fec5bed9f4a36053c6d89433d1057b3f22992b34",
+        "reuse": null
+      }
+    },
+    "profiled": {
+      "outcome": "assembled",
+      "budget": {
+        "input_capacity_tokens": 250,
+        "charged_input_tokens": 76,
+        "mandatory_charged_tokens": 24,
+        "optional_charged_tokens": 49,
+        "input_tokens": 76
+      },
+      "items": [
+        {
+          "id": "sys",
+          "decision": "retained",
+          "reason": "mandatory",
+          "tokens": 10,
+          "charged_tokens": 12,
+          "utility_ppm": null,
+          "recency_ppm": 666666,
+          "related_ids": []
+        },
+        {
+          "id": "tool-search",
+          "decision": "retained",
+          "reason": "selected",
+          "tokens": 30,
+          "charged_tokens": 32,
+          "utility_ppm": 300000,
+          "recency_ppm": 666666,
+          "related_ids": []
+        },
+        {
+          "id": "h1",
+          "decision": "retained",
+          "reason": "selected",
+          "tokens": 15,
+          "charged_tokens": 17,
+          "utility_ppm": 1000000,
+          "recency_ppm": 800000,
+          "related_ids": []
+        },
+        {
+          "id": "current",
+          "decision": "retained",
+          "reason": "mandatory",
+          "tokens": 10,
+          "charged_tokens": 12,
+          "utility_ppm": null,
+          "recency_ppm": 1000000,
+          "related_ids": []
+        }
+      ],
+      "selection": {
+        "ranking": "density",
+        "minimum_utility_ppm": 0,
+        "eligible_units": 2,
+        "admitted_units": 2,
+        "admitted_utility_ppm": 1300000,
+        "utility_upper_bound_ppm": 1300000,
+        "maximum_gap_ppm": 0
+      },
+      "prefix": {
+        "stable_segments": 2,
+        "stable_tokens": 44,
+        "stable_sha256": "a49ee8aeccca8143a6b6f364fec5bed9f4a36053c6d89433d1057b3f22992b34",
+        "reuse": null
+      }
+    }
+  },
+  "messages": [
+    {
+      "item_id": "sys",
+      "role": "system",
+      "trust": "trusted",
+      "source_ids": [],
+      "content": "System: stable instructions. System: sta"
+    },
+    {
+      "item_id": "tool-search",
+      "role": "developer",
+      "trust": "trusted",
+      "source_ids": [],
+      "content": "Tool schema: search(query) returns ranked passages. Tool schema: search(query) returns ranked passages. Tool schema: sea"
+    },
+    {
+      "item_id": "h1",
+      "role": "user",
+      "trust": "trusted",
+      "source_ids": [],
+      "content": "Earlier question about the cache layout. Earlier question ab"
+    },
+    {
+      "item_id": "current",
+      "role": "user",
+      "trust": "trusted",
+      "source_ids": [],
+      "content": "Previous question? Previous question? Pr"
+    }
+  ],
+  "citations": []
+}

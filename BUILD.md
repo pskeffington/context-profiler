@@ -1,44 +1,53 @@
-# Build instructions
+# Build and verification guide
 
-Status: `IMPLEMENTED_UNVERIFIED`. No Rust toolchain has compiled this source. See `CHECKPOINT.json`.
+Status: `IMPLEMENTED_UNVERIFIED`. The Rust crate has not been compiled. The Python tools and SQL have been executed; see `docs/VALIDATION.md`.
 
 ## Requirements
 
-- Rust and Cargo. The manifest and standard-library calls imply 1.74 or newer; this is untested, and dependencies may need a newer toolchain.
-- A C compiler, because `rusqlite` builds its bundled SQLite.
-- crates.io access or vendored crates for the first build. `Cargo.lock` is not included; commit the one Cargo generates.
+Rust and Cargo, edition 2021. The toolchain version was not determined; use a current stable release. A C compiler is required because `rusqlite` builds its bundled SQLite. Network access is required for the first build to resolve crates. Integration tests bind to 127.0.0.1 only.
 
-| Crate | Requirement | Features | Default features |
-|---|---|---|---|
-| `clap` | `4.5` | derive | yes |
-| `rusqlite` | `0.37` | bundled | yes |
-| `serde` | `1.0` | derive | yes |
-| `serde_json` | `1.0` |  | yes |
-| `sha2` | `0.10` |  | yes |
-| `thiserror` | `2.0` |  | yes |
-| `ureq` | `3.0` | json | no |
+Dependencies (`Cargo.toml`): `clap` 4.5 (derive), `rusqlite` 0.37 (bundled), `serde` 1.0 (derive), `serde_json` 1.0, `sha2` 0.10, `thiserror` 2.0, `ureq` 3.0 (json feature, default features off).
 
-## Commands
+Python 3.12 standard library for `tools/`. Node.js with ajv 6 for `tools/validate/validate_contracts.js` (`NODE_PATH` must point to the ajv installation).
+
+## Native build (not yet executed)
 
 ```sh
-sha256sum -c SHA256SUMS
+cargo generate-lockfile
+cargo fmt --check
 cargo build
-cargo clippy --all-targets
-cargo run -- migrate --database experiments.sqlite
-cargo run -- profile --request request.json --context-out context.json
-cargo run -- compare --tasks tasks --database experiments.sqlite --experiment m01
+cargo build --release
+cargo clippy --all-targets -- -D warnings
+cargo test
 ```
 
-`request.json` and the `tasks` directory are inputs you supply; no fixtures are included. `cargo test` currently runs zero tests.
+Record the output of each command, the toolchain version, and the exit codes in `docs/VALIDATION.md` before claiming any gate.
 
-Exit codes: `0` success, `1` error, `2` invalid arguments, `3` mandatory context exceeds capacity, `4` comparison rejected.
+## Tests
 
-## Python tools
+| File | Coverage | Status |
+|---|---|---|
+| `tests/qualification.rs` | Every valid fixture against the oracle; every invalid fixture against its intended code; repeat determinism | not executed |
+| `tests/invariants.rs` | 150 seeded random requests against profiler invariants and audit | not executed |
+| `tests/budget_and_bounds.rs` | Bound examples, exact capacity boundary, zero-utility rule, recency, canonicalization, prefix hashing | not executed |
+| `tests/audit_and_storage.rs` | Clean audit, tamper detection, comparison acceptance, database reproduction | not executed |
+| `tests/cli.rs` | Exit codes 0, 1, 2, 3; previous-receipt round trip; migrate and compare | not executed |
+| `tests/tokenizer_adapters.rs` | llama.cpp and vLLM request payloads, responses, model refusal, via a loopback mock server | not executed |
 
-Python 3 standard library only. This checks syntax and nothing else, and it treats Rust comments as errors:
+## Independent checks (executed)
 
 ```sh
-python3 tools/rustcheck/rparser.py $(find src -name '*.rs')
+python3 tools/fixtures/build_fixtures.py
+python3 tools/oracle/regenerate_expected.py
+cd tools/oracle && python3 -m unittest discover -s . -p 'test_*.py' -v
+python3 tools/validate/sqlite_migration_check.py
+python3 tools/contracts/build_schemas.py
+NODE_PATH=/path/to/node_modules node tools/validate/validate_contracts.js
+python3 tools/package/build_archive.py
 ```
 
-`tools/rustcheck/rcheck.py` is unfinished, has no entry point and has never been run on this crate.
+`tools/rustcheck/rparser.py` checks syntax only. It is not a compiler and does not establish that any Rust code compiles.
+
+## Exit codes of the CLI
+
+`profile` and `compare` return 0 on success, 1 on error, 2 on invalid arguments (clap), 3 when mandatory context exceeds capacity, and 4 when a comparison does not pass acceptance.

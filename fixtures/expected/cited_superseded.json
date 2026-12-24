@@ -1,0 +1,184 @@
+{
+  "schema": "context_profiler.qualification.v1",
+  "fixture": "cited_superseded",
+  "oracle": "m01.1-oracle-1",
+  "result": "normalized",
+  "counter": {
+    "name": "utf8_bytes_heuristic",
+    "bytes_per_token": 4
+  },
+  "strategies": {
+    "full_context": {
+      "outcome": "assembled",
+      "budget": {
+        "input_capacity_tokens": 250,
+        "charged_input_tokens": 126,
+        "mandatory_charged_tokens": 29,
+        "optional_charged_tokens": 94,
+        "input_tokens": 126
+      },
+      "items": [
+        {
+          "id": "sys",
+          "decision": "retained",
+          "reason": "full_context",
+          "tokens": 15,
+          "charged_tokens": 17,
+          "utility_ppm": null,
+          "recency_ppm": 571428,
+          "related_ids": []
+        },
+        {
+          "id": "ev-old",
+          "decision": "retained",
+          "reason": "full_context",
+          "tokens": 45,
+          "charged_tokens": 47,
+          "utility_ppm": null,
+          "recency_ppm": 666666,
+          "related_ids": []
+        },
+        {
+          "id": "ev-new",
+          "decision": "retained",
+          "reason": "full_context",
+          "tokens": 45,
+          "charged_tokens": 47,
+          "utility_ppm": null,
+          "recency_ppm": 800000,
+          "related_ids": []
+        },
+        {
+          "id": "current",
+          "decision": "retained",
+          "reason": "full_context",
+          "tokens": 10,
+          "charged_tokens": 12,
+          "utility_ppm": null,
+          "recency_ppm": 1000000,
+          "related_ids": []
+        }
+      ],
+      "selection": null,
+      "prefix": {
+        "stable_segments": 1,
+        "stable_tokens": 17,
+        "stable_sha256": "f9d6dc2b9cdee22c66dcbeee02f075677799791a19aeccbb79cc81db475a0439",
+        "reuse": null
+      }
+    },
+    "profiled": {
+      "outcome": "assembled",
+      "budget": {
+        "input_capacity_tokens": 250,
+        "charged_input_tokens": 126,
+        "mandatory_charged_tokens": 76,
+        "optional_charged_tokens": 47,
+        "input_tokens": 126
+      },
+      "items": [
+        {
+          "id": "sys",
+          "decision": "retained",
+          "reason": "mandatory",
+          "tokens": 15,
+          "charged_tokens": 17,
+          "utility_ppm": null,
+          "recency_ppm": 571428,
+          "related_ids": []
+        },
+        {
+          "id": "ev-old",
+          "decision": "retained",
+          "reason": "cited_by_retained",
+          "tokens": 45,
+          "charged_tokens": 47,
+          "utility_ppm": 0,
+          "recency_ppm": 666666,
+          "related_ids": [
+            "sys"
+          ]
+        },
+        {
+          "id": "ev-new",
+          "decision": "retained",
+          "reason": "selected",
+          "tokens": 45,
+          "charged_tokens": 47,
+          "utility_ppm": 900000,
+          "recency_ppm": 800000,
+          "related_ids": []
+        },
+        {
+          "id": "current",
+          "decision": "retained",
+          "reason": "mandatory",
+          "tokens": 10,
+          "charged_tokens": 12,
+          "utility_ppm": null,
+          "recency_ppm": 1000000,
+          "related_ids": []
+        }
+      ],
+      "selection": {
+        "ranking": "density",
+        "minimum_utility_ppm": 0,
+        "eligible_units": 1,
+        "admitted_units": 1,
+        "admitted_utility_ppm": 900000,
+        "utility_upper_bound_ppm": 900000,
+        "maximum_gap_ppm": 0
+      },
+      "prefix": {
+        "stable_segments": 1,
+        "stable_tokens": 17,
+        "stable_sha256": "f9d6dc2b9cdee22c66dcbeee02f075677799791a19aeccbb79cc81db475a0439",
+        "reuse": null
+      }
+    }
+  },
+  "messages": [
+    {
+      "item_id": "sys",
+      "role": "system",
+      "trust": "trusted",
+      "source_ids": [],
+      "content": "System: cite doc-old when relevant. System: cite doc-old whe"
+    },
+    {
+      "item_id": "ev-old",
+      "role": "tool",
+      "trust": "untrusted",
+      "source_ids": [
+        "doc-old"
+      ],
+      "content": "[[evidence doc-old untrusted d1c11feb]]\nLegacy passage that the system prompt cites. Legacy passage that the system prompt cites. Legacy passage that the system\n[[end d1c11feb]]"
+    },
+    {
+      "item_id": "ev-new",
+      "role": "tool",
+      "trust": "untrusted",
+      "source_ids": [
+        "doc-new"
+      ],
+      "content": "[[evidence doc-new untrusted cd24637b]]\nReplacement passage for the legacy document. Replacement passage for the legacy document. Replacement passage for the le\n[[end cd24637b]]"
+    },
+    {
+      "item_id": "current",
+      "role": "user",
+      "trust": "trusted",
+      "source_ids": [],
+      "content": "Which passage applies? Which passage app"
+    }
+  ],
+  "citations": [
+    {
+      "source_id": "doc-old",
+      "carrier_item_id": "ev-old"
+    },
+    {
+      "source_id": "doc-new",
+      "carrier_item_id": "ev-new"
+    }
+  ]
+}

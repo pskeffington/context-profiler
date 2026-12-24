@@ -1,0 +1,672 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "context_profiler.receipt.v1",
+  "title": "Context profiler receipt v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "context_profiler.receipt.v1"
+    },
+    "tool_version": {
+      "type": "string"
+    },
+    "request_id": {
+      "type": "string"
+    },
+    "request_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "strategy": {
+      "type": "string",
+      "enum": [
+        "full_context",
+        "profiled"
+      ]
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "assembled",
+        "over_budget",
+        "blocked"
+      ]
+    },
+    "counter": {
+      "$ref": "#/definitions/counter"
+    },
+    "budget": {
+      "$ref": "#/definitions/budget"
+    },
+    "selection": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/selection"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/item"
+      }
+    },
+    "prefix": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/prefix"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "context_sha256": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "notices": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/notice"
+      }
+    },
+    "unmeasured": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/unmeasured"
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "tool_version",
+    "request_id",
+    "request_sha256",
+    "strategy",
+    "outcome",
+    "counter",
+    "budget",
+    "selection",
+    "items",
+    "prefix",
+    "context_sha256",
+    "notices",
+    "unmeasured"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "counter": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "exactness": {
+          "type": "string",
+          "enum": [
+            "exact",
+            "approximate"
+          ]
+        },
+        "parameters": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "model",
+        "exactness",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "token_count": {
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "exactness": {
+          "type": "string",
+          "enum": [
+            "exact",
+            "approximate"
+          ]
+        }
+      },
+      "required": [
+        "count",
+        "exactness"
+      ],
+      "additionalProperties": false
+    },
+    "framing": {
+      "type": "object",
+      "properties": {
+        "tokens_per_message": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tokens_per_request": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "basis": {
+          "type": "string",
+          "enum": [
+            "assumed",
+            "measured"
+          ]
+        }
+      },
+      "required": [
+        "tokens_per_message",
+        "tokens_per_request",
+        "basis"
+      ],
+      "additionalProperties": false
+    },
+    "budget": {
+      "type": "object",
+      "properties": {
+        "context_window_tokens": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "output_reserve_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "input_capacity_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "framing": {
+          "$ref": "#/definitions/framing"
+        },
+        "applied_margin_ppm": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "input_tokens": {
+          "type": "object",
+          "properties": {
+            "count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "exactness": {
+              "type": "string",
+              "enum": [
+                "exact",
+                "approximate"
+              ]
+            }
+          },
+          "required": [
+            "count",
+            "exactness"
+          ],
+          "additionalProperties": false
+        },
+        "mandatory_charged_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "optional_charged_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "charged_input_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unused_input_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "deficit_tokens": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "context_window_tokens",
+        "output_reserve_tokens",
+        "input_capacity_tokens",
+        "framing",
+        "applied_margin_ppm",
+        "input_tokens",
+        "mandatory_charged_tokens",
+        "optional_charged_tokens",
+        "charged_input_tokens",
+        "unused_input_tokens",
+        "deficit_tokens"
+      ],
+      "additionalProperties": false
+    },
+    "selection": {
+      "type": "object",
+      "properties": {
+        "ranking": {
+          "type": "string",
+          "enum": [
+            "density",
+            "relevance"
+          ]
+        },
+        "minimum_utility_ppm": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "eligible_units": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "admitted_units": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "admitted_utility_ppm": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "utility_upper_bound_ppm": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maximum_gap_ppm": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "ranking",
+        "minimum_utility_ppm",
+        "eligible_units",
+        "admitted_units",
+        "admitted_utility_ppm",
+        "utility_upper_bound_ppm",
+        "maximum_gap_ppm"
+      ],
+      "additionalProperties": false
+    },
+    "relevance": {
+      "type": "object",
+      "properties": {
+        "ppm": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "basis": {
+          "type": "string",
+          "enum": [
+            "supplied",
+            "lexical"
+          ]
+        }
+      },
+      "required": [
+        "ppm",
+        "basis"
+      ],
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "origin": {
+          "type": "string",
+          "enum": [
+            "operator",
+            "user",
+            "model",
+            "tool",
+            "retrieval"
+          ]
+        },
+        "source_id": {
+          "type": "string"
+        },
+        "locator": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "origin"
+      ],
+      "additionalProperties": false
+    },
+    "item": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "system_instruction",
+            "tool_schema",
+            "conversation",
+            "evidence",
+            "current_request"
+          ]
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "system",
+            "developer",
+            "user",
+            "assistant",
+            "tool"
+          ]
+        },
+        "provenance": {
+          "$ref": "#/definitions/provenance"
+        },
+        "trust": {
+          "type": "string",
+          "enum": [
+            "trusted",
+            "untrusted"
+          ]
+        },
+        "turn": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mandatory": {
+          "type": "boolean"
+        },
+        "content": {
+          "type": "object",
+          "properties": {
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "sha256",
+            "bytes"
+          ],
+          "additionalProperties": false
+        },
+        "tokens": {
+          "type": "object",
+          "properties": {
+            "count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "exactness": {
+              "type": "string",
+              "enum": [
+                "exact",
+                "approximate"
+              ]
+            }
+          },
+          "required": [
+            "count",
+            "exactness"
+          ],
+          "additionalProperties": false
+        },
+        "charged_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "recency_ppm": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "relevance": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/relevance"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "utility_ppm": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "retained",
+            "excluded",
+            "withheld"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "enum": [
+            "mandatory",
+            "mandatory_turn",
+            "cited_by_retained",
+            "selected",
+            "full_context",
+            "superseded",
+            "duplicate",
+            "below_minimum_utility",
+            "budget_exhausted",
+            "not_evaluated"
+          ]
+        },
+        "related_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "role",
+        "provenance",
+        "trust",
+        "turn",
+        "mandatory",
+        "content",
+        "tokens",
+        "charged_tokens",
+        "recency_ppm",
+        "relevance",
+        "utility_ppm",
+        "decision",
+        "reason",
+        "related_ids"
+      ],
+      "additionalProperties": false
+    },
+    "prefix": {
+      "type": "object",
+      "properties": {
+        "segments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "item_id": {
+                "type": "string"
+              },
+              "chain_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "tokens": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "item_id",
+              "chain_sha256",
+              "tokens"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "stable_segments": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "stable_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "stable_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reuse": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "previous_request_id": {
+                  "type": "string"
+                },
+                "reusable_segments": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "reusable_tokens": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "remaining_tokens": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "cache_hit": {
+                  "type": "string",
+                  "enum": [
+                    "measured",
+                    "not_measured"
+                  ]
+                }
+              },
+              "required": [
+                "previous_request_id",
+                "reusable_segments",
+                "reusable_tokens",
+                "remaining_tokens",
+                "cache_hit"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "segments",
+        "stable_segments",
+        "stable_tokens",
+        "stable_sha256",
+        "reuse"
+      ],
+      "additionalProperties": false
+    },
+    "notice": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "approximate_token_counts",
+            "assumed_framing",
+            "counter_model_mismatch",
+            "mixed_relevance_bases",
+            "superseded_item_retained"
+          ]
+        },
+        "item_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "detail": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "item_ids",
+        "detail"
+      ],
+      "additionalProperties": false
+    },
+    "unmeasured": {
+      "type": "object",
+      "properties": {
+        "metric": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "metric",
+        "reason"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

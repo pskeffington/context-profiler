@@ -1,0 +1,225 @@
+{
+  "schema": "context_profiler.qualification.v1",
+  "fixture": "superseded_history",
+  "oracle": "m01.1-oracle-1",
+  "result": "normalized",
+  "counter": {
+    "name": "utf8_bytes_heuristic",
+    "bytes_per_token": 4
+  },
+  "strategies": {
+    "full_context": {
+      "outcome": "assembled",
+      "budget": {
+        "input_capacity_tokens": 250,
+        "charged_input_tokens": 124,
+        "mandatory_charged_tokens": 24,
+        "optional_charged_tokens": 97,
+        "input_tokens": 124
+      },
+      "items": [
+        {
+          "id": "sys",
+          "decision": "retained",
+          "reason": "full_context",
+          "tokens": 10,
+          "charged_tokens": 12,
+          "utility_ppm": null,
+          "recency_ppm": 571428,
+          "related_ids": []
+        },
+        {
+          "id": "h1",
+          "decision": "retained",
+          "reason": "full_context",
+          "tokens": 15,
+          "charged_tokens": 17,
+          "utility_ppm": null,
+          "recency_ppm": 666666,
+          "related_ids": []
+        },
+        {
+          "id": "h2",
+          "decision": "retained",
+          "reason": "full_context",
+          "tokens": 15,
+          "charged_tokens": 17,
+          "utility_ppm": null,
+          "recency_ppm": 800000,
+          "related_ids": []
+        },
+        {
+          "id": "h2a",
+          "decision": "retained",
+          "reason": "full_context",
+          "tokens": 20,
+          "charged_tokens": 22,
+          "utility_ppm": null,
+          "recency_ppm": 800000,
+          "related_ids": []
+        },
+        {
+          "id": "ev-z",
+          "decision": "retained",
+          "reason": "full_context",
+          "tokens": 39,
+          "charged_tokens": 41,
+          "utility_ppm": null,
+          "recency_ppm": 800000,
+          "related_ids": []
+        },
+        {
+          "id": "current",
+          "decision": "retained",
+          "reason": "full_context",
+          "tokens": 10,
+          "charged_tokens": 12,
+          "utility_ppm": null,
+          "recency_ppm": 1000000,
+          "related_ids": []
+        }
+      ],
+      "selection": null,
+      "prefix": {
+        "stable_segments": 1,
+        "stable_tokens": 12,
+        "stable_sha256": "f50727cdfe865de2c75f218cbfb0b2d32bd8c88f6f898dca82923b0c73aa048b",
+        "reuse": null
+      }
+    },
+    "profiled": {
+      "outcome": "assembled",
+      "budget": {
+        "input_capacity_tokens": 250,
+        "charged_input_tokens": 107,
+        "mandatory_charged_tokens": 24,
+        "optional_charged_tokens": 80,
+        "input_tokens": 107
+      },
+      "items": [
+        {
+          "id": "sys",
+          "decision": "retained",
+          "reason": "mandatory",
+          "tokens": 10,
+          "charged_tokens": 12,
+          "utility_ppm": null,
+          "recency_ppm": 571428,
+          "related_ids": []
+        },
+        {
+          "id": "h1",
+          "decision": "excluded",
+          "reason": "superseded",
+          "tokens": 15,
+          "charged_tokens": 17,
+          "utility_ppm": null,
+          "recency_ppm": 666666,
+          "related_ids": [
+            "h2"
+          ]
+        },
+        {
+          "id": "h2",
+          "decision": "retained",
+          "reason": "selected",
+          "tokens": 15,
+          "charged_tokens": 17,
+          "utility_ppm": 1000000,
+          "recency_ppm": 800000,
+          "related_ids": []
+        },
+        {
+          "id": "h2a",
+          "decision": "retained",
+          "reason": "selected",
+          "tokens": 20,
+          "charged_tokens": 22,
+          "utility_ppm": 1000000,
+          "recency_ppm": 800000,
+          "related_ids": []
+        },
+        {
+          "id": "ev-z",
+          "decision": "retained",
+          "reason": "selected",
+          "tokens": 39,
+          "charged_tokens": 41,
+          "utility_ppm": 500000,
+          "recency_ppm": 800000,
+          "related_ids": []
+        },
+        {
+          "id": "current",
+          "decision": "retained",
+          "reason": "mandatory",
+          "tokens": 10,
+          "charged_tokens": 12,
+          "utility_ppm": null,
+          "recency_ppm": 1000000,
+          "related_ids": []
+        }
+      ],
+      "selection": {
+        "ranking": "density",
+        "minimum_utility_ppm": 0,
+        "eligible_units": 2,
+        "admitted_units": 2,
+        "admitted_utility_ppm": 1500000,
+        "utility_upper_bound_ppm": 1500000,
+        "maximum_gap_ppm": 0
+      },
+      "prefix": {
+        "stable_segments": 1,
+        "stable_tokens": 12,
+        "stable_sha256": "f50727cdfe865de2c75f218cbfb0b2d32bd8c88f6f898dca82923b0c73aa048b",
+        "reuse": null
+      }
+    }
+  },
+  "messages": [
+    {
+      "item_id": "sys",
+      "role": "system",
+      "trust": "trusted",
+      "source_ids": [],
+      "content": "System: follow the latest instruction. S"
+    },
+    {
+      "item_id": "h2",
+      "role": "user",
+      "trust": "trusted",
+      "source_ids": [],
+      "content": "Follow-up instruction: use metric beta instead. Follow-up in"
+    },
+    {
+      "item_id": "h2a",
+      "role": "assistant",
+      "trust": "untrusted",
+      "source_ids": [],
+      "content": "Acknowledged: metric beta will be used. Acknowledged: metric beta will be used. "
+    },
+    {
+      "item_id": "ev-z",
+      "role": "tool",
+      "trust": "untrusted",
+      "source_ids": [
+        "doc-z"
+      ],
+      "content": "[[evidence doc-z untrusted 60606bbd]]\nSupporting note on metric beta. Supporting note on metric beta. Supporting note on metric beta. Supp\n[[end 60606bbd]]"
+    },
+    {
+      "item_id": "current",
+      "role": "user",
+      "trust": "trusted",
+      "source_ids": [],
+      "content": "Which metric should the report use? Whic"
+    }
+  ],
+  "citations": [
+    {
+      "source_id": "doc-z",
+      "carrier_item_id": "ev-z"
+    }
+  ]
+}

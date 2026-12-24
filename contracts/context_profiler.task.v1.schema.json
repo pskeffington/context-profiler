@@ -1,0 +1,304 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "context_profiler.task.v1",
+  "title": "Context profiler comparison task v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "context_profiler.task.v1"
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "expected_outcome": {
+      "type": "string",
+      "enum": [
+        "assembled",
+        "over_budget",
+        "blocked"
+      ]
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/fact"
+      }
+    },
+    "request": {
+      "$ref": "#/definitions/request"
+    },
+    "previous_request": {
+      "$ref": "#/definitions/request"
+    }
+  },
+  "required": [
+    "schema",
+    "task_id",
+    "description",
+    "expected_outcome",
+    "request"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "framing": {
+      "type": "object",
+      "properties": {
+        "tokens_per_message": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tokens_per_request": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "basis": {
+          "type": "string",
+          "enum": [
+            "assumed",
+            "measured"
+          ]
+        }
+      },
+      "required": [
+        "tokens_per_message",
+        "tokens_per_request",
+        "basis"
+      ],
+      "additionalProperties": false
+    },
+    "model": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "context_window_tokens": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "framing": {
+          "$ref": "#/definitions/framing"
+        }
+      },
+      "required": [
+        "name",
+        "context_window_tokens",
+        "framing"
+      ],
+      "additionalProperties": false
+    },
+    "policy": {
+      "type": "object",
+      "properties": {
+        "ranking": {
+          "type": "string",
+          "enum": [
+            "density",
+            "relevance"
+          ]
+        },
+        "minimum_utility_ppm": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "recency_half_life_turns": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "approximation_margin_ppm": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "origin": {
+          "type": "string",
+          "enum": [
+            "operator",
+            "user",
+            "model",
+            "tool",
+            "retrieval"
+          ]
+        },
+        "source_id": {
+          "type": "string"
+        },
+        "locator": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "origin"
+      ],
+      "additionalProperties": false
+    },
+    "item": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "system_instruction",
+            "tool_schema",
+            "conversation",
+            "evidence",
+            "current_request"
+          ]
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "system",
+            "developer",
+            "user",
+            "assistant",
+            "tool"
+          ]
+        },
+        "provenance": {
+          "$ref": "#/definitions/provenance"
+        },
+        "turn": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mandatory": {
+          "type": "boolean"
+        },
+        "relevance_ppm": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "supersedes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "cites": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "content": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "inline"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type",
+                "text"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "file"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              },
+              "required": [
+                "type",
+                "path",
+                "sha256"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "role",
+        "provenance",
+        "turn",
+        "content"
+      ],
+      "additionalProperties": false
+    },
+    "request": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "context_profiler.request.v1"
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "model": {
+          "$ref": "#/definitions/model"
+        },
+        "output_reserve_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "policy": {
+          "$ref": "#/definitions/policy"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/item"
+          }
+        }
+      },
+      "required": [
+        "schema",
+        "request_id",
+        "model",
+        "output_reserve_tokens",
+        "items"
+      ],
+      "additionalProperties": false
+    },
+    "fact": {
+      "type": "object",
+      "properties": {
+        "fact_id": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "fact_id",
+        "text"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "model": "fixture-model",
+  "prompt": "The quick brown fox jumps over the lazy dog.",
+  "add_special_tokens": false
+}

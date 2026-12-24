@@ -1,0 +1,90 @@
+{
+  "schema": "context_profiler.request.v1",
+  "request_id": "lexical_profile",
+  "model": {
+    "name": "fixture-model",
+    "context_window_tokens": 300,
+    "framing": {
+      "tokens_per_message": 2,
+      "tokens_per_request": 3,
+      "basis": "assumed"
+    }
+  },
+  "output_reserve_tokens": 50,
+  "policy": {
+    "ranking": "density",
+    "minimum_utility_ppm": 0,
+    "recency_half_life_turns": 4,
+    "approximation_margin_ppm": 0
+  },
+  "items": [
+    {
+      "id": "sys",
+      "kind": "system_instruction",
+      "role": "system",
+      "provenance": {
+        "origin": "operator"
+      },
+      "turn": 0,
+      "content": {
+        "type": "inline",
+        "text": "System: answer from evidence. System: answer from evidence. "
+      }
+    },
+    {
+      "id": "ev-a",
+      "kind": "evidence",
+      "role": "tool",
+      "provenance": {
+        "origin": "retrieval",
+        "source_id": "doc-a"
+      },
+      "turn": 1,
+      "content": {
+        "type": "inline",
+        "text": "Cache latency metric results: the latency metric is stable for the cache tier."
+      }
+    },
+    {
+      "id": "ev-b",
+      "kind": "evidence",
+      "role": "tool",
+      "provenance": {
+        "origin": "retrieval",
+        "source_id": "doc-b"
+      },
+      "turn": 1,
+      "content": {
+        "type": "inline",
+        "text": "Unrelated printer driver notes and firmware changelog entries."
+      }
+    },
+    {
+      "id": "ev-c",
+      "kind": "evidence",
+      "role": "tool",
+      "provenance": {
+        "origin": "retrieval",
+        "source_id": "doc-c"
+      },
+      "turn": 1,
+      "content": {
+        "type": "inline",
+        "text": "Latency budgets for batch jobs."
+      }
+    },
+    {
+      "id": "current",
+      "kind": "current_request",
+      "role": "user",
+      "provenance": {
+        "origin": "user"
+      },
+      "turn": 2,
+      "content": {
+        "type": "inline",
+        "text": "What is the latency metric for the cache?"
+      }
+    }
+  ]
+}

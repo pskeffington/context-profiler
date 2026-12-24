@@ -1,0 +1,28 @@
+# command: python3 rparser.py on every Rust file in src and tests (syntax only, not a compiler)
+ok /home/claude/cp-m011/src/assembly.rs
+ok /home/claude/cp-m011/src/audit.rs
+ok /home/claude/cp-m011/src/budget.rs
+ok /home/claude/cp-m011/src/compaction.rs
+ok /home/claude/cp-m011/src/contract/comparison.rs
+ok /home/claude/cp-m011/src/contract/context.rs
+ok /home/claude/cp-m011/src/contract/mod.rs
+ok /home/claude/cp-m011/src/contract/receipt.rs
+ok /home/claude/cp-m011/src/contract/request.rs
+ok /home/claude/cp-m011/src/encoding.rs
+ok /home/claude/cp-m011/src/error.rs
+ok /home/claude/cp-m011/src/evaluation.rs
+ok /home/claude/cp-m011/src/ingestion.rs
+ok /home/claude/cp-m011/src/lib.rs
+ok /home/claude/cp-m011/src/main.rs
+ok /home/claude/cp-m011/src/measurement.rs
+ok /home/claude/cp-m011/src/pipeline.rs
+ok /home/claude/cp-m011/src/prefix.rs
+ok /home/claude/cp-m011/src/relevance.rs
+ok /home/claude/cp-m011/src/storage.rs
+ok /home/claude/cp-m011/tests/audit_and_storage.rs
+ok /home/claude/cp-m011/tests/budget_and_bounds.rs
+ok /home/claude/cp-m011/tests/cli.rs
+ok /home/claude/cp-m011/tests/invariants.rs
+ok /home/claude/cp-m011/tests/qualification.rs
+ok /home/claude/cp-m011/tests/tokenizer_adapters.rs
+exit=0

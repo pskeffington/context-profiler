@@ -1,0 +1,37 @@
+# command: python3 tools/fixtures/build_fixtures.py
+{"valid": 12, "tasks": 7, "invalid": 19}
+exit=0
+# command: python3 tools/oracle/regenerate_expected.py
+valid    basic_profile            profiled=assembled retained=5 full=over_budget
+valid    blocked_mandatory        profiled=blocked retained=0 full=over_budget
+valid    cited_superseded         profiled=assembled retained=4 full=assembled
+valid    duplicate_evidence       profiled=assembled retained=3 full=assembled
+valid    exact_boundary           profiled=assembled retained=2 full=over_budget
+valid    lexical_profile          profiled=assembled retained=4 full=assembled
+valid    margin_profile           profiled=assembled retained=3 full=assembled
+valid    one_short_boundary       profiled=blocked retained=0 full=over_budget
+valid    prefix_reuse             profiled=assembled retained=5 full=assembled
+valid    prefix_reuse_previous    profiled=assembled retained=4 full=assembled
+valid    superseded_history       profiled=assembled retained=5 full=assembled
+valid    zero_utility             profiled=assembled retained=3 full=assembled
+invalid  invalid_duplicate_id             DuplicateId
+invalid  invalid_empty_content            EmptyContent
+invalid  invalid_empty_request_id         EmptyRequestId
+invalid  invalid_evidence_without_source  InvalidSourceId
+invalid  invalid_future_turn              FutureTurn
+invalid  invalid_no_capacity              NoInputCapacity
+invalid  invalid_no_current_request       MissingCurrentRequest
+invalid  invalid_optional_instruction     OptionalRequiredItem
+invalid  invalid_origin_for_system        OriginNotAllowed
+invalid  invalid_policy_margin            PolicyOutOfRange
+invalid  invalid_relevance_range          RelevanceOutOfRange
+invalid  invalid_role_for_evidence        RoleNotAllowed
+invalid  invalid_schema                   UnsupportedSchema
+invalid  invalid_supersede_forward        InvalidSupersession
+invalid  invalid_turn_order               TurnOutOfOrder
+invalid  invalid_unexpected_citation      UnexpectedCitation
+invalid  invalid_unexpected_source        UnexpectedSourceId
+invalid  invalid_unknown_citation         UnknownCitation
+invalid  invalid_zero_reserve             MissingOutputReserve
+{"valid": 12, "invalid": 19, "intent_mismatches": 0}
+exit=0

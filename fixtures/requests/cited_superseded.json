@@ -1,0 +1,84 @@
+{
+  "schema": "context_profiler.request.v1",
+  "request_id": "cited_superseded",
+  "model": {
+    "name": "fixture-model",
+    "context_window_tokens": 300,
+    "framing": {
+      "tokens_per_message": 2,
+      "tokens_per_request": 3,
+      "basis": "assumed"
+    }
+  },
+  "output_reserve_tokens": 50,
+  "policy": {
+    "ranking": "density",
+    "minimum_utility_ppm": 0,
+    "recency_half_life_turns": 4,
+    "approximation_margin_ppm": 0
+  },
+  "items": [
+    {
+      "id": "sys",
+      "kind": "system_instruction",
+      "role": "system",
+      "provenance": {
+        "origin": "operator"
+      },
+      "turn": 0,
+      "content": {
+        "type": "inline",
+        "text": "System: cite doc-old when relevant. System: cite doc-old whe"
+      },
+      "cites": [
+        "doc-old"
+      ]
+    },
+    {
+      "id": "ev-old",
+      "kind": "evidence",
+      "role": "tool",
+      "provenance": {
+        "origin": "retrieval",
+        "source_id": "doc-old"
+      },
+      "turn": 1,
+      "content": {
+        "type": "inline",
+        "text": "Legacy passage that the system prompt cites. Legacy passage that the system prompt cites. Legacy passage that the system"
+      },
+      "relevance_ppm": 0
+    },
+    {
+      "id": "ev-new",
+      "kind": "evidence",
+      "role": "tool",
+      "provenance": {
+        "origin": "retrieval",
+        "source_id": "doc-new"
+      },
+      "turn": 2,
+      "content": {
+        "type": "inline",
+        "text": "Replacement passage for the legacy document. Replacement passage for the legacy document. Replacement passage for the le"
+      },
+      "relevance_ppm": 900000,
+      "supersedes": [
+        "ev-old"
+      ]
+    },
+    {
+      "id": "current",
+      "kind": "current_request",
+      "role": "user",
+      "provenance": {
+        "origin": "user"
+      },
+      "turn": 3,
+      "content": {
+        "type": "inline",
+        "text": "Which passage applies? Which passage app"
+      }
+    }
+  ]
+}

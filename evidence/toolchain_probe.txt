@@ -1,0 +1,9 @@
+# toolchain probe
+date_utc=2026-12-24T03:23:10Z
+curl: (6) Could not resolve host: static.rust-lang.org
+static.rust-lang.org curl_exit=6
+curl: (6) Could not resolve host: index.crates.io
+index.crates.io curl_exit=6
+rustc_on_path=none
+cargo_on_path=none
+filesystem_search=0 matches

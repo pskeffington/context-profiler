@@ -1,0 +1,41 @@
+digraph context_profiler {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=11, labelloc=t, label="Context Profiler, M01.1 architecture (components and data flow)"];
+  node [shape=box, style="rounded,filled", fillcolor="#f4f4f4", fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica", fontsize=9];
+
+  subgraph cluster_sources {
+    label="Context sources"; style=dashed; color="#888888";
+    sys [label="System instructions\n(mandatory)"];
+    tools [label="Tool schemas"];
+    history [label="Conversation history"];
+    evidence [label="Retrieved evidence\n(untrusted)"];
+    current [label="Current request\n(mandatory)"];
+  }
+
+  ingestion [label="ingestion\nvalidation, classification,\ncontent hashes", fillcolor="#dbeafe"];
+  units [label="units and ordering\ngrouping by turn and kind", fillcolor="#dbeafe"];
+  measurement [label="measurement\nheuristic counter\nor server adapter", fillcolor="#fde68a"];
+  compaction [label="compaction\nsuperseded, duplicate,\ncarriers", fillcolor="#dbeafe"];
+  relevance [label="relevance\nlexical or supplied,\nrecency, utility", fillcolor="#dbeafe"];
+  budget [label="budget\nmandatory closure, greedy,\nfractional bound and gap", fillcolor="#dbeafe"];
+  assembly [label="assembly\nevidence envelope", fillcolor="#dbeafe"];
+  prefix [label="prefix\nchain hashes, reuse", fillcolor="#dbeafe"];
+  audit [label="audit\nindependent recount,\ncitations, order, trust", fillcolor="#dcfce7"];
+  receipt [label="receipt and context\nJSON contracts", fillcolor="#fee2e2"];
+  storage [label="storage\nSQLite experiments", fillcolor="#fee2e2"];
+  evaluation [label="evaluation\ncomparison harness", fillcolor="#fee2e2"];
+  oracle [label="independent oracle\n(Python, tools/oracle)", fillcolor="#e9d5ff"];
+
+  sys -> ingestion; tools -> ingestion; history -> ingestion; evidence -> ingestion; current -> ingestion;
+  ingestion -> units -> compaction -> relevance -> budget -> assembly;
+  units -> measurement [style=dashed, label="counts"];
+  measurement -> budget [style=dashed];
+  assembly -> prefix -> receipt;
+  budget -> receipt;
+  assembly -> audit;
+  audit -> receipt [style=dashed];
+  receipt -> storage;
+  receipt -> evaluation;
+  storage -> evaluation [dir=both, style=dotted];
+  oracle -> receipt [style=dotted, color="#7c3aed", label="qualification\nexpectations"];
+}

@@ -1,0 +1,63 @@
+{
+  "schema": "context_profiler.request.v1",
+  "request_id": "margin_profile",
+  "model": {
+    "name": "fixture-model",
+    "context_window_tokens": 100,
+    "framing": {
+      "tokens_per_message": 2,
+      "tokens_per_request": 3,
+      "basis": "assumed"
+    }
+  },
+  "output_reserve_tokens": 20,
+  "policy": {
+    "ranking": "density",
+    "minimum_utility_ppm": 0,
+    "recency_half_life_turns": 4,
+    "approximation_margin_ppm": 150000
+  },
+  "items": [
+    {
+      "id": "sys",
+      "kind": "system_instruction",
+      "role": "system",
+      "provenance": {
+        "origin": "operator"
+      },
+      "turn": 0,
+      "content": {
+        "type": "inline",
+        "text": "System: margin check. System: margin che"
+      }
+    },
+    {
+      "id": "ev-1",
+      "kind": "evidence",
+      "role": "tool",
+      "provenance": {
+        "origin": "retrieval",
+        "source_id": "doc-m"
+      },
+      "turn": 1,
+      "content": {
+        "type": "inline",
+        "text": "Evidence sample for margin arithmetic. E"
+      },
+      "relevance_ppm": 500000
+    },
+    {
+      "id": "current",
+      "kind": "current_request",
+      "role": "user",
+      "provenance": {
+        "origin": "user"
+      },
+      "turn": 2,
+      "content": {
+        "type": "inline",
+        "text": "Margin question? Mar"
+      }
+    }
+  ]
+}

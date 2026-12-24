@@ -951,6 +951,18 @@ class Parser:
         open_ = self.tok.text
         close = {"(": ")", "[": "]", "{": "}"}[open_]
         self.i += 1
+        if name == "json":
+            depth = 1
+            while depth:
+                token = self.tok
+                if token.kind == "eof":
+                    self.err("unterminated json! invocation")
+                if token.kind == "punct" and token.text in "([{":
+                    depth += 1
+                elif token.kind == "punct" and token.text in ")]}":
+                    depth -= 1
+                self.i += 1
+            return N("Macro", line, name=name, args=[], named={})
         if name == "matches":
             old, self.ns = self.ns, False
             e = self.assign()

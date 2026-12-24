@@ -1,0 +1,29 @@
+# command: python3 -m unittest discover -s tools/oracle -p 'test_*.py' -v
+test_boundary_extends_only_when_prefix_occurs_in_text (test_oracle.BudgetArithmeticTests.test_boundary_extends_only_when_prefix_occurs_in_text) ... ok
+test_canonical_text_ignores_line_endings_and_edge_blank_lines (test_oracle.BudgetArithmeticTests.test_canonical_text_ignores_line_endings_and_edge_blank_lines) ... ok
+test_charge_without_margin (test_oracle.BudgetArithmeticTests.test_charge_without_margin) ... ok
+test_fractional_bound_worked_examples (test_oracle.BudgetArithmeticTests.test_fractional_bound_worked_examples) ... ok
+test_margin_never_reduces_charge (test_oracle.BudgetArithmeticTests.test_margin_never_reduces_charge) ... ok
+test_margin_rounds_up_before_framing (test_oracle.BudgetArithmeticTests.test_margin_rounds_up_before_framing) ... ok
+test_terms_are_lowercased_alphanumeric_runs (test_oracle.BudgetArithmeticTests.test_terms_are_lowercased_alphanumeric_runs) ... ok
+test_stored_expectations_match_the_oracle (test_oracle.ExpectedRecordTests.test_stored_expectations_match_the_oracle) ... ok
+test_basic_profile_selection_and_bound (test_oracle.FixtureOutcomeTests.test_basic_profile_selection_and_bound) ... ok
+test_cited_superseded_evidence_is_kept_for_its_citation (test_oracle.FixtureOutcomeTests.test_cited_superseded_evidence_is_kept_for_its_citation) ... ok
+test_duplicate_evidence_keeps_one_body_and_carries_both_sources (test_oracle.FixtureOutcomeTests.test_duplicate_evidence_keeps_one_body_and_carries_both_sources) ... ok
+test_exact_boundary_fits_and_one_token_less_blocks (test_oracle.FixtureOutcomeTests.test_exact_boundary_fits_and_one_token_less_blocks) ... ok
+test_full_context_reports_overflow_without_selection (test_oracle.FixtureOutcomeTests.test_full_context_reports_overflow_without_selection) ... ok
+test_lexical_scores_follow_document_frequency_weights (test_oracle.FixtureOutcomeTests.test_lexical_scores_follow_document_frequency_weights) ... ok
+test_margin_profile_charges (test_oracle.FixtureOutcomeTests.test_margin_profile_charges) ... ok
+test_prefix_reuse_counts_common_leading_segments (test_oracle.FixtureOutcomeTests.test_prefix_reuse_counts_common_leading_segments) ... ok
+test_superseded_turn_is_removed_and_replacement_related (test_oracle.FixtureOutcomeTests.test_superseded_turn_is_removed_and_replacement_related) ... ok
+test_zero_utility_evidence_is_excluded_despite_capacity (test_oracle.FixtureOutcomeTests.test_zero_utility_evidence_is_excluded_despite_capacity) ... ok
+test_greedy_never_exceeds_optimum_or_bound (test_oracle.RandomizedInvariantTests.test_greedy_never_exceeds_optimum_or_bound) ... 
+greedy matched the brute-force optimum in 240 of 242 feasible instances
+ok
+test_random_requests_satisfy_invariants (test_oracle.RandomizedInvariantTests.test_random_requests_satisfy_invariants) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.145s
+
+OK
+exit=0

@@ -121,7 +121,7 @@ impl ServerCounter {
                 name: name.to_owned(),
                 model: Some(model.to_owned()),
                 exactness: Exactness::Exact,
-                parameters: "special_tokens_added=false".to_owned(),
+                parameters: "special_tokens_added=false;scope=isolated_segment".to_owned(),
             },
             protocol,
             model: model.to_owned(),

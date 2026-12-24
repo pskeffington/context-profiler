@@ -1,0 +1,102 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "context_profiler.context.v1",
+  "title": "Assembled context v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "context_profiler.context.v1"
+    },
+    "request_id": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "messages": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/message"
+      }
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/citation"
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "request_id",
+    "model",
+    "messages",
+    "citations"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "message": {
+      "type": "object",
+      "properties": {
+        "item_id": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "system",
+            "developer",
+            "user",
+            "assistant",
+            "tool"
+          ]
+        },
+        "trust": {
+          "type": "string",
+          "enum": [
+            "trusted",
+            "untrusted"
+          ]
+        },
+        "source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "content": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "item_id",
+        "role",
+        "trust",
+        "content"
+      ],
+      "additionalProperties": false
+    },
+    "citation": {
+      "type": "object",
+      "properties": {
+        "source_id": {
+          "type": "string"
+        },
+        "carrier_item_id": {
+          "type": "string"
+        },
+        "locator": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "carrier_item_id"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

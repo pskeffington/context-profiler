@@ -1,0 +1,176 @@
+{
+  "schema": "context_profiler.qualification.v1",
+  "fixture": "duplicate_evidence",
+  "oracle": "m01.1-oracle-1",
+  "result": "normalized",
+  "counter": {
+    "name": "utf8_bytes_heuristic",
+    "bytes_per_token": 4
+  },
+  "strategies": {
+    "full_context": {
+      "outcome": "assembled",
+      "budget": {
+        "input_capacity_tokens": 250,
+        "charged_input_tokens": 119,
+        "mandatory_charged_tokens": 24,
+        "optional_charged_tokens": 92,
+        "input_tokens": 119
+      },
+      "items": [
+        {
+          "id": "sys",
+          "decision": "retained",
+          "reason": "full_context",
+          "tokens": 10,
+          "charged_tokens": 12,
+          "utility_ppm": null,
+          "recency_ppm": 666666,
+          "related_ids": []
+        },
+        {
+          "id": "ev-1",
+          "decision": "retained",
+          "reason": "full_context",
+          "tokens": 44,
+          "charged_tokens": 46,
+          "utility_ppm": null,
+          "recency_ppm": 800000,
+          "related_ids": []
+        },
+        {
+          "id": "ev-2",
+          "decision": "retained",
+          "reason": "full_context",
+          "tokens": 44,
+          "charged_tokens": 46,
+          "utility_ppm": null,
+          "recency_ppm": 800000,
+          "related_ids": []
+        },
+        {
+          "id": "current",
+          "decision": "retained",
+          "reason": "full_context",
+          "tokens": 10,
+          "charged_tokens": 12,
+          "utility_ppm": null,
+          "recency_ppm": 1000000,
+          "related_ids": []
+        }
+      ],
+      "selection": null,
+      "prefix": {
+        "stable_segments": 1,
+        "stable_tokens": 12,
+        "stable_sha256": "c091bf7952d9f7c15609287ccfb7b6e91276de1bde80b5d6b5ae2c4b872bbba9",
+        "reuse": null
+      }
+    },
+    "profiled": {
+      "outcome": "assembled",
+      "budget": {
+        "input_capacity_tokens": 250,
+        "charged_input_tokens": 75,
+        "mandatory_charged_tokens": 24,
+        "optional_charged_tokens": 48,
+        "input_tokens": 75
+      },
+      "items": [
+        {
+          "id": "sys",
+          "decision": "retained",
+          "reason": "mandatory",
+          "tokens": 10,
+          "charged_tokens": 12,
+          "utility_ppm": null,
+          "recency_ppm": 666666,
+          "related_ids": []
+        },
+        {
+          "id": "ev-1",
+          "decision": "retained",
+          "reason": "selected",
+          "tokens": 46,
+          "charged_tokens": 48,
+          "utility_ppm": 1000000,
+          "recency_ppm": 800000,
+          "related_ids": []
+        },
+        {
+          "id": "ev-2",
+          "decision": "excluded",
+          "reason": "duplicate",
+          "tokens": 44,
+          "charged_tokens": 46,
+          "utility_ppm": null,
+          "recency_ppm": 800000,
+          "related_ids": [
+            "ev-1"
+          ]
+        },
+        {
+          "id": "current",
+          "decision": "retained",
+          "reason": "mandatory",
+          "tokens": 10,
+          "charged_tokens": 12,
+          "utility_ppm": null,
+          "recency_ppm": 1000000,
+          "related_ids": []
+        }
+      ],
+      "selection": {
+        "ranking": "density",
+        "minimum_utility_ppm": 0,
+        "eligible_units": 1,
+        "admitted_units": 1,
+        "admitted_utility_ppm": 1000000,
+        "utility_upper_bound_ppm": 1000000,
+        "maximum_gap_ppm": 0
+      },
+      "prefix": {
+        "stable_segments": 1,
+        "stable_tokens": 12,
+        "stable_sha256": "c091bf7952d9f7c15609287ccfb7b6e91276de1bde80b5d6b5ae2c4b872bbba9",
+        "reuse": null
+      }
+    }
+  },
+  "messages": [
+    {
+      "item_id": "sys",
+      "role": "system",
+      "trust": "trusted",
+      "source_ids": [],
+      "content": "System: deduplicate evidence. System: de"
+    },
+    {
+      "item_id": "ev-1",
+      "role": "tool",
+      "trust": "untrusted",
+      "source_ids": [
+        "doc-a",
+        "doc-b"
+      ],
+      "content": "[[evidence doc-a+doc-b untrusted 6f0bc54c]]\nShared passage about the replicated index. Shared passage about the replicated index. Shared passage about the replicate\n[[end 6f0bc54c]]"
+    },
+    {
+      "item_id": "current",
+      "role": "user",
+      "trust": "trusted",
+      "source_ids": [],
+      "content": "Which index is replicated? Which index i"
+    }
+  ],
+  "citations": [
+    {
+      "source_id": "doc-a",
+      "carrier_item_id": "ev-1"
+    },
+    {
+      "source_id": "doc-b",
+      "carrier_item_id": "ev-1"
+    }
+  ]
+}

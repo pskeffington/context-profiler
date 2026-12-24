@@ -1,0 +1,63 @@
+{
+  "schema": "context_profiler.request.v0",
+  "request_id": "invalid_base",
+  "model": {
+    "name": "fixture-model",
+    "context_window_tokens": 200,
+    "framing": {
+      "tokens_per_message": 2,
+      "tokens_per_request": 3,
+      "basis": "assumed"
+    }
+  },
+  "output_reserve_tokens": 40,
+  "policy": {
+    "ranking": "density",
+    "minimum_utility_ppm": 0,
+    "recency_half_life_turns": 4,
+    "approximation_margin_ppm": 0
+  },
+  "items": [
+    {
+      "id": "sys",
+      "kind": "system_instruction",
+      "role": "system",
+      "provenance": {
+        "origin": "operator"
+      },
+      "turn": 0,
+      "content": {
+        "type": "inline",
+        "text": "System: answer carefully. System: answer carefully. System: "
+      }
+    },
+    {
+      "id": "ev-1",
+      "kind": "evidence",
+      "role": "tool",
+      "provenance": {
+        "origin": "retrieval",
+        "source_id": "doc-a"
+      },
+      "turn": 2,
+      "content": {
+        "type": "inline",
+        "text": "Evidence passage for validation. Evidence passage for validation. Evidence passage for validation. E"
+      },
+      "relevance_ppm": 500000
+    },
+    {
+      "id": "current",
+      "kind": "current_request",
+      "role": "user",
+      "provenance": {
+        "origin": "user"
+      },
+      "turn": 3,
+      "content": {
+        "type": "inline",
+        "text": "Validation question? Validation question"
+      }
+    }
+  ]
+}

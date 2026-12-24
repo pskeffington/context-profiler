@@ -1,0 +1,487 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "context_profiler.qualification.v1",
+  "title": "Oracle qualification expectation v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "fixture",
+    "oracle",
+    "result"
+  ],
+  "properties": {
+    "schema": {
+      "const": "context_profiler.qualification.v1"
+    },
+    "fixture": {
+      "type": "string"
+    },
+    "oracle": {
+      "type": "string"
+    },
+    "result": {
+      "type": "string",
+      "enum": [
+        "normalized",
+        "rejected"
+      ]
+    },
+    "counter": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "bytes_per_token": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "name",
+        "bytes_per_token"
+      ],
+      "additionalProperties": false
+    },
+    "strategies": {
+      "type": "object",
+      "properties": {
+        "full_context": {
+          "$ref": "#/definitions/projection"
+        },
+        "profiled": {
+          "$ref": "#/definitions/projection"
+        }
+      },
+      "required": [
+        "full_context",
+        "profiled"
+      ],
+      "additionalProperties": false
+    },
+    "messages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "system",
+              "developer",
+              "user",
+              "assistant",
+              "tool"
+            ]
+          },
+          "trust": {
+            "type": "string",
+            "enum": [
+              "trusted",
+              "untrusted"
+            ]
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "content": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "item_id",
+          "role",
+          "trust",
+          "source_ids",
+          "content"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_id": {
+            "type": "string"
+          },
+          "carrier_item_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_id",
+          "carrier_item_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "rejection": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "layer": {
+              "type": "string",
+              "enum": [
+                "request",
+                "item"
+              ]
+            },
+            "code": {
+              "type": "string",
+              "enum": [
+                "UnsupportedSchema",
+                "EmptyRequestId",
+                "EmptyModelName",
+                "ContextWindowTooLarge",
+                "MissingOutputReserve",
+                "NoInputCapacity",
+                "PolicyOutOfRange",
+                "MissingCurrentRequest",
+                "MultipleCurrentTurns",
+                "EmptyId",
+                "DuplicateId",
+                "EmptyContent",
+                "ContentHashMismatch",
+                "RoleNotAllowed",
+                "OriginNotAllowed",
+                "OptionalRequiredItem",
+                "RelevanceOutOfRange",
+                "InvalidSourceId",
+                "UnexpectedSourceId",
+                "DuplicateSourceId",
+                "UnexpectedCitation",
+                "UnknownCitation",
+                "InvalidSupersession",
+                "TurnOutOfOrder",
+                "FutureTurn"
+              ]
+            },
+            "item_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "layer",
+            "code",
+            "item_id"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "previous_fixture": {
+      "type": "string"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "result": {
+            "const": "normalized"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "counter",
+          "strategies",
+          "messages",
+          "citations"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "result": {
+            "const": "rejected"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "rejection"
+        ]
+      }
+    }
+  ],
+  "definitions": {
+    "projection": {
+      "type": "object",
+      "properties": {
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "assembled",
+            "over_budget",
+            "blocked"
+          ]
+        },
+        "budget": {
+          "type": "object",
+          "properties": {
+            "input_capacity_tokens": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "charged_input_tokens": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "mandatory_charged_tokens": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "optional_charged_tokens": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "input_tokens": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "input_capacity_tokens",
+            "charged_input_tokens",
+            "mandatory_charged_tokens",
+            "optional_charged_tokens",
+            "input_tokens"
+          ],
+          "additionalProperties": false
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "decision": {
+                "type": "string",
+                "enum": [
+                  "retained",
+                  "excluded",
+                  "withheld"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "enum": [
+                  "mandatory",
+                  "mandatory_turn",
+                  "cited_by_retained",
+                  "selected",
+                  "full_context",
+                  "superseded",
+                  "duplicate",
+                  "below_minimum_utility",
+                  "budget_exhausted",
+                  "not_evaluated"
+                ]
+              },
+              "tokens": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "charged_tokens": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "utility_ppm": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "recency_ppm": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "related_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "decision",
+              "reason",
+              "tokens",
+              "charged_tokens",
+              "utility_ppm",
+              "recency_ppm",
+              "related_ids"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "selection": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "ranking": {
+                  "type": "string",
+                  "enum": [
+                    "density",
+                    "relevance"
+                  ]
+                },
+                "minimum_utility_ppm": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "eligible_units": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "admitted_units": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "admitted_utility_ppm": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "utility_upper_bound_ppm": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "maximum_gap_ppm": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "ranking",
+                "minimum_utility_ppm",
+                "eligible_units",
+                "admitted_units",
+                "admitted_utility_ppm",
+                "utility_upper_bound_ppm",
+                "maximum_gap_ppm"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "prefix": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "stable_segments": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "stable_tokens": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "stable_sha256": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "reuse": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "reusable_segments": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "reusable_tokens": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "remaining_tokens": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "cache_hit": {
+                          "type": "string",
+                          "enum": [
+                            "measured",
+                            "not_measured"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "reusable_segments",
+                        "reusable_tokens",
+                        "remaining_tokens",
+                        "cache_hit"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "stable_segments",
+                "stable_tokens",
+                "stable_sha256",
+                "reuse"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "outcome",
+        "budget",
+        "items",
+        "selection",
+        "prefix"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
