@@ -1,0 +1,308 @@
+{
+  "schema": "context_profiler.receipt.v1",
+  "tool_version": "0.1.0",
+  "request_id": "basic_profile",
+  "request_sha256": "c073c3c3e277880d6513d4e03f1ba3df54cc909a14b969842658961a8a3f8b1b",
+  "strategy": "profiled",
+  "outcome": "assembled",
+  "counter": {
+    "name": "utf8_bytes_heuristic",
+    "model": null,
+    "exactness": "approximate",
+    "parameters": "bytes_per_token=4"
+  },
+  "budget": {
+    "context_window_tokens": 200,
+    "output_reserve_tokens": 40,
+    "input_capacity_tokens": 160,
+    "framing": {
+      "tokens_per_message": 2,
+      "tokens_per_request": 3,
+      "basis": "assumed"
+    },
+    "applied_margin_ppm": 0,
+    "input_tokens": {
+      "count": 147,
+      "exactness": "approximate"
+    },
+    "mandatory_charged_tokens": 34,
+    "optional_charged_tokens": 110,
+    "charged_input_tokens": 147,
+    "unused_input_tokens": 13,
+    "deficit_tokens": 0
+  },
+  "selection": {
+    "ranking": "density",
+    "minimum_utility_ppm": 0,
+    "eligible_units": 4,
+    "admitted_units": 2,
+    "admitted_utility_ppm": 1466666,
+    "utility_upper_bound_ppm": 1588541,
+    "maximum_gap_ppm": 76721
+  },
+  "items": [
+    {
+      "id": "sys",
+      "kind": "system_instruction",
+      "role": "system",
+      "provenance": {
+        "origin": "operator"
+      },
+      "trust": "trusted",
+      "turn": 0,
+      "mandatory": true,
+      "content": {
+        "sha256": "1b34d2f07a59dc1c84ca73b110ba20d2a4190c19141c35a85c06dc73026e3a2c",
+        "bytes": 80
+      },
+      "tokens": {
+        "count": 20,
+        "exactness": "approximate"
+      },
+      "charged_tokens": 22,
+      "recency_ppm": 571428,
+      "relevance": null,
+      "utility_ppm": null,
+      "decision": "retained",
+      "reason": "mandatory",
+      "related_ids": []
+    },
+    {
+      "id": "tool-search",
+      "kind": "tool_schema",
+      "role": "developer",
+      "provenance": {
+        "origin": "operator"
+      },
+      "trust": "trusted",
+      "turn": 0,
+      "mandatory": false,
+      "content": {
+        "sha256": "d746fa525e8d83625e082a39325469569c61181fa57d259910530b979dd2a8be",
+        "bytes": 120
+      },
+      "tokens": {
+        "count": 30,
+        "exactness": "approximate"
+      },
+      "charged_tokens": 32,
+      "recency_ppm": 571428,
+      "relevance": {
+        "ppm": 300000,
+        "basis": "supplied"
+      },
+      "utility_ppm": 300000,
+      "decision": "excluded",
+      "reason": "budget_exhausted",
+      "related_ids": []
+    },
+    {
+      "id": "h1-user",
+      "kind": "conversation",
+      "role": "user",
+      "provenance": {
+        "origin": "user"
+      },
+      "trust": "trusted",
+      "turn": 1,
+      "mandatory": false,
+      "content": {
+        "sha256": "2439adf482b2e7da4811e74d90d8c2da00badba1634a1c40580c8a20a90f6fe3",
+        "bytes": 60
+      },
+      "tokens": {
+        "count": 15,
+        "exactness": "approximate"
+      },
+      "charged_tokens": 17,
+      "recency_ppm": 666666,
+      "relevance": {
+        "ppm": 200000,
+        "basis": "supplied"
+      },
+      "utility_ppm": 666666,
+      "decision": "retained",
+      "reason": "selected",
+      "related_ids": []
+    },
+    {
+      "id": "h1-assistant",
+      "kind": "conversation",
+      "role": "assistant",
+      "provenance": {
+        "origin": "model"
+      },
+      "trust": "untrusted",
+      "turn": 1,
+      "mandatory": false,
+      "content": {
+        "sha256": "dd973f0212db1ee7f095c6e0933b93be99584e82ca3c1c3a4eba63002108a34c",
+        "bytes": 100
+      },
+      "tokens": {
+        "count": 25,
+        "exactness": "approximate"
+      },
+      "charged_tokens": 27,
+      "recency_ppm": 666666,
+      "relevance": {
+        "ppm": 200000,
+        "basis": "supplied"
+      },
+      "utility_ppm": 666666,
+      "decision": "retained",
+      "reason": "selected",
+      "related_ids": []
+    },
+    {
+      "id": "ev-1",
+      "kind": "evidence",
+      "role": "tool",
+      "provenance": {
+        "origin": "retrieval",
+        "source_id": "doc-a"
+      },
+      "trust": "untrusted",
+      "turn": 2,
+      "mandatory": false,
+      "content": {
+        "sha256": "d2d33b6e8667bc26a35ac71d1fbc0507abed15c17aa5800317d47725122e8784",
+        "bytes": 200
+      },
+      "tokens": {
+        "count": 64,
+        "exactness": "approximate"
+      },
+      "charged_tokens": 66,
+      "recency_ppm": 800000,
+      "relevance": {
+        "ppm": 800000,
+        "basis": "supplied"
+      },
+      "utility_ppm": 800000,
+      "decision": "retained",
+      "reason": "selected",
+      "related_ids": []
+    },
+    {
+      "id": "ev-2",
+      "kind": "evidence",
+      "role": "tool",
+      "provenance": {
+        "origin": "retrieval",
+        "source_id": "doc-b"
+      },
+      "trust": "untrusted",
+      "turn": 2,
+      "mandatory": false,
+      "content": {
+        "sha256": "69a108899ca4ed09753115c73555a6e53a9845354187ce6ef08be01c98f899d9",
+        "bytes": 240
+      },
+      "tokens": {
+        "count": 74,
+        "exactness": "approximate"
+      },
+      "charged_tokens": 76,
+      "recency_ppm": 800000,
+      "relevance": {
+        "ppm": 100000,
+        "basis": "supplied"
+      },
+      "utility_ppm": 100000,
+      "decision": "excluded",
+      "reason": "budget_exhausted",
+      "related_ids": []
+    },
+    {
+      "id": "current",
+      "kind": "current_request",
+      "role": "user",
+      "provenance": {
+        "origin": "user"
+      },
+      "trust": "trusted",
+      "turn": 3,
+      "mandatory": true,
+      "content": {
+        "sha256": "007f47a1a092c181e549a5a63d2828cb88c63673e49325dda87ac3146d9ca03e",
+        "bytes": 40
+      },
+      "tokens": {
+        "count": 10,
+        "exactness": "approximate"
+      },
+      "charged_tokens": 12,
+      "recency_ppm": 1000000,
+      "relevance": null,
+      "utility_ppm": null,
+      "decision": "retained",
+      "reason": "mandatory",
+      "related_ids": []
+    }
+  ],
+  "prefix": {
+    "segments": [
+      {
+        "item_id": "sys",
+        "chain_sha256": "fd1434be4793b8ccbcdf1f24a657785109c5c5b24f8031a4a79229ccf1e48478",
+        "tokens": 22
+      },
+      {
+        "item_id": "h1-user",
+        "chain_sha256": "7240c6837b9b0e0eb57011bb619fcfe3b62ad44187e7e5c94ac0167ee57ad518",
+        "tokens": 17
+      },
+      {
+        "item_id": "h1-assistant",
+        "chain_sha256": "b23c551425e919c847a13fda05455d87f47ae80b36aa87b4a27aa2615453586a",
+        "tokens": 27
+      },
+      {
+        "item_id": "ev-1",
+        "chain_sha256": "974bed84938a4d7d7b7093251aa268ca08a06bc8c23102442f522c92dbb424a9",
+        "tokens": 66
+      },
+      {
+        "item_id": "current",
+        "chain_sha256": "d047cc7acc3ed98135a3a925fd07d6e50ef8df3475a4cccd428ab5deb1b4267b",
+        "tokens": 12
+      }
+    ],
+    "stable_segments": 1,
+    "stable_tokens": 22,
+    "stable_sha256": "fd1434be4793b8ccbcdf1f24a657785109c5c5b24f8031a4a79229ccf1e48478",
+    "reuse": null
+  },
+  "context_sha256": "627b08981c2e065789c0b478769c79b872eef1f6255857e9ba311f75f48cdf84",
+  "notices": [
+    {
+      "code": "approximate_token_counts",
+      "item_ids": [],
+      "detail": "token counts are estimates charged with a margin of 0 ppm"
+    },
+    {
+      "code": "assumed_framing",
+      "item_ids": [],
+      "detail": "chat template framing is assumed, not measured"
+    }
+  ],
+  "unmeasured": [
+    {
+      "metric": "answer_quality",
+      "reason": "requires model evaluation"
+    },
+    {
+      "metric": "cache_hit",
+      "reason": "requires inference server cache telemetry"
+    },
+    {
+      "metric": "inference_latency",
+      "reason": "requires live inference"
+    },
+    {
+      "metric": "rendered_context_tokens",
+      "reason": "totals sum isolated-segment counts and assumed framing; no rendered prompt is measured"
+    }
+  ]
+}

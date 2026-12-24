@@ -143,7 +143,10 @@ impl ServerCounter {
                 add_special_tokens: false,
             },
         };
-        let mut response = self.agent.post(self.endpoint.as_str()).send_json(&payload)?;
+        let mut response = self
+            .agent
+            .post(self.endpoint.as_str())
+            .send_json(&payload)?;
         response.body_mut().read_json::<TokenizeResponse>()
     }
 }

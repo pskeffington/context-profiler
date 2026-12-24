@@ -20,7 +20,10 @@ const EXIT_BLOCKED: u8 = 3;
 const EXIT_REJECTED: u8 = 4;
 
 #[derive(Parser)]
-#[command(version, about = "Deterministic context profiler for local language models")]
+#[command(
+    version,
+    about = "Deterministic context profiler for local language models"
+)]
 struct Cli {
     #[command(subcommand)]
     command: Command,

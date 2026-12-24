@@ -270,7 +270,10 @@ fn insert_failures(
     strategy: Strategy,
     failures: &[Failure],
 ) -> Result<(), ProfilerError> {
-    for failure in failures.iter().filter(|failure| failure.strategy == strategy) {
+    for failure in failures
+        .iter()
+        .filter(|failure| failure.strategy == strategy)
+    {
         transaction.execute(
             "INSERT INTO failures (run_id, task_id, strategy, code, detail)
              VALUES (?1, ?2, ?3, ?4, ?5)",

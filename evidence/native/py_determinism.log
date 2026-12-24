@@ -1,0 +1,12 @@
+{
+  "files_snapshotted": 87,
+  "generators": [
+    "tools/fixtures/build_fixtures.py",
+    "tools/oracle/regenerate_expected.py",
+    "tools/contracts/build_schemas.py"
+  ],
+  "regeneration_matches_committed_baseline": true,
+  "differences_vs_baseline": [],
+  "two_regenerations_identical": true,
+  "differences_between_runs": []
+}

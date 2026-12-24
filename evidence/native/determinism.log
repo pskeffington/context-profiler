@@ -1,0 +1,11 @@
+nondeterministic: basic_profile
+nondeterministic: blocked_mandatory
+nondeterministic: cited_superseded
+nondeterministic: duplicate_evidence
+nondeterministic: exact_boundary
+nondeterministic: lexical_profile
+nondeterministic: margin_profile
+nondeterministic: one_short_boundary
+nondeterministic: prefix_reuse_previous
+nondeterministic: superseded_history
+nondeterministic: zero_utility

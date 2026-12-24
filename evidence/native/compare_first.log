@@ -1,0 +1,674 @@
+{"experiment":"m01","experiment_version":1,"run_id":1,"reproduced":null}
+{
+  "schema": "context_profiler.comparison.v1",
+  "tool_version": "0.1.0",
+  "evidence_class": "simulated",
+  "counter": {
+    "name": "utf8_bytes_heuristic",
+    "model": null,
+    "exactness": "approximate",
+    "parameters": "bytes_per_token=4"
+  },
+  "tasks": [
+    {
+      "task_id": "basic_profile",
+      "expected_outcome": "assembled",
+      "full_context": {
+        "outcome": "over_budget",
+        "receipt_sha256": "1dae1951edefd9af7ed94796cd96281ea996ec153ce58976681b1bf2b8302038",
+        "input_tokens": {
+          "count": 255,
+          "exactness": "approximate"
+        },
+        "charged_input_tokens": 255,
+        "input_capacity_tokens": 160,
+        "audit": {
+          "mandatory": {
+            "required": 2,
+            "retained": 2,
+            "lost": []
+          },
+          "role_changes": [],
+          "content_changes": [],
+          "order_violations": [],
+          "trust_violations": [],
+          "citations": {
+            "references": 0,
+            "unresolved": [],
+            "misattributed": [],
+            "sources_available": 2,
+            "sources_retained": 2
+          },
+          "budget": {
+            "recounted_charged_tokens": 255,
+            "matches_receipt": true,
+            "within_capacity": false
+          }
+        },
+        "facts": {
+          "required": 1,
+          "retained": 1,
+          "lost": []
+        },
+        "prefix_reuse": null
+      },
+      "profiled": {
+        "outcome": "assembled",
+        "receipt_sha256": "85921061f3b7fc604df9cbbec563d2962c067b011d9dacf359223e03fff19a32",
+        "input_tokens": {
+          "count": 147,
+          "exactness": "approximate"
+        },
+        "charged_input_tokens": 147,
+        "input_capacity_tokens": 160,
+        "audit": {
+          "mandatory": {
+            "required": 2,
+            "retained": 2,
+            "lost": []
+          },
+          "role_changes": [],
+          "content_changes": [],
+          "order_violations": [],
+          "trust_violations": [],
+          "citations": {
+            "references": 0,
+            "unresolved": [],
+            "misattributed": [],
+            "sources_available": 2,
+            "sources_retained": 1
+          },
+          "budget": {
+            "recounted_charged_tokens": 147,
+            "matches_receipt": true,
+            "within_capacity": true
+          }
+        },
+        "facts": {
+          "required": 1,
+          "retained": 1,
+          "lost": []
+        },
+        "prefix_reuse": null
+      },
+      "token_reduction": {
+        "tokens": 108,
+        "ppm": 423529
+      },
+      "failures": [
+        {
+          "strategy": "full_context",
+          "code": "over_budget",
+          "detail": "full context charges 255 tokens against a capacity of 160"
+        }
+      ]
+    },
+    {
+      "task_id": "blocked_mandatory",
+      "expected_outcome": "blocked",
+      "full_context": {
+        "outcome": "over_budget",
+        "receipt_sha256": "83219a4ad927d26d4fb9f531e19142b60fe108e8ea6ecbcb2f6953605763bd2e",
+        "input_tokens": {
+          "count": 153,
+          "exactness": "approximate"
+        },
+        "charged_input_tokens": 153,
+        "input_capacity_tokens": 110,
+        "audit": {
+          "mandatory": {
+            "required": 2,
+            "retained": 2,
+            "lost": []
+          },
+          "role_changes": [],
+          "content_changes": [],
+          "order_violations": [],
+          "trust_violations": [],
+          "citations": {
+            "references": 0,
+            "unresolved": [],
+            "misattributed": [],
+            "sources_available": 1,
+            "sources_retained": 1
+          },
+          "budget": {
+            "recounted_charged_tokens": 153,
+            "matches_receipt": true,
+            "within_capacity": false
+          }
+        },
+        "facts": {
+          "required": 0,
+          "retained": 0,
+          "lost": []
+        },
+        "prefix_reuse": null
+      },
+      "profiled": {
+        "outcome": "blocked",
+        "receipt_sha256": "052f48855d1b563d555cd0697ce099f604e01079fdfebe3ea7afbc9d564de69a",
+        "input_tokens": {
+          "count": 117,
+          "exactness": "approximate"
+        },
+        "charged_input_tokens": 117,
+        "input_capacity_tokens": 110,
+        "audit": null,
+        "facts": null,
+        "prefix_reuse": null
+      },
+      "token_reduction": null,
+      "failures": [
+        {
+          "strategy": "full_context",
+          "code": "over_budget",
+          "detail": "full context charges 153 tokens against a capacity of 110"
+        },
+        {
+          "strategy": "profiled",
+          "code": "blocked",
+          "detail": "mandatory context charges 117 tokens against a capacity of 110"
+        }
+      ]
+    },
+    {
+      "task_id": "duplicate_evidence",
+      "expected_outcome": "assembled",
+      "full_context": {
+        "outcome": "assembled",
+        "receipt_sha256": "f30f6864700095d58926ee3477e898eab6cd52232b6af7af19a92c17e08d68d1",
+        "input_tokens": {
+          "count": 119,
+          "exactness": "approximate"
+        },
+        "charged_input_tokens": 119,
+        "input_capacity_tokens": 250,
+        "audit": {
+          "mandatory": {
+            "required": 2,
+            "retained": 2,
+            "lost": []
+          },
+          "role_changes": [],
+          "content_changes": [],
+          "order_violations": [],
+          "trust_violations": [],
+          "citations": {
+            "references": 0,
+            "unresolved": [],
+            "misattributed": [],
+            "sources_available": 2,
+            "sources_retained": 2
+          },
+          "budget": {
+            "recounted_charged_tokens": 119,
+            "matches_receipt": true,
+            "within_capacity": true
+          }
+        },
+        "facts": {
+          "required": 1,
+          "retained": 1,
+          "lost": []
+        },
+        "prefix_reuse": null
+      },
+      "profiled": {
+        "outcome": "assembled",
+        "receipt_sha256": "43ef31248ed1e28d7ec8f170e76c754549d278b72c926b3a990617d21bdc59cc",
+        "input_tokens": {
+          "count": 75,
+          "exactness": "approximate"
+        },
+        "charged_input_tokens": 75,
+        "input_capacity_tokens": 250,
+        "audit": {
+          "mandatory": {
+            "required": 2,
+            "retained": 2,
+            "lost": []
+          },
+          "role_changes": [],
+          "content_changes": [],
+          "order_violations": [],
+          "trust_violations": [],
+          "citations": {
+            "references": 0,
+            "unresolved": [],
+            "misattributed": [],
+            "sources_available": 2,
+            "sources_retained": 2
+          },
+          "budget": {
+            "recounted_charged_tokens": 75,
+            "matches_receipt": true,
+            "within_capacity": true
+          }
+        },
+        "facts": {
+          "required": 1,
+          "retained": 1,
+          "lost": []
+        },
+        "prefix_reuse": null
+      },
+      "token_reduction": {
+        "tokens": 44,
+        "ppm": 369747
+      },
+      "failures": []
+    },
+    {
+      "task_id": "exact_boundary",
+      "expected_outcome": "assembled",
+      "full_context": {
+        "outcome": "over_budget",
+        "receipt_sha256": "6e42f5b4b1179220332b7b30214260ba6f905eee39bab7a8960474ba5c929ee3",
+        "input_tokens": {
+          "count": 53,
+          "exactness": "approximate"
+        },
+        "charged_input_tokens": 53,
+        "input_capacity_tokens": 27,
+        "audit": {
+          "mandatory": {
+            "required": 2,
+            "retained": 2,
+            "lost": []
+          },
+          "role_changes": [],
+          "content_changes": [],
+          "order_violations": [],
+          "trust_violations": [],
+          "citations": {
+            "references": 0,
+            "unresolved": [],
+            "misattributed": [],
+            "sources_available": 1,
+            "sources_retained": 1
+          },
+          "budget": {
+            "recounted_charged_tokens": 53,
+            "matches_receipt": true,
+            "within_capacity": false
+          }
+        },
+        "facts": {
+          "required": 1,
+          "retained": 1,
+          "lost": []
+        },
+        "prefix_reuse": null
+      },
+      "profiled": {
+        "outcome": "assembled",
+        "receipt_sha256": "071a7dad365bab65504b73ffad7f0df2aa3b2deb770d36a9a37fbf7c4eca2446",
+        "input_tokens": {
+          "count": 27,
+          "exactness": "approximate"
+        },
+        "charged_input_tokens": 27,
+        "input_capacity_tokens": 27,
+        "audit": {
+          "mandatory": {
+            "required": 2,
+            "retained": 2,
+            "lost": []
+          },
+          "role_changes": [],
+          "content_changes": [],
+          "order_violations": [],
+          "trust_violations": [],
+          "citations": {
+            "references": 0,
+            "unresolved": [],
+            "misattributed": [],
+            "sources_available": 1,
+            "sources_retained": 0
+          },
+          "budget": {
+            "recounted_charged_tokens": 27,
+            "matches_receipt": true,
+            "within_capacity": true
+          }
+        },
+        "facts": {
+          "required": 1,
+          "retained": 1,
+          "lost": []
+        },
+        "prefix_reuse": null
+      },
+      "token_reduction": {
+        "tokens": 26,
+        "ppm": 490566
+      },
+      "failures": [
+        {
+          "strategy": "full_context",
+          "code": "over_budget",
+          "detail": "full context charges 53 tokens against a capacity of 27"
+        }
+      ]
+    },
+    {
+      "task_id": "one_short_boundary",
+      "expected_outcome": "blocked",
+      "full_context": {
+        "outcome": "over_budget",
+        "receipt_sha256": "c4e7f646f7dfacc565aa546622cb280cee8bb20796b826f2165ecca22e68b024",
+        "input_tokens": {
+          "count": 53,
+          "exactness": "approximate"
+        },
+        "charged_input_tokens": 53,
+        "input_capacity_tokens": 26,
+        "audit": {
+          "mandatory": {
+            "required": 2,
+            "retained": 2,
+            "lost": []
+          },
+          "role_changes": [],
+          "content_changes": [],
+          "order_violations": [],
+          "trust_violations": [],
+          "citations": {
+            "references": 0,
+            "unresolved": [],
+            "misattributed": [],
+            "sources_available": 1,
+            "sources_retained": 1
+          },
+          "budget": {
+            "recounted_charged_tokens": 53,
+            "matches_receipt": true,
+            "within_capacity": false
+          }
+        },
+        "facts": {
+          "required": 0,
+          "retained": 0,
+          "lost": []
+        },
+        "prefix_reuse": null
+      },
+      "profiled": {
+        "outcome": "blocked",
+        "receipt_sha256": "4fa4ac8675e555fda7e3791ea1e27ba4bd3805af4fbcad8cac1c09e3f82ac7a6",
+        "input_tokens": {
+          "count": 27,
+          "exactness": "approximate"
+        },
+        "charged_input_tokens": 27,
+        "input_capacity_tokens": 26,
+        "audit": null,
+        "facts": null,
+        "prefix_reuse": null
+      },
+      "token_reduction": null,
+      "failures": [
+        {
+          "strategy": "full_context",
+          "code": "over_budget",
+          "detail": "full context charges 53 tokens against a capacity of 26"
+        },
+        {
+          "strategy": "profiled",
+          "code": "blocked",
+          "detail": "mandatory context charges 27 tokens against a capacity of 26"
+        }
+      ]
+    },
+    {
+      "task_id": "prefix_reuse",
+      "expected_outcome": "assembled",
+      "full_context": {
+        "outcome": "assembled",
+        "receipt_sha256": "f1cd730e40cb00da13d6af2b763992ab4628f95a90886881bf7c41a0482ae835",
+        "input_tokens": {
+          "count": 98,
+          "exactness": "approximate"
+        },
+        "charged_input_tokens": 98,
+        "input_capacity_tokens": 250,
+        "audit": {
+          "mandatory": {
+            "required": 2,
+            "retained": 2,
+            "lost": []
+          },
+          "role_changes": [],
+          "content_changes": [],
+          "order_violations": [],
+          "trust_violations": [],
+          "citations": {
+            "references": 0,
+            "unresolved": [],
+            "misattributed": [],
+            "sources_available": 0,
+            "sources_retained": 0
+          },
+          "budget": {
+            "recounted_charged_tokens": 98,
+            "matches_receipt": true,
+            "within_capacity": true
+          }
+        },
+        "facts": {
+          "required": 1,
+          "retained": 1,
+          "lost": []
+        },
+        "prefix_reuse": {
+          "previous_request_id": "prefix_reuse_previous",
+          "reusable_segments": 3,
+          "reusable_tokens": 61,
+          "remaining_tokens": 34,
+          "cache_hit": "not_measured"
+        }
+      },
+      "profiled": {
+        "outcome": "assembled",
+        "receipt_sha256": "ef131d99c1f691500866fdeea999cc63184256e5667263e1ac2eb4d58bcfeeb0",
+        "input_tokens": {
+          "count": 98,
+          "exactness": "approximate"
+        },
+        "charged_input_tokens": 98,
+        "input_capacity_tokens": 250,
+        "audit": {
+          "mandatory": {
+            "required": 2,
+            "retained": 2,
+            "lost": []
+          },
+          "role_changes": [],
+          "content_changes": [],
+          "order_violations": [],
+          "trust_violations": [],
+          "citations": {
+            "references": 0,
+            "unresolved": [],
+            "misattributed": [],
+            "sources_available": 0,
+            "sources_retained": 0
+          },
+          "budget": {
+            "recounted_charged_tokens": 98,
+            "matches_receipt": true,
+            "within_capacity": true
+          }
+        },
+        "facts": {
+          "required": 1,
+          "retained": 1,
+          "lost": []
+        },
+        "prefix_reuse": {
+          "previous_request_id": "prefix_reuse_previous",
+          "reusable_segments": 3,
+          "reusable_tokens": 61,
+          "remaining_tokens": 34,
+          "cache_hit": "not_measured"
+        }
+      },
+      "token_reduction": {
+        "tokens": 0,
+        "ppm": 0
+      },
+      "failures": []
+    },
+    {
+      "task_id": "superseded_history",
+      "expected_outcome": "assembled",
+      "full_context": {
+        "outcome": "assembled",
+        "receipt_sha256": "319d09d726545d9c0683694e9805be95adac326196f900771dab1e1035402c11",
+        "input_tokens": {
+          "count": 124,
+          "exactness": "approximate"
+        },
+        "charged_input_tokens": 124,
+        "input_capacity_tokens": 250,
+        "audit": {
+          "mandatory": {
+            "required": 2,
+            "retained": 2,
+            "lost": []
+          },
+          "role_changes": [],
+          "content_changes": [],
+          "order_violations": [],
+          "trust_violations": [],
+          "citations": {
+            "references": 0,
+            "unresolved": [],
+            "misattributed": [],
+            "sources_available": 1,
+            "sources_retained": 1
+          },
+          "budget": {
+            "recounted_charged_tokens": 124,
+            "matches_receipt": true,
+            "within_capacity": true
+          }
+        },
+        "facts": {
+          "required": 1,
+          "retained": 1,
+          "lost": []
+        },
+        "prefix_reuse": null
+      },
+      "profiled": {
+        "outcome": "assembled",
+        "receipt_sha256": "6c0c72431d9bdfffac98ded2ef01b538a34923bf1e2c509168883387e4e040c4",
+        "input_tokens": {
+          "count": 107,
+          "exactness": "approximate"
+        },
+        "charged_input_tokens": 107,
+        "input_capacity_tokens": 250,
+        "audit": {
+          "mandatory": {
+            "required": 2,
+            "retained": 2,
+            "lost": []
+          },
+          "role_changes": [],
+          "content_changes": [],
+          "order_violations": [],
+          "trust_violations": [],
+          "citations": {
+            "references": 0,
+            "unresolved": [],
+            "misattributed": [],
+            "sources_available": 1,
+            "sources_retained": 1
+          },
+          "budget": {
+            "recounted_charged_tokens": 107,
+            "matches_receipt": true,
+            "within_capacity": true
+          }
+        },
+        "facts": {
+          "required": 1,
+          "retained": 1,
+          "lost": []
+        },
+        "prefix_reuse": null
+      },
+      "token_reduction": {
+        "tokens": 17,
+        "ppm": 137096
+      },
+      "failures": []
+    }
+  ],
+  "summary": {
+    "tasks": 7,
+    "profiled_assembled": 5,
+    "profiled_blocked": 2,
+    "full_context_over_budget": 4,
+    "reduction_all": {
+      "tasks": 5,
+      "full_context_tokens": 649,
+      "profiled_tokens": 454,
+      "reduction": {
+        "tokens": 195,
+        "ppm": 300462
+      }
+    },
+    "reduction_feasible_baseline": {
+      "tasks": 3,
+      "full_context_tokens": 341,
+      "profiled_tokens": 280,
+      "reduction": {
+        "tokens": 61,
+        "ppm": 178885
+      }
+    },
+    "mandatory": {
+      "required": 10,
+      "retained": 10
+    },
+    "citations": {
+      "required": 0,
+      "retained": 0
+    },
+    "facts": {
+      "required": 5,
+      "retained": 5
+    }
+  },
+  "acceptance": {
+    "zero_lost_mandatory": true,
+    "zero_role_changes": true,
+    "zero_content_changes": true,
+    "order_and_trust_preserved": true,
+    "citation_integrity": true,
+    "valid_token_budgets": true,
+    "expected_outcomes": true
+  },
+  "unmeasured": [
+    {
+      "metric": "answer_quality",
+      "reason": "requires model evaluation"
+    },
+    {
+      "metric": "cache_hit",
+      "reason": "requires inference server cache telemetry"
+    },
+    {
+      "metric": "inference_latency",
+      "reason": "requires live inference"
+    },
+    {
+      "metric": "rendered_context_tokens",
+      "reason": "totals sum isolated-segment counts and assumed framing; no rendered prompt is measured"
+    }
+  ]
+}

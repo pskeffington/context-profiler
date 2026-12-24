@@ -11,7 +11,10 @@ struct Lcg(u64);
 
 impl Lcg {
     fn next_u64(&mut self) -> u64 {
-        self.0 = self.0.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+        self.0 = self
+            .0
+            .wrapping_mul(6364136223846793005)
+            .wrapping_add(1442695040888963407);
         self.0 >> 33
     }
 
@@ -25,8 +28,8 @@ impl Lcg {
 }
 
 const WORDS: [&str; 12] = [
-    "cache", "latency", "metric", "shard", "replica", "budget",
-    "token", "index", "driver", "notes", "passage", "policy",
+    "cache", "latency", "metric", "shard", "replica", "budget", "token", "index", "driver",
+    "notes", "passage", "policy",
 ];
 
 fn text(rng: &mut Lcg, low: u64, high: u64) -> String {
@@ -37,7 +40,15 @@ fn text(rng: &mut Lcg, low: u64, high: u64) -> String {
     format!("{}.", words.join(" "))
 }
 
-fn item(identifier: &str, kind: &str, role: &str, origin: &str, turn: u64, body: &str, extra: Value) -> Value {
+fn item(
+    identifier: &str,
+    kind: &str,
+    role: &str,
+    origin: &str,
+    turn: u64,
+    body: &str,
+    extra: Value,
+) -> Value {
     let mut record = json!({
         "id": identifier,
         "kind": kind,
@@ -74,17 +85,34 @@ fn random_request(rng: &mut Lcg, index: u64) -> Value {
         };
         evidence_bodies.push(body.clone());
         let source = format!("doc-{k}");
-        let (role, origin) = if rng.chance(1, 2) { ("tool", "retrieval") } else { ("user", "retrieval") };
+        let (role, origin) = if rng.chance(1, 2) {
+            ("tool", "retrieval")
+        } else {
+            ("user", "retrieval")
+        };
         let turn = rng.below(current_turn + 1);
         let mut extra = json!({ "source_id": source });
         if rng.chance(1, 2) {
             extra["relevance_ppm"] = json!(rng.below(1_000_001));
         }
         let position = rng.below(ordered.len() as u64 + 1) as usize;
-        ordered.insert(position, item(&format!("ev-{k}"), "evidence", role, origin, turn, &body, extra));
+        ordered.insert(
+            position,
+            item(
+                &format!("ev-{k}"),
+                "evidence",
+                role,
+                origin,
+                turn,
+                &body,
+                extra,
+            ),
+        );
         evidence_sources.push(source);
     }
-    let mut conversation_turns: Vec<u64> = (0..rng.below(5)).map(|_| 1 + rng.below(current_turn)).collect();
+    let mut conversation_turns: Vec<u64> = (0..rng.below(5))
+        .map(|_| 1 + rng.below(current_turn))
+        .collect();
     conversation_turns.sort();
     let mut conversation: Vec<Value> = Vec::new();
     for (k, turn) in conversation_turns.into_iter().enumerate() {
@@ -93,29 +121,65 @@ fn random_request(rng: &mut Lcg, index: u64) -> Value {
             1 => ("assistant", "model"),
             _ => ("tool", "tool"),
         };
-        conversation.push(item(&format!("conv-{k}"), "conversation", role, origin, turn, &text(rng, 3, 20), json!({})));
+        conversation.push(item(
+            &format!("conv-{k}"),
+            "conversation",
+            role,
+            origin,
+            turn,
+            &text(rng, 3, 20),
+            json!({}),
+        ));
     }
     let mut merged = conversation;
     for entry in ordered {
         let position = rng.below(merged.len() as u64 + 1) as usize;
         merged.insert(position, entry);
     }
-    let mut items = vec![item("sys", "system_instruction", "system", "operator", 0, &text(rng, 4, 25), json!({}))];
+    let mut items = vec![item(
+        "sys",
+        "system_instruction",
+        "system",
+        "operator",
+        0,
+        &text(rng, 4, 25),
+        json!({}),
+    )];
     if !evidence_sources.is_empty() && rng.chance(1, 2) {
         let cited = evidence_sources[0].clone();
         items[0]["cites"] = json!([cited]);
     }
     if rng.chance(3, 5) {
-        items.push(item("tool-0", "tool_schema", "developer", "operator", 0, &text(rng, 4, 15), json!({})));
+        items.push(item(
+            "tool-0",
+            "tool_schema",
+            "developer",
+            "operator",
+            0,
+            &text(rng, 4, 15),
+            json!({}),
+        ));
     }
     items.extend(merged);
-    items.push(item("current", "current_request", "user", "user", current_turn, &text(rng, 3, 12), json!({})));
+    items.push(item(
+        "current",
+        "current_request",
+        "user",
+        "user",
+        current_turn,
+        &text(rng, 3, 12),
+        json!({}),
+    ));
     let framing = json!({
         "tokens_per_message": rng.below(7),
         "tokens_per_request": rng.below(9),
         "basis": "assumed",
     });
-    let ranking = if rng.chance(1, 2) { "density" } else { "relevance" };
+    let ranking = if rng.chance(1, 2) {
+        "density"
+    } else {
+        "relevance"
+    };
     let minimum = [0u64, 100_000, 400_000][rng.below(3) as usize];
     let margin = [0u64, 150_000][rng.below(2) as usize];
     json!({
@@ -134,20 +198,32 @@ fn random_request(rng: &mut Lcg, index: u64) -> Value {
 }
 
 fn violations_for(value: Value) -> Vec<String> {
-    let request: ContextRequest = serde_json::from_value(value).expect("generator emits well-formed requests");
-    let normalized = normalize_request(request, Path::new(".")).expect("generator emits valid requests");
+    let request: ContextRequest =
+        serde_json::from_value(value).expect("generator emits well-formed requests");
+    let normalized =
+        normalize_request(request, Path::new(".")).expect("generator emits valid requests");
     let counter = HeuristicCounter::new(NonZeroU64::new(4).expect("nonzero"));
-    let profile = run_strategy(Strategy::Profiled, &normalized, &counter, None).expect("strategy runs");
+    let profile =
+        run_strategy(Strategy::Profiled, &normalized, &counter, None).expect("strategy runs");
     let receipt = serde_json::to_value(&profile.receipt).expect("receipt serializes");
-    let repeat = run_strategy(Strategy::Profiled, &normalized, &counter, None).expect("strategy runs");
+    let repeat =
+        run_strategy(Strategy::Profiled, &normalized, &counter, None).expect("strategy runs");
     let mut failures: Vec<String> = Vec::new();
     if serde_json::to_value(&repeat.receipt).expect("serializes") != receipt {
         failures.push("nondeterministic receipt".to_owned());
     }
-    let capacity = receipt["budget"]["input_capacity_tokens"].as_u64().expect("capacity");
-    let charged = receipt["budget"]["charged_input_tokens"].as_u64().expect("charged");
-    let mandatory = receipt["budget"]["mandatory_charged_tokens"].as_u64().expect("mandatory");
-    let request_framing = receipt["budget"]["framing"]["tokens_per_request"].as_u64().expect("framing");
+    let capacity = receipt["budget"]["input_capacity_tokens"]
+        .as_u64()
+        .expect("capacity");
+    let charged = receipt["budget"]["charged_input_tokens"]
+        .as_u64()
+        .expect("charged");
+    let mandatory = receipt["budget"]["mandatory_charged_tokens"]
+        .as_u64()
+        .expect("mandatory");
+    let request_framing = receipt["budget"]["framing"]["tokens_per_request"]
+        .as_u64()
+        .expect("framing");
     match profile.receipt.outcome {
         Outcome::Blocked => {
             if mandatory + request_framing <= capacity {
@@ -164,7 +240,8 @@ fn violations_for(value: Value) -> Vec<String> {
                 }
             }
             if let Some(context) = &profile.context {
-                let audit = audit_context(&normalized, context, &profile.receipt, &counter).expect("audit runs");
+                let audit = audit_context(&normalized, context, &profile.receipt, &counter)
+                    .expect("audit runs");
                 for violation in list_violations(&audit, profile.receipt.outcome) {
                     failures.push(format!("audit: {violation}"));
                 }

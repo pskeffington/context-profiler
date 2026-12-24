@@ -28,7 +28,10 @@ pub fn assemble_context(
     let mut messages = Vec::new();
     let mut citations = Vec::new();
     for (unit_index, unit) in units.iter().enumerate() {
-        if !reasons.get(&unit_index).is_some_and(|reason| reason.admits()) {
+        if !reasons
+            .get(&unit_index)
+            .is_some_and(|reason| reason.admits())
+        {
             continue;
         }
         for item_index in &unit.item_indices {

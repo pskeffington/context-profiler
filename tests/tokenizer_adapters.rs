@@ -8,7 +8,9 @@ use std::path::PathBuf;
 use std::thread;
 
 fn fixture(relative: &str) -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("fixtures").join(relative)
+    PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("fixtures")
+        .join(relative)
 }
 
 fn text_fixture(relative: &str) -> String {
@@ -37,9 +39,12 @@ fn read_request(stream: &mut TcpStream) -> (String, String) {
         .lines()
         .find_map(|line| {
             let lower = line.to_ascii_lowercase();
-            lower
-                .strip_prefix("content-length:")
-                .map(|value| value.trim().parse::<usize>().expect("content length is numeric"))
+            lower.strip_prefix("content-length:").map(|value| {
+                value
+                    .trim()
+                    .parse::<usize>()
+                    .expect("content length is numeric")
+            })
         })
         .unwrap_or(0);
     let body_start = header_end + 4;
@@ -61,8 +66,12 @@ fn respond(stream: &mut TcpStream, body: &str) {
         "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
         body.len()
     );
-    stream.write_all(head.as_bytes()).expect("response head is written");
-    stream.write_all(body.as_bytes()).expect("response body is written");
+    stream
+        .write_all(head.as_bytes())
+        .expect("response head is written");
+    stream
+        .write_all(body.as_bytes())
+        .expect("response body is written");
     stream.flush().expect("response is flushed");
 }
 
@@ -92,14 +101,18 @@ fn llamacpp_adapter_checks_the_model_and_sends_the_fixture_payload() {
         text_fixture("tokenizer/llamacpp/models_response.json"),
         text_fixture("tokenizer/llamacpp/tokenize_response.json"),
     ]);
-    let counter = ServerCounter::connect(ServerProtocol::LlamaCpp, &base, "fixture-model").expect("connects");
+    let counter =
+        ServerCounter::connect(ServerProtocol::LlamaCpp, &base, "fixture-model").expect("connects");
     let count = counter.count(&text).expect("counts");
     let seen = handle.join().expect("server finishes");
     assert_eq!(count, 4);
     assert!(seen[0].0.starts_with("GET /v1/models"), "{}", seen[0].0);
     assert!(seen[1].0.starts_with("POST /tokenize"), "{}", seen[1].0);
     let payload: Value = serde_json::from_str(&seen[1].1).expect("payload is JSON");
-    assert_eq!(payload, json_fixture("tokenizer/llamacpp/tokenize_request.json"));
+    assert_eq!(
+        payload,
+        json_fixture("tokenizer/llamacpp/tokenize_request.json")
+    );
 }
 
 #[test]
@@ -112,19 +125,25 @@ fn vllm_adapter_checks_the_model_and_sends_the_fixture_payload() {
         text_fixture("tokenizer/vllm/models_response.json"),
         text_fixture("tokenizer/vllm/tokenize_response.json"),
     ]);
-    let counter = ServerCounter::connect(ServerProtocol::Vllm, &base, "fixture-model").expect("connects");
+    let counter =
+        ServerCounter::connect(ServerProtocol::Vllm, &base, "fixture-model").expect("connects");
     let count = counter.count(&text).expect("counts");
     let seen = handle.join().expect("server finishes");
     assert_eq!(count, 4);
     assert!(seen[0].0.starts_with("GET /v1/models"), "{}", seen[0].0);
     assert!(seen[1].0.starts_with("POST /tokenize"), "{}", seen[1].0);
     let payload: Value = serde_json::from_str(&seen[1].1).expect("payload is JSON");
-    assert_eq!(payload, json_fixture("tokenizer/vllm/tokenize_request.json"));
+    assert_eq!(
+        payload,
+        json_fixture("tokenizer/vllm/tokenize_request.json")
+    );
 }
 
 #[test]
 fn unserved_model_is_refused_before_any_count_is_requested() {
-    let (base, handle) = spawn_server(vec![text_fixture("tokenizer/llamacpp/models_other_model.json")]);
+    let (base, handle) = spawn_server(vec![text_fixture(
+        "tokenizer/llamacpp/models_other_model.json",
+    )]);
     let result = ServerCounter::connect(ServerProtocol::LlamaCpp, &base, "fixture-model");
     handle.join().expect("server finishes");
     match result {

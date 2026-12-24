@@ -1,0 +1,157 @@
+{
+  "summary": {
+    "checks": 29,
+    "passed": 29,
+    "failed": [],
+    "live_server_contacted": false,
+    "rust_executed": false,
+    "scope": "wire fields, endpoint paths, and fixture conformance against documented formats"
+  },
+  "results": [
+    {
+      "check": "llamacpp_definition_matches_documented",
+      "passed": true,
+      "detail": "['add_special', 'content', 'parse_special']"
+    },
+    {
+      "check": "vllm_definition_matches_documented",
+      "passed": true,
+      "detail": "['add_special_tokens', 'model', 'prompt']"
+    },
+    {
+      "check": "llamacpp_constructor_fields_equal_definition",
+      "passed": true,
+      "detail": "['add_special', 'content', 'parse_special']"
+    },
+    {
+      "check": "vllm_constructor_fields_equal_definition",
+      "passed": true,
+      "detail": "['add_special_tokens', 'model', 'prompt']"
+    },
+    {
+      "check": "llamacpp_sends_add_special_false",
+      "passed": true,
+      "detail": "false"
+    },
+    {
+      "check": "llamacpp_sends_parse_special_true",
+      "passed": true,
+      "detail": "true"
+    },
+    {
+      "check": "vllm_sends_add_special_tokens_false",
+      "passed": true,
+      "detail": "false"
+    },
+    {
+      "check": "response_reads_only_documented_tokens",
+      "passed": true,
+      "detail": "['tokens']"
+    },
+    {
+      "check": "models_reads_data_array",
+      "passed": true,
+      "detail": "['data']"
+    },
+    {
+      "check": "models_entry_reads_id",
+      "passed": true,
+      "detail": "['id']"
+    },
+    {
+      "check": "llamacpp_endpoint_path",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "models_endpoint_path",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "fixture_llamacpp/tokenize_request.json_keys_documented",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "check": "fixture_llamacpp/tokenize_request.json_required_present",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "check": "llamacpp_fixture_matches_adapter_payload",
+      "passed": true,
+      "detail": "['add_special', 'content', 'parse_special']"
+    },
+    {
+      "check": "fixture_vllm/tokenize_request.json_keys_documented",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "check": "fixture_vllm/tokenize_request.json_required_present",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "check": "vllm_fixture_matches_adapter_payload",
+      "passed": true,
+      "detail": "['add_special_tokens', 'model', 'prompt']"
+    },
+    {
+      "check": "fixture_llamacpp/tokenize_response.json_keys_documented",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "check": "fixture_llamacpp/tokenize_response.json_required_present",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "check": "llamacpp_response_tokens_are_integers",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "fixture_vllm/tokenize_response.json_keys_documented",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "check": "fixture_vllm/tokenize_response.json_required_present",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "check": "vllm_count_equals_token_length",
+      "passed": true,
+      "detail": "4"
+    },
+    {
+      "check": "vllm_response_tokens_are_integers",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "llamacpp_models_list_has_id_field",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "llamacpp_models_refusal_fixture_excludes_requested_model",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "vllm_models_list_has_id_field",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "vllm_models_refusal_fixture_excludes_requested_model",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

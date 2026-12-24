@@ -3,7 +3,9 @@ use std::path::PathBuf;
 use std::process::{Command, Output};
 
 fn fixture(relative: &str) -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("fixtures").join(relative)
+    PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("fixtures")
+        .join(relative)
 }
 
 fn run(arguments: &[&str]) -> Output {
@@ -18,7 +20,11 @@ fn code(output: &Output) -> i32 {
 }
 
 fn scratch(name: &str) -> PathBuf {
-    let directory = std::env::temp_dir().join(format!("context-profiler-tests-{}-{}", std::process::id(), name));
+    let directory = std::env::temp_dir().join(format!(
+        "context-profiler-tests-{}-{}",
+        std::process::id(),
+        name
+    ));
     fs::create_dir_all(&directory).expect("scratch directory");
     directory
 }
@@ -76,7 +82,13 @@ fn profile_accepts_a_previous_receipt_for_prefix_reuse() {
     fs::write(&receipt_path, &first.stdout).expect("receipt is written");
     let receipt = text_of(&receipt_path);
     let request = text_of(&fixture("requests/prefix_reuse.json"));
-    let second = run(&["profile", "--request", request.as_str(), "--previous-receipt", receipt.as_str()]);
+    let second = run(&[
+        "profile",
+        "--request",
+        request.as_str(),
+        "--previous-receipt",
+        receipt.as_str(),
+    ]);
     assert_eq!(code(&second), 0, "{}", stderr_of(&second));
     assert!(String::from_utf8_lossy(&second.stdout).contains("\"reusable_segments\": 3"));
 }

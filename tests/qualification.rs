@@ -9,7 +9,9 @@ use std::num::NonZeroU64;
 use std::path::PathBuf;
 
 fn fixture(relative: &str) -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("fixtures").join(relative)
+    PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("fixtures")
+        .join(relative)
 }
 
 fn read_value(relative: &str) -> Value {
@@ -22,18 +24,29 @@ fn heuristic() -> HeuristicCounter {
 }
 
 fn variant_name(debug: &str) -> String {
-    debug.chars().take_while(|character| character.is_alphanumeric()).collect()
+    debug
+        .chars()
+        .take_while(|character| character.is_alphanumeric())
+        .collect()
 }
 
 fn rejection_of(error: &ProfilerError) -> (String, String, Option<String>) {
     match error {
-        ProfilerError::InvalidRequest(violation) => ("request".to_owned(), variant_name(&format!("{violation:?}")), None),
+        ProfilerError::InvalidRequest(violation) => (
+            "request".to_owned(),
+            variant_name(&format!("{violation:?}")),
+            None,
+        ),
         ProfilerError::InvalidItem { item_id, violation } => (
             "item".to_owned(),
             variant_name(&format!("{violation:?}")),
             Some(item_id.clone()),
         ),
-        other => ("other".to_owned(), variant_name(&format!("{other:?}")), None),
+        other => (
+            "other".to_owned(),
+            variant_name(&format!("{other:?}")),
+            None,
+        ),
     }
 }
 
@@ -190,8 +203,12 @@ fn valid_fixtures_match_the_independent_oracle() {
         if profiled.citations != expected["citations"] {
             failures.push(format!("{name} profiled: citations differ"));
         }
-        if profiled.receipt.outcome == Outcome::Blocked && expected["strategies"]["profiled"]["outcome"] != json!("blocked") {
-            failures.push(format!("{name}: blocked without an expected blocked outcome"));
+        if profiled.receipt.outcome == Outcome::Blocked
+            && expected["strategies"]["profiled"]["outcome"] != json!("blocked")
+        {
+            failures.push(format!(
+                "{name}: blocked without an expected blocked outcome"
+            ));
         }
     }
     assert!(failures.is_empty(), "{}", failures.join("\n"));

@@ -57,10 +57,7 @@ pub fn allocate(units: &[BudgetUnit], capacity_tokens: u64, policy: &Policy) -> 
             reasons.entry(*required).or_insert(Reason::CitedByRetained);
         }
     }
-    let mandatory_charged_tokens: u64 = reasons
-        .keys()
-        .map(|unit_index| charges[unit_index])
-        .sum();
+    let mandatory_charged_tokens: u64 = reasons.keys().map(|unit_index| charges[unit_index]).sum();
     let optional: Vec<&BudgetUnit> = units
         .iter()
         .filter(|unit| !reasons.contains_key(&unit.unit_index))

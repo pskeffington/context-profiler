@@ -9,7 +9,9 @@ use std::num::NonZeroU64;
 use std::path::PathBuf;
 
 fn fixture(relative: &str) -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("fixtures").join(relative)
+    PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("fixtures")
+        .join(relative)
 }
 
 fn counter() -> HeuristicCounter {
@@ -21,7 +23,8 @@ fn clean_assembly_has_no_audit_violations() {
     let request = load_request(&fixture("requests/basic_profile.json")).expect("normalizes");
     let profile = run_strategy(Strategy::Profiled, &request, &counter(), None).expect("runs");
     let context = profile.context.expect("assembled");
-    let audit = audit_context(&request, &context, &profile.receipt, &counter()).expect("audit runs");
+    let audit =
+        audit_context(&request, &context, &profile.receipt, &counter()).expect("audit runs");
     assert!(list_violations(&audit, profile.receipt.outcome).is_empty());
     assert!(audit.mandatory.lost.is_empty());
     assert!(audit.role_changes.is_empty());
@@ -34,8 +37,13 @@ fn removing_a_mandatory_message_is_detected() {
     let profile = run_strategy(Strategy::Profiled, &request, &counter(), None).expect("runs");
     let mut context = profile.context.expect("assembled");
     context.messages.remove(0);
-    let audit = audit_context(&request, &context, &profile.receipt, &counter()).expect("audit runs");
-    assert!(audit.mandatory.lost.iter().any(|identifier| identifier == "sys"));
+    let audit =
+        audit_context(&request, &context, &profile.receipt, &counter()).expect("audit runs");
+    assert!(audit
+        .mandatory
+        .lost
+        .iter()
+        .any(|identifier| identifier == "sys"));
     assert!(!list_violations(&audit, profile.receipt.outcome).is_empty());
 }
 
@@ -45,8 +53,12 @@ fn altering_message_content_is_detected() {
     let profile = run_strategy(Strategy::Profiled, &request, &counter(), None).expect("runs");
     let mut context = profile.context.expect("assembled");
     context.messages[1].content.push_str(" tampered");
-    let audit = audit_context(&request, &context, &profile.receipt, &counter()).expect("audit runs");
-    assert!(audit.content_changes.iter().any(|identifier| identifier == "h1-user"));
+    let audit =
+        audit_context(&request, &context, &profile.receipt, &counter()).expect("audit runs");
+    assert!(audit
+        .content_changes
+        .iter()
+        .any(|identifier| identifier == "h1-user"));
 }
 
 #[test]

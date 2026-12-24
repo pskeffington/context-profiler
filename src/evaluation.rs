@@ -170,7 +170,10 @@ fn list_task_files(directory: &Path) -> Result<Vec<PathBuf>, std::io::Error> {
     let mut paths = Vec::new();
     for entry in fs::read_dir(directory)? {
         let path = entry?.path();
-        if path.extension().is_some_and(|extension| extension == "json") {
+        if path
+            .extension()
+            .is_some_and(|extension| extension == "json")
+        {
             paths.push(path);
         }
     }
@@ -372,9 +375,9 @@ fn assess(comparisons: &[TaskComparison]) -> Acceptance {
         zero_lost_mandatory: audits.iter().all(|audit| audit.mandatory.lost.is_empty()),
         zero_role_changes: audits.iter().all(|audit| audit.role_changes.is_empty()),
         zero_content_changes: audits.iter().all(|audit| audit.content_changes.is_empty()),
-        order_and_trust_preserved: audits.iter().all(|audit| {
-            audit.order_violations.is_empty() && audit.trust_violations.is_empty()
-        }),
+        order_and_trust_preserved: audits
+            .iter()
+            .all(|audit| audit.order_violations.is_empty() && audit.trust_violations.is_empty()),
         citation_integrity: audits.iter().all(|audit| {
             audit.citations.unresolved.is_empty() && audit.citations.misattributed.is_empty()
         }),
