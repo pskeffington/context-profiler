@@ -90,8 +90,8 @@ for name in $NAMES; do
     (cd "$ROOT" && "$BIN" profile --request fixtures/requests/prefix_reuse_previous.json > "$WORK/previous.json" 2>>"$EVIDENCE/profile_stderr.log")
     extra=(--previous-receipt "$WORK/previous.json")
   fi
-  (cd "$ROOT" && "$BIN" profile --request "fixtures/requests/$name.json" "${extra[@]}" > "$WORK/$name.a.json" 2>>"$EVIDENCE/profile_stderr.log"); first=$?
-  (cd "$ROOT" && "$BIN" profile --request "fixtures/requests/$name.json" "${extra[@]}" > "$WORK/$name.b.json" 2>>"$EVIDENCE/profile_stderr.log"); second=$?
+  (cd "$ROOT" && "$BIN" profile --request "fixtures/requests/$name.json" ${extra[@]+"${extra[@]}"} > "$WORK/$name.a.json" 2>>"$EVIDENCE/profile_stderr.log"); first=$?
+  (cd "$ROOT" && "$BIN" profile --request "fixtures/requests/$name.json" ${extra[@]+"${extra[@]}"} > "$WORK/$name.b.json" 2>>"$EVIDENCE/profile_stderr.log"); second=$?
   printf '%s\t%s\t%s\n' "$name" "$first" "$second" >> "$EVIDENCE/profile_exit_codes.tsv"
   if [ "$first" -ne "$second" ] || { [ "$first" -ne 0 ] && [ "$first" -ne 3 ]; } || ! cmp -s "$WORK/$name.a.json" "$WORK/$name.b.json"; then
     DETERMINISTIC=0
