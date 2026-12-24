@@ -20,7 +20,7 @@ test_greedy_never_exceeds_optimum_or_bound (test_oracle.RandomizedInvariantTests
 test_random_requests_satisfy_invariants (test_oracle.RandomizedInvariantTests.test_random_requests_satisfy_invariants) ... ok
 
 ----------------------------------------------------------------------
-Ran 20 tests in 0.083s
+Ran 20 tests in 0.081s
 
 OK
 

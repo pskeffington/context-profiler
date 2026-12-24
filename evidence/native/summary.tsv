@@ -2,7 +2,7 @@ G01	toolchain-recorded	PASS	/Users/null/GitHub/context-profiler/evidence/native/
 G01	cargo-lock-present	PASS	/Users/null/GitHub/context-profiler/evidence/native/cargo_lock.sha256
 G02	fmt-apply	PASS	/Users/null/GitHub/context-profiler/evidence/native/fmt_apply.log
 G02	fmt-check	PASS	/Users/null/GitHub/context-profiler/evidence/native/fmt_check.log
-G02	clippy-strict	FAIL(101)	/Users/null/GitHub/context-profiler/evidence/native/clippy.log
+G02	clippy-strict	PASS	/Users/null/GitHub/context-profiler/evidence/native/clippy.log
 G01	build-debug	PASS	/Users/null/GitHub/context-profiler/evidence/native/build_debug.log
 G01	build-release	PASS	/Users/null/GitHub/context-profiler/evidence/native/build_release.log
 G03	test-suite	PASS	/Users/null/GitHub/context-profiler/evidence/native/test.log

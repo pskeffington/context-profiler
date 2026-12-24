@@ -1,5 +1,5 @@
    Compiling context-profiler v0.1.0 (/Users/null/GitHub/context-profiler)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.13s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.01s
      Running unittests src/lib.rs (target/debug/build/context-profiler/19d08623462f17af/out/context_profiler-19d08623462f17af)
 
 running 0 tests
@@ -20,7 +20,7 @@ test clean_assembly_has_no_audit_violations ... ok
 test altering_message_content_is_detected ... ok
 test comparison_records_reproduce_and_all_tasks_pass_acceptance ... ok
 
-test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
 
      Running tests/budget_and_bounds.rs (target/debug/build/context-profiler/e352d16546ded948/out/budget_and_bounds-e352d16546ded948)
 
@@ -28,9 +28,9 @@ running 7 tests
 test recency_follows_the_hyperbolic_half_life ... ok
 test canonical_text_ignores_line_endings_and_edge_blank_lines ... ok
 test fractional_bound_matches_worked_examples ... ok
+test exact_capacity_admits_mandatory_and_blocks_one_token_less ... ok
 test zero_utility_units_are_excluded_even_with_spare_capacity ... ok
 test terms_are_lowercase_alphanumeric_runs ... ok
-test exact_capacity_admits_mandatory_and_blocks_one_token_less ... ok
 test hash_chain_depends_on_model_role_and_content ... ok
 
 test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
@@ -39,22 +39,22 @@ test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 running 8 tests
 test profile_without_a_request_is_a_usage_error ... ok
-test profile_rejects_invalid_requests_with_exit_one ... ok
 test compare_refuses_an_empty_task_directory ... ok
 test profile_reports_blocked_mandatory_context_with_exit_three ... ok
+test profile_rejects_invalid_requests_with_exit_one ... ok
 test profile_accepts_the_basic_fixture ... ok
 test migrate_reports_schema_version_two ... ok
 test profile_accepts_a_previous_receipt_for_prefix_reuse ... ok
 test compare_records_the_fixture_tasks_and_passes_acceptance ... ok
 
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
 
      Running tests/invariants.rs (target/debug/build/context-profiler/f35ca908bdc0d516/out/invariants-f35ca908bdc0d516)
 
 running 1 test
 test random_requests_satisfy_profiler_invariants ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
 
      Running tests/qualification.rs (target/debug/build/context-profiler/34c018cd408fd0f6/out/qualification-34c018cd408fd0f6)
 

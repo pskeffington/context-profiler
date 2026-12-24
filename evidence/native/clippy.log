@@ -1,17 +1,2 @@
     Checking context-profiler v0.1.0 (/Users/null/GitHub/context-profiler)
-error: writing `&PathBuf` instead of `&Path` involves a new object where a slice will do
-  --> tests/cli.rs:32:18
-   |
-32 | fn text_of(path: &PathBuf) -> String {
-   |                  ^^^^^^^^
-   |
-   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#ptr_arg
-   = note: `-D clippy::ptr-arg` implied by `-D warnings`
-   = help: to override `-D warnings` add `#[allow(clippy::ptr_arg)]`
-help: change this to
-   |
-32 - fn text_of(path: &PathBuf) -> String {
-32 + fn text_of(path: &Path) -> String {
-   |
-
-error: could not compile `context-profiler` (test "cli") due to 1 previous error
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.00s
