@@ -34,3 +34,8 @@ See `BUILD.md`. In short: `cargo build` and `cargo test` for the Rust crate; `py
 ## Limitations
 
 The known limitations are listed in `CHECKPOINT.json`. The most important are: no compilation has occurred; the margin is a placeholder; mandatory status is supplied by the caller; relevance is lexical unless the caller supplies scores; the greedy selection is not optimal in general, and the reported gap is an upper bound on the shortfall, not a measurement of it.
+
+
+## M01.3 remediation (pending native rerun)
+
+The reported macOS run built debug and release and passed 25 Rust tests, but strict Clippy and Python dispatch failed. These are historical user-reported results, not acceptance evidence for this revision. The checked division lint and shifted gate arguments are corrected. The runner now supports macOS checksum tooling, detects missing fixture enumeration, preserves argument boundaries, and treats unavailable AJV as blocking. Run the full runner again; M02 remains gated.

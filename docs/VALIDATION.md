@@ -93,3 +93,8 @@ bash tools/qualify/run_native_gates.sh
 ```
 
 Return `evidence/native/` with `summary.tsv`. The runner was not executed beyond its toolchain check, because cargo is unavailable here; its syntax was checked with `bash -n`. It applies formatting to `src` and `tests`, and records the changes in `fmt_changes.diff`.
+
+
+## M01.3 remediation (pending native rerun)
+
+The reported macOS run built debug and release and passed 25 Rust tests, but strict Clippy and Python dispatch failed. These are historical user-reported results, not acceptance evidence for this revision. The checked division lint and shifted gate arguments are corrected. The runner now supports macOS checksum tooling, detects missing fixture enumeration, preserves argument boundaries, and treats unavailable AJV as blocking. Run the full runner again; M02 remains gated.

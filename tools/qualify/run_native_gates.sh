@@ -39,7 +39,14 @@ if [ ! -f "$ROOT/Cargo.lock" ]; then
   step G01 generate-lockfile "$EVIDENCE/lockfile.log" cargo generate-lockfile
 fi
 if [ -f "$ROOT/Cargo.lock" ]; then
-  sha256sum "$ROOT/Cargo.lock" > "$EVIDENCE/cargo_lock.sha256"
+  if command -v sha256sum >/dev/null 2>&1; then
+    sha256sum "$ROOT/Cargo.lock" > "$EVIDENCE/cargo_lock.sha256"
+  else
+    shasum -a 256 "$ROOT/Cargo.lock" > "$EVIDENCE/cargo_lock.sha256"
+  fi
+  if [ ! -s "$EVIDENCE/cargo_lock.sha256" ]; then
+    record G01 cargo-lock-hash FAIL "$EVIDENCE/cargo_lock.sha256"
+  fi
   record G01 cargo-lock-present PASS "$EVIDENCE/cargo_lock.sha256"
 else
   record G01 cargo-lock-present FAIL "$EVIDENCE/lockfile.log"
@@ -70,19 +77,23 @@ else
 fi
 
 MANIFEST="$ROOT/fixtures/manifest.json"
-NAMES="$(python3 -B -c "import json,sys; print(' '.join(json.load(open(sys.argv[1]))['valid']))" "$MANIFEST")"
+if ! NAMES="$(python3 -B -c "import json,sys; print(' '.join(json.load(open(sys.argv[1]))['valid']))" "$MANIFEST")" || [ -z "$NAMES" ]; then
+  record G05 fixture-manifest FAIL "$MANIFEST"
+  cat "$SUMMARY"
+  exit 1
+fi
 : > "$EVIDENCE/profile_exit_codes.tsv"
 DETERMINISTIC=1
 for name in $NAMES; do
-  extra=""
+  extra=()
   if [ "$name" = "prefix_reuse" ]; then
     (cd "$ROOT" && "$BIN" profile --request fixtures/requests/prefix_reuse_previous.json > "$WORK/previous.json" 2>>"$EVIDENCE/profile_stderr.log")
-    extra="--previous-receipt $WORK/previous.json"
+    extra=(--previous-receipt "$WORK/previous.json")
   fi
-  (cd "$ROOT" && "$BIN" profile --request "fixtures/requests/$name.json" $extra > "$WORK/$name.a.json" 2>>"$EVIDENCE/profile_stderr.log"); first=$?
-  (cd "$ROOT" && "$BIN" profile --request "fixtures/requests/$name.json" $extra > "$WORK/$name.b.json" 2>>"$EVIDENCE/profile_stderr.log"); second=$?
+  (cd "$ROOT" && "$BIN" profile --request "fixtures/requests/$name.json" "${extra[@]}" > "$WORK/$name.a.json" 2>>"$EVIDENCE/profile_stderr.log"); first=$?
+  (cd "$ROOT" && "$BIN" profile --request "fixtures/requests/$name.json" "${extra[@]}" > "$WORK/$name.b.json" 2>>"$EVIDENCE/profile_stderr.log"); second=$?
   printf '%s\t%s\t%s\n' "$name" "$first" "$second" >> "$EVIDENCE/profile_exit_codes.tsv"
-  if [ "$first" -ne "$second" ] || ! cmp -s "$WORK/$name.a.json" "$WORK/$name.b.json"; then
+  if [ "$first" -ne "$second" ] || { [ "$first" -ne 0 ] && [ "$first" -ne 3 ]; } || ! cmp -s "$WORK/$name.a.json" "$WORK/$name.b.json"; then
     DETERMINISTIC=0
     echo "nondeterministic: $name" >> "$EVIDENCE/determinism.log"
   fi
@@ -107,18 +118,21 @@ else
   record G05 compare-reproduced FAIL "$EVIDENCE/compare_second.log"
 fi
 
-step PY G04 sqlite-migrations "$EVIDENCE/py_sqlite_migrations.log" env PYTHONDONTWRITEBYTECODE=1 python3 tools/validate/sqlite_migration_check.py
-step PY G04 sqlite-persistence "$EVIDENCE/py_sqlite_persistence.log" env PYTHONDONTWRITEBYTECODE=1 python3 tools/validate/sqlite_persistence_check.py
-step PY G08 tokenizer-conformance "$EVIDENCE/py_tokenizer.log" env PYTHONDONTWRITEBYTECODE=1 python3 tools/validate/tokenizer_conformance.py
-step PY G05 regeneration-determinism "$EVIDENCE/py_determinism.log" env PYTHONDONTWRITEBYTECODE=1 python3 tools/validate/determinism_check.py
-step PY G06 oracle-suite "$EVIDENCE/py_oracle.log" sh -c 'cd tools/oracle && PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s . -p "test_*.py" -v'
-if [ -n "${AJV_NODE_PATH:-}" ]; then
-  step PY G08 contract-validation "$EVIDENCE/py_contracts.log" env NODE_PATH="$AJV_NODE_PATH" node tools/validate/validate_contracts.js
+step G04 sqlite-migrations "$EVIDENCE/py_sqlite_migrations.log" env PYTHONDONTWRITEBYTECODE=1 python3 tools/validate/sqlite_migration_check.py
+step G04 sqlite-persistence "$EVIDENCE/py_sqlite_persistence.log" env PYTHONDONTWRITEBYTECODE=1 python3 tools/validate/sqlite_persistence_check.py
+step G08 tokenizer-conformance "$EVIDENCE/py_tokenizer.log" env PYTHONDONTWRITEBYTECODE=1 python3 tools/validate/tokenizer_conformance.py
+step G05 regeneration-determinism "$EVIDENCE/py_determinism.log" env PYTHONDONTWRITEBYTECODE=1 python3 tools/validate/determinism_check.py
+step G06 oracle-suite "$EVIDENCE/py_oracle.log" sh -c 'cd tools/oracle && PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s . -p "test_*.py" -v'
+if [ -z "${AJV_NODE_PATH:-}" ] && command -v npm >/dev/null 2>&1; then
+  AJV_NODE_PATH="$(npm root -g)"
+fi
+if command -v node >/dev/null 2>&1 && NODE_PATH="${AJV_NODE_PATH:-}" node -e 'require("ajv")' >/dev/null 2>&1; then
+  step G08 contract-validation "$EVIDENCE/py_contracts.log" env NODE_PATH="$AJV_NODE_PATH" node tools/validate/validate_contracts.js
 else
-  record PY G08 contract-validation SKIPPED "set AJV_NODE_PATH to the ajv installation"
+  record G08 contract-validation BLOCKED "set AJV_NODE_PATH to the ajv installation"
 fi
 
-FAILURES="$(awk -F'\t' '$3 ~ /^FAIL/ || $3 == "BLOCKED" {n++} END {print n + 0}' "$SUMMARY")"
+FAILURES="$(awk -F'\t' '$3 ~ /^FAIL/ || $3 == "BLOCKED" || $3 == "SKIPPED" {n++} END {print n + 0}' "$SUMMARY")"
 cat "$SUMMARY"
 if [ "$FAILURES" -eq 0 ]; then exit 0; fi
 exit 1

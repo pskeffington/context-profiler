@@ -65,3 +65,8 @@ Both edits were applied with exact-match assertions and checked against the M01.
 
 Fixtures, expected records, schemas, oracle, specification figures and migrations are unchanged. The determinism check confirms that regeneration reproduces them byte for byte.
 
+
+
+## M01.3 remediation (pending native rerun)
+
+The reported macOS run built debug and release and passed 25 Rust tests, but strict Clippy and Python dispatch failed. These are historical user-reported results, not acceptance evidence for this revision. The checked division lint and shifted gate arguments are corrected. The runner now supports macOS checksum tooling, detects missing fixture enumeration, preserves argument boundaries, and treats unavailable AJV as blocking. Run the full runner again; M02 remains gated.

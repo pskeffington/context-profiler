@@ -2,11 +2,11 @@
   "schema": "context_profiler.checkpoint.v1",
   "project": "context-profiler",
   "package_version": "0.1.0",
-  "milestone": "M01.2",
-  "archive": "context-profiler-m01.2-dev.zip",
+  "milestone": "M01.3",
+  "archive": null,
   "status": "IMPLEMENTED_UNVERIFIED",
-  "qualification_state": "BLOCKED_NATIVE_TOOLCHAIN",
-  "status_scope": "Rust crate and SQL migrations are not compiled or executed. Python oracle, validators, SQLite mirror checks, tokenizer wire conformance, regeneration determinism and the lexical import check were executed. Details: docs/VALIDATION.md.",
+  "qualification_state": "PENDING_NATIVE_RERUN",
+  "status_scope": "M01.2 evidence is historical. M01.3 fixes Clippy and runner dispatch; corrected revision not yet qualified.",
   "m02_status": "NOT_STARTED",
   "gates": [
     {
@@ -75,9 +75,9 @@
     {
       "id": "G10",
       "requirement": "Clean archive extraction and checksum verification",
-      "status": "VERIFIED_AT_PACKAGING",
-      "reason": "verified by tools/package/build_archive.py and an independent extraction",
-      "evidence": "tools/package/build_archive.py"
+      "status": "NOT_DEMONSTRATED",
+      "reason": "New archive not built",
+      "evidence": null
     }
   ],
   "inventory": {
@@ -270,7 +270,7 @@
     "rendered_context_tokens"
   ],
   "blocking_actions": [
-    "Provide a Rust toolchain, or enable egress to static.rust-lang.org, index.crates.io and static.crates.io through an organization owner.",
-    "Run bash tools/qualify/run_native_gates.sh from the archive root and return evidence/native/."
+    "Run bash tools/qualify/run_native_gates.sh and return evidence/native/ for this revision.",
+    "Generate Cargo.lock and regenerate the archive manifest after qualification."
   ]
 }

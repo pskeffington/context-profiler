@@ -63,3 +63,12 @@ bash tools/qualify/run_native_gates.sh
 The runner generates `Cargo.lock` if it is absent, applies `cargo fmt` and records the changes in `evidence/native/fmt_changes.diff`, runs Clippy with `-D warnings`, builds debug and release, runs the test suite, checks migrations and profile output repeatability through the CLI, and reruns the Python validators. It writes `evidence/native/summary.tsv` and exits nonzero if any gate fails or is blocked.
 
 Status: untested. Its toolchain check was executed in this environment and reported `BLOCKED` with exit code 2.
+
+
+## M01.3 remediation (pending native rerun)
+
+The reported macOS run built debug and release and passed 25 Rust tests, but strict Clippy and Python dispatch failed. These are historical user-reported results, not acceptance evidence for this revision. The checked division lint and shifted gate arguments are corrected. The runner now supports macOS checksum tooling, detects missing fixture enumeration, preserves argument boundaries, and treats unavailable AJV as blocking. Run the full runner again; M02 remains gated.
+
+Install the Draft-07 validator with `npm install --global ajv@6.15.0`. The runner discovers the global npm directory or accepts `AJV_NODE_PATH` explicitly.
+
+The existing SHA256SUMS describes the prior archive; regenerate it before packaging M01.3.
